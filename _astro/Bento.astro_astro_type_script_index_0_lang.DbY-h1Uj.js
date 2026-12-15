@@ -1,0 +1,1 @@
+import{t as e}from"./preload-helper.C_TS3VOc.js";var t=new IntersectionObserver(n=>{n.forEach(n=>{n.isIntersecting&&(t.unobserve(n.target),e(async()=>{let{initBento:e}=await import(`./bento.CgLzvdYa.js`);return{initBento:e}},[]).then(({initBento:e})=>e(n.target)))})},{rootMargin:`300px 0px`});document.querySelectorAll(`[data-bento]`).forEach(e=>t.observe(e));

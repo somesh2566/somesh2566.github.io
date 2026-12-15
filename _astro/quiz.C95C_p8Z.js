@@ -1,0 +1,9 @@
+var e={audit:`Conversion audit`,launch:`Launch page`,signature:`Signature site`,immersive:`Immersive 3D`},t={sell:{signature:2,immersive:1},leads:{launch:2,audit:1},brand:{signature:3},launch:{immersive:3,launch:1},none:{launch:1,signature:1,immersive:1},leaky:{audit:3},dated:{signature:2},month:{audit:2,launch:2},quarter:{signature:2,launch:1},right:{immersive:2,signature:1}},n=[`signature`,`launch`,`audit`,`immersive`],r=e=>e.replace(/[&<>"]/g,e=>({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`})[e]);function i(i,a){let o=i.querySelector(`.qz`),s=i.querySelector(`.qz-result`),c=JSON.parse(o.dataset.packages||`[]`),l=new Intl.NumberFormat(`en-US`,{style:`currency`,currency:`USD`,maximumFractionDigits:0}),u=new Intl.NumberFormat(`en-IN`,{style:`currency`,currency:`INR`,maximumFractionDigits:0});o.addEventListener(`submit`,e=>e.preventDefault()),o.addEventListener(`change`,()=>{let i=new FormData(o),a=[`goal`,`now`,`when`].map(e=>i.get(e)),d=a.filter(Boolean).length;if(d<3){s.innerHTML=`<p class="qz-empty">${d} of 3 answered. ${3-d==1?`One more`:`${3-d} more`} and the package we would start with appears here.</p>`;return}let f={audit:0,launch:0,signature:0,immersive:0};a.forEach(e=>Object.entries(t[e]??{}).forEach(([e,t])=>f[e]+=t));let p=n.reduce((e,t)=>f[t]>f[e]?t:e,n[0]),m=c.find(t=>t.name===e[p])??c[0];m&&(s.innerHTML=`
+      <div class="qz-pick">
+        <p class="qz-kicker">We would start with</p>
+        <p class="qz-name">${r(m.name)}</p>
+        <p class="qz-for">${r(m.for)}.</p>
+        <ul>${m.includes.map(e=>`<li>${r(e)}</li>`).join(``)}</ul>
+        <p class="qz-price">From ${l.format(m.usd)} (${u.format(m.inr)}), ${r(m.timeline)}.</p>
+        <a class="btn btn-primary" href="/#contact">Book a call about ${r(m.name.toLowerCase())}</a>
+      </div>`)})}export{i as init};
