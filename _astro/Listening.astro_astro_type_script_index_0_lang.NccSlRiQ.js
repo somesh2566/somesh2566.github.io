@@ -1,0 +1,1 @@
+import{n as e}from"./smooth.B0eS_aSI.js";import{t}from"./gsap.DRoLVGD_.js";var n=document.querySelector(`[data-statement]`);if(n&&!e()){let e=n.querySelectorAll(`.w`);t.fromTo(e,{color:`rgb(16 19 74 / 0.5)`},{color:`rgb(16 19 74 / 1)`,ease:`none`,stagger:.12,scrollTrigger:{trigger:n,start:`top 85%`,end:`bottom 50%`,scrub:.4}})}

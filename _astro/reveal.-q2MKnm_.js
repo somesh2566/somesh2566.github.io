@@ -1,1 +1,0 @@
-function e(e,t){if(t.reduced||CSS.supports(`animation-timeline: view()`))return;let n=new IntersectionObserver(e=>e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`is-in`),n.unobserve(e.target))}),{rootMargin:`0px 0px -20% 0px`});e.querySelectorAll(`.rv-line`).forEach(e=>n.observe(e))}export{e as init};
