@@ -1,0 +1,8 @@
+node_modules/
+somesh2566.github.io/
+*.ttf
+*.jpg
+*.png
+*.blend*
+*.glb
+!room-assets/**
