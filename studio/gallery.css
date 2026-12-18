@@ -1,0 +1,438 @@
+#main .lab-hero {
+  padding-block: clamp(7rem, 8.2vw, 9rem) 4rem;
+}
+#main .lab-intro {
+  align-self: center;
+}
+#main #lab-title {
+  font-weight: 700;
+  letter-spacing: -0.027em;
+  line-height: 1;
+}
+#main .lab-intro .hero-lede {
+  max-width: 37ch;
+  font-size: clamp(1.05rem, 1.35vw, 1.32rem);
+}
+#main .lab-intro .hero-actions {
+  margin-top: 1.2rem;
+}
+#main .lab-preview {
+  margin-top: 1.6rem;
+  aspect-ratio: 1.85;
+  border-radius: 1.1rem;
+}
+#main .match-title {
+  margin-bottom: 1rem;
+}
+.lab-filters,
+.preview-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.lab-filters {
+  margin: 0 0 1.1rem;
+  flex-wrap: wrap;
+}
+.lab-filters button,
+.preview-step button,
+.tour-controls button {
+  font: 600 0.9rem/1.2 var(--font);
+  cursor: pointer;
+  border: 1px solid #ffffff70;
+  color: inherit;
+  background: transparent;
+  padding: 0.58rem 1rem;
+  border-radius: 2rem;
+  transition:
+    background-color 0.22s,
+    color 0.22s;
+}
+.lab-filters button[aria-pressed='true'],
+.preview-step button:hover,
+.tour-controls button:hover {
+  background: var(--signal);
+  color: var(--ink);
+  border-color: var(--signal);
+}
+.lab-filters button[aria-pressed='false']:hover {
+  background: #ffffff25;
+}
+.preview-step {
+  justify-content: space-between;
+  margin-top: 0.85rem;
+  text-align: center;
+  font-size: 1rem;
+}
+.preview-step button {
+  border-color: #ffffff66;
+  font-size: 1.25rem;
+  padding: 0.38rem;
+  width: 2.5rem;
+  flex: none;
+}
+#main .hero-match .match-group {
+  margin: 0;
+}
+#main .hero-match .match-group-title {
+  display: none;
+}
+#main .hero-match .match-group + .match-group ol {
+  border-top: none;
+}
+#main .hero-match .match-group:has(li:not([hidden])) {
+  display: block;
+}
+#main .hero-match a {
+  padding-block: 0.92rem;
+}
+#main .hero-match .m-biz {
+  font-weight: 570;
+  font-size: clamp(1rem, 1.23vw, 1.22rem);
+}
+#main .hero-match .m-fx {
+  text-wrap: balance;
+}
+#main .hero-grid {
+  align-items: start;
+}
+#main .hero-match {
+  align-self: start;
+  padding-top: 0.65rem;
+}
+#main .lab-rooms .use-case {
+  max-width: 46ch;
+}
+#main .lab-rooms .use-case h3 {
+  font-size: clamp(1.12rem, 1.65vw, 1.55rem);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+.use-case p {
+  font-size: clamp(1rem, 1.17vw, 1.16rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.use-link {
+  display: inline-flex;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid currentColor;
+  color: var(--signal);
+  font-weight: 620;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.use-link:hover span {
+  transform: translate(2px, -2px);
+}
+.on-light .use-link {
+  color: var(--klein);
+}
+#main .lab-rooms .name {
+  letter-spacing: -0.032em;
+  line-height: 1.02;
+  font-weight: 700;
+}
+#main .exhibit .no {
+  margin-bottom: 0.5rem;
+}
+#main .part {
+  padding-block: 4rem 1rem;
+}
+#main .lab-rooms .layout-wide .use-case {
+  max-width: 58ch;
+}
+#main .lab-rooms .layout-wide .label {
+  row-gap: 0.5rem;
+}
+#main .lab-rooms .layout-wide .label:has(.use-case) .reduced-note {
+  grid-column: 1/-1;
+}
+#main .lab-rooms .layout-wide .label .name {
+  grid-column: 1;
+}
+@media (min-width: 900px) {
+  #main .lab-rooms .layout-wide .use-case {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+#main .lab-rooms .stage {
+  min-width: 0;
+}
+.tour {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.95;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.tour img,
+.tour canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tour img {
+  z-index: -1;
+  filter: brightness(0.88);
+}
+.tour canvas {
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -4px;
+}
+.tour canvas:active {
+  cursor: grabbing;
+}
+#main .tour-start,
+.tour-start {
+  z-index: 1;
+  box-shadow: 0 0.4rem 2rem #0004;
+  font: 650 1rem/1.3 var(--font);
+}
+.tour-controls {
+  position: absolute;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  background: #0b1366ec;
+  padding: 0.38rem;
+  border-radius: 3rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  box-shadow: 0 4px 16px #0003;
+}
+.tour-controls button {
+  border: 0;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.85rem;
+}
+.tour-controls button:is([data-turn*='Arrow'], [data-turn='-'], [data-turn='+']) {
+  font-size: 1.35rem;
+  width: 2.7rem;
+  padding: 0.38rem;
+}
+.tour-compass {
+  border: 1px solid currentColor;
+  border-radius: 100%;
+  height: 2rem;
+  width: 2rem;
+  display: grid;
+  place-items: center;
+  margin-left: 0.4rem;
+}
+.tour-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--deep);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+.tour-dialog .tour {
+  height: 100%;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+body:has(.tour-dialog[open]) {
+  overflow: hidden;
+}
+.tour-info {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+  gap: 0.5rem;
+  opacity: 0.9;
+}
+.lab-filters[hidden],
+.preview-step[hidden],
+.tour [hidden],
+.hero-match li[hidden] {
+  display: none !important;
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  #main .lab-intro .lab-preview {
+    margin-top: 0;
+    aspect-ratio: 1.55;
+  }
+  .preview-step {
+    grid-column: 2;
+    grid-row: 5;
+  }
+  #main .hero-grid {
+    gap: 1.8rem;
+  }
+}
+@media (max-width: 760px) {
+  #main .lab-hero {
+    padding-top: 6rem;
+  }
+  #main .hero-grid {
+    gap: 1.6rem;
+  }
+  #main .lab-intro .hero-lede {
+    font-size: 1rem;
+  }
+  #main .hero-match a {
+    padding-block: 0.82rem;
+  }
+  .lab-filters {
+    gap: 0.4rem;
+  }
+  .lab-filters button {
+    padding: 0.65rem 0.65rem;
+    font-size: 0.87rem;
+    flex: 1;
+  }
+  .tour {
+    aspect-ratio: 0.85;
+  }
+  .tour-controls {
+    gap: 0;
+    padding: 0.25rem;
+    max-width: 99%;
+  }
+  .tour-controls button {
+    padding: 0.55rem 0.45rem;
+    font-size: 0.81rem;
+  }
+  .tour-controls button:is([data-turn*='Arrow'], [data-turn='-'], [data-turn='+']) {
+    width: clamp(1.9rem, 9vw, 2.55rem);
+  }
+  .tour-compass {
+    display: none;
+  }
+  .preview-step {
+    font-size: 0.93rem;
+  }
+  #main .lab-rooms .use-case {
+    margin-top: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-step button,
+  .tour-controls button,
+  .lab-filters button {
+    transition: none;
+  }
+}
+
+.tour-controls {
+  min-width: 0;
+  max-width: 97%;
+  gap: 0.1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.tour-controls button[data-turn='w'],
+.tour-controls button[data-turn='s'] {
+  font-size: 1.25rem;
+  padding: 0.45rem 0.75rem;
+}
+.tour-controls button[aria-pressed='true'] {
+  background: var(--signal);
+  color: var(--ink);
+}
+.tour-compass {
+  margin-right: 0.45rem;
+}
+.tour canvas:focus {
+  outline: none;
+}
+.tour canvas:focus-visible {
+  outline: 2px solid var(--signal);
+}
+@media (max-width: 865px) {
+  .tour-controls {
+    width: 22rem;
+    border-radius: 1.7rem;
+    row-gap: 0.14rem;
+  }
+  .tour-controls button {
+    min-height: 2.4rem;
+    line-height: 1.1;
+    padding: 0.5rem 0.68rem;
+  }
+  .tour-controls button:nth-last-child(-n + 4) {
+    font-size: 0.8rem;
+    padding: 0.42rem 0.57rem;
+  }
+  .tour-controls button[data-turn='light'] {
+    margin-left: 0.45rem;
+  }
+  .tour-compass {
+    display: none;
+  }
+  .tour-controls
+    button:is(
+      [data-turn='w'],
+      [data-turn='s'],
+      [data-turn*='Arrow'],
+      [data-turn='+'],
+      [data-turn='-']
+    ) {
+    width: 15%;
+    padding: 0.2rem;
+  }
+  .tour:not(.tour-dialog .tour) {
+    min-height: 26rem;
+  }
+}
+@media (max-width: 368px) {
+  .tour-controls button:nth-last-child(-n + 4) {
+    padding-inline: 0.38rem;
+  }
+}
+
+.tour-controls button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#main .lab-hero .hero-actions {
+  flex-wrap: wrap;
+}
+.tour-controls button:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) {
+  .lab-preview img {
+    transition: scale 0.55s var(--glide);
+  }
+  .lab-preview:hover img {
+    scale: 1.045;
+  }
+}
+.lab-paused .lab-preview img {
+  transition: none;
+}
+.tour-start[disabled] {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .tour .tour-start {
+    font-size: 0.95rem !important;
+    padding-inline: 1rem;
+  }
+}
+@media (max-width: 340px) {
+  .tour-controls button:nth-last-child(-n + 4) {
+    font-size: 0.74rem;
+    padding-inline: 0.25rem;
+  }
+}

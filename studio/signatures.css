@@ -1,0 +1,44 @@
+/* Vector artwork in each concept's own colours. Keep a single accessible name. */
+body [data-lockup] {
+  min-width: 0;
+  line-height: 1;
+}
+body [data-lockup] > svg.brand-art {
+  display: block;
+  flex: 0 1 auto;
+  width: min(100%, var(--signature-size)) !important;
+  max-width: 100%;
+  height: auto !important;
+  overflow: visible;
+  color: inherit;
+}
+body [data-lockup="header"] {
+  --signature-size: var(--signature-width);
+  width: var(--signature-size);
+  flex-shrink: 0;
+  align-items: center;
+  display: inline-flex;
+}
+body [data-lockup="hero"] {
+  --signature-size: var(--display-width);
+  min-width: 0;
+}
+body [data-lockup="footer"] {
+  --signature-size: var(--footer-width);
+  max-width: 100%;
+}
+body [data-lockup="issue"] {
+  --signature-size: 270px;
+}
+@media(max-width:360px){
+  body [data-lockup="header"] { width: calc(var(--signature-size) * .87) }
+}
+/* Retain room around the soda lettering on narrow devices. */
+@media (max-width: 390px) {
+  body .hero #hero-title[data-lockup="hero"] {
+    max-width: calc(100vw - 2.5rem);
+  }
+}
+body [data-lockup="hero"].brand-logo,
+body [data-lockup="hero"].wm-hero {width: min(100%, var(--display-width));}
+body [data-lockup="footer"].av-foot-mast {width: min(100%, var(--footer-width));}

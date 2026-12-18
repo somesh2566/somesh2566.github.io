@@ -1,0 +1,251 @@
+/* Keep the type, logo, colours and button treatments in StudioLayout. */
+html {
+  scroll-padding-top: 5rem;
+}
+body .site-header .header-row {
+  height: 5.35rem;
+}
+.site-header nav a {
+  transition: color 0.22s;
+}
+body .site-header .header-cta {
+  gap: 0.72rem;
+}
+.btn span[aria-hidden] {
+  display: inline-flex;
+}
+.btn svg {
+  width: 1.14rem;
+  height: 1.14rem;
+}
+body .btn:focus-visible,
+body button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+#main .hero {
+  --scene: min(67vw, 1180px);
+  --center: calc(50% + min(21.5vw, 345px));
+  padding-top: 5.35rem;
+}
+#main .hero-visual {
+  height: calc(100% - 8rem);
+  top: 3.5rem;
+}
+#main .hero-story {
+  width: 54%;
+}
+#main .hero-title em {
+  font-style: normal;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+#main .hero .hero-lede {
+  max-width: 38ch;
+}
+#main .hero-controls .spin-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.menu-switch {
+  display: none;
+}
+body .footer-links a:hover {
+  color: var(--signal);
+}
+@media (max-width: 950px) {
+  .site-header nav ul {
+    gap: 1.35rem;
+  }
+  body .site-header .header-row {
+    gap: 1rem;
+  }
+  body .site-header .logo {
+    font-size: 1.4rem;
+  }
+  body .site-header .header-cta {
+    gap: 0.7rem;
+  }
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 4.25rem;
+  }
+  body .site-header .header-row {
+    min-height: 4.25rem;
+    height: 4.25rem;
+    gap: 0.92rem;
+  }
+  body .site-header .header-cta {
+    margin-left: auto;
+    font-size: 0.825rem;
+    min-height: 2.4rem;
+    padding: 0.55rem 0.92rem;
+  }
+  body .site-header .header-cta svg {
+    width: 1rem;
+  }
+  body .site-header .logo {
+    font-size: 1.27rem;
+    gap: 0.46rem;
+  }
+  body .site-header .logo svg {
+    width: 1.78rem;
+  }
+  .menu-switch {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    margin-right: -8px;
+  }
+  .menu-switch:before,
+  .menu-switch:after {
+    content: '';
+    display: block;
+    width: 23px;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.3s var(--glide);
+  }
+  .menu-open .menu-switch:before {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .menu-open .menu-switch:after {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+  body .site-header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 1rem var(--gutter) 2.6rem;
+    background: var(--deep);
+    box-shadow: 0 40px 80px #080a1155;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.28s,
+      transform 0.38s var(--glide),
+      visibility 0.28s;
+  }
+  body.menu-open .site-header nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  body .site-header nav ul {
+    display: block;
+  }
+  body .site-header nav li:nth-child(n) {
+    display: block;
+    border-top: 1px solid #ffffff2a;
+  }
+  body .site-header nav ul li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.72rem 0;
+    font-size: 1.55rem;
+    font-weight: 450;
+  }
+  body .site-header nav li a:before {
+    content: '↗';
+    order: 1;
+    font: 1rem system-ui;
+  }
+  #main .hero {
+    --art: clamp(13rem, 37svh, 27rem);
+    --scene: min(138vw, 780px);
+    --center: 50%;
+    padding-top: 4.25rem;
+  }
+  #main .hero-visual {
+    height: var(--art);
+    top: 5.65rem;
+  }
+  #main .hero .hero-content {
+    padding-top: var(--art);
+    padding-bottom: 1.65rem;
+  }
+  #main .hero-story {
+    width: 100%;
+  }
+  #main .hero .hero-title {
+    font-size: clamp(2.45rem, 12.45vw, 4.4rem);
+    margin: 1rem 0 1.15rem;
+  }
+  #main .hero .hero-title {
+    line-height: 0.98;
+  }
+  #main .hero .hero-lede {
+    font-size: 1rem;
+    max-width: 39ch;
+    line-height: 1.47;
+  }
+  #main .hero .kicker {
+    font-size: 0.64rem;
+  }
+  #main .hero .hero-actions {
+    gap: 0.8rem;
+    margin-top: 1.45rem;
+  }
+  #main .hero-actions .btn {
+    font-size: 0.91rem;
+    gap: 0.8rem;
+    min-height: 2.9rem;
+    padding: 0.72rem 1.15rem;
+  }
+  #main .hero-controls {
+    font-size: 0.59rem;
+    letter-spacing: 0.11em;
+    padding-block: 0.65rem;
+  }
+  #main .hero-controls div {
+    gap: 0.6rem;
+  }
+  #main .hero-controls a {
+    gap: 0.5rem;
+  }
+  #main .hero-controls .spin-hint svg {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  body .site-header .header-row {
+    gap: 0.55rem;
+  }
+  body .site-header .header-cta span {
+    display: none;
+  }
+  #main .hero .hero-actions {
+    gap: 1.2rem;
+  }
+}
+@media (max-height: 740px) and (max-width: 760px) {
+  #main .hero {
+    --art: 30svh;
+  }
+}
+
+@media (min-width: 761px) {
+  #main .hero .hero-visual :is(.prism-canvas, .prism-poster) {
+    mask-image: linear-gradient(to right, transparent 17%, black 31%, black 95%, transparent);
+  }
+}
+
+@media (max-width: 760px) {
+  #main .spin-pad {
+    top: 5.65rem;
+  }
+}

@@ -1,0 +1,178 @@
+/* Keep the studio navigation independent of each concept's typography. */
+nav.concept-bar {
+  gap: 2px;
+  isolation: isolate;
+  backdrop-filter: blur(16px) saturate(1.28);
+  padding: 4px;
+  background: #0c1246ef;
+  color: #fff;
+  border: 1px solid #ffffff30;
+  box-shadow: 0 5px 25px #080d3029;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  font:
+    550 0.85rem/1.15 'Bricolage Grotesque Variable',
+    system-ui,
+    sans-serif;
+  transition:
+    translate 0.42s cubic-bezier(0.22, 0.7, 0.2, 1),
+    opacity 0.32s;
+}
+nav.concept-bar a {
+  min-height: 36px;
+  gap: 0.55rem;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+nav.concept-bar .to-next {
+  background: #fff1;
+}
+nav.concept-bar a:hover,
+nav.concept-bar a:focus-visible {
+  background: #ffd23f;
+  color: #10134a;
+}
+nav.concept-bar .cb-label {
+  opacity: 0.9;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 1rem;
+}
+nav.concept-bar.is-tucked:not(:focus-within) {
+  transform: none;
+  translate: 0 calc(100% + 42px);
+  visibility: visible;
+}
+@media (max-width: 760px) {
+  nav.concept-bar .cb-label {
+    display: none;
+  }
+  nav.concept-bar a {
+    min-height: 38px;
+  }
+}
+@media (max-width: 560px) {
+  nav.concept-bar,
+  nav.concept-bar.is-tucked:not(:focus-within) {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav.concept-bar {
+    animation: bar-in 0.45s cubic-bezier(0.22, 0.7, 0.2, 1) backwards;
+  }
+  @keyframes bar-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav.concept-bar,
+  nav.concept-bar a {
+    transition: none;
+  }
+}
+.behind {
+  background: linear-gradient(147deg, #1626c3, #101b96);
+}
+.behind .behind-inner {
+  row-gap: clamp(2rem, 4.2vw, 4rem);
+}
+.behind .behind-heard p {
+  line-height: 1.05;
+  font-stretch: 95%;
+  letter-spacing: -0.03em;
+}
+.behind .behind-voice {
+  border-inline-start: 2px solid #ffd23f;
+  background: transparent;
+  border-radius: 0;
+  padding-block: 0.35rem;
+}
+.behind .behind-cta a {
+  transition:
+    background-color 0.24s,
+    translate 0.34s;
+}
+.behind .behind-cta a:hover {
+  translate: 0 -2px;
+}
+.concept-end {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: minmax(0, 1fr) 24% auto;
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 4rem);
+  padding-top: clamp(1.8rem, 4vw, 3.25rem);
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid #ffffff50;
+}
+.concept-end small {
+  display: block;
+  color: #ffd23f;
+  font:
+    600 0.8rem/1.2 'Bricolage Grotesque Variable',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.concept-end strong {
+  font:
+    650 clamp(2rem, 5.1vw, 5rem)/1 'Bricolage Grotesque Variable',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.concept-end img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.55rem;
+  box-shadow: 0 14px 32px #0003;
+}
+.concept-end span:last-child {
+  font: 400 clamp(2rem, 4vw, 4rem)/1 system-ui;
+}
+.concept-end:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 8px;
+}
+@media (max-width: 640px) {
+  .concept-end {
+    grid-template-columns: 1fr auto;
+  }
+  .concept-end img {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .concept-end img,
+  .concept-end span:last-child {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .concept-end:is(:hover, :focus-visible) img {
+    transform: scale(1.04) rotate(-2deg);
+  }
+  .concept-end:is(:hover, :focus-visible) span:last-child {
+    transform: translate(4px, -4px);
+  }
+  .behind-inner > .in-view {
+    animation: story-in 0.6s cubic-bezier(0.22, 0.7, 0.2, 1) backwards;
+  }
+  @keyframes story-in {
+    from {
+      opacity: 0.55;
+      transform: translateY(14px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .behind .behind-cta a:hover {
+    translate: none;
+  }
+}
