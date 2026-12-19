@@ -1,0 +1,227 @@
+---
+import { treatments, money, PLAN_MONTHS } from './pricing';
+const first = treatments[0];
+---
+
+<section class="est" id="prices" aria-labelledby="est-title">
+  <div class="wrap">
+    <header class="head">
+      <h2 id="est-title">What it costs, before you ask.</h2>
+      <p>Tick what you are thinking about. You see the range we quote in the chair, and the monthly cost.</p>
+    </header>
+
+    <div class="grid" data-estimator>
+      <form class="pick" aria-label="Treatment cost estimator">
+        <fieldset>
+          <legend>Treatments</legend>
+          <ul class="opts">
+            {
+              treatments.map((t, i) => (
+                <li class="opt">
+                  <input type="checkbox" id={`est-${t.id}`} name="treatment" value={t.id} checked={i === 0} />
+                  <label for={`est-${t.id}`}>
+                    <span class="box" aria-hidden="true">
+                      <svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
+                    </span>
+                    <span class="name">{t.name}</span>
+                    <span class="short">{t.short}</span>
+                    <span class="range">
+                      {money(t.min)} to {money(t.max)}
+                      {t.perUnit && <span class="unit"> {t.perUnit}</span>}
+                    </span>
+                  </label>
+                  {t.maxQty && (
+                    <div class="qty">
+                      <label for={`est-${t.id}-qty`}>How many</label>
+                      <select id={`est-${t.id}-qty`} data-qty={t.id}>
+                        {Array.from({ length: t.maxQty }, (_, n) => (
+                          <option value={n + 1}>{n + 1}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </fieldset>
+        <fieldset class="plan">
+          <legend>Spread the cost over</legend>
+          <div class="seg">
+            {
+              PLAN_MONTHS.map((m) => (
+                <span>
+                  <input type="radio" name="months" id={`est-m${m}`} value={m} checked={m === 12} />
+                  <label for={`est-m${m}`}>{m} months</label>
+                </span>
+              ))
+            }
+          </div>
+          <p class="fine">0% interest on 6 and 12 months. 24 months adds a fixed 4.9% fee, already in the figure. Plans start at {money(500)}.</p>
+        </fieldset>
+      </form>
+
+      <div class="receipt" aria-labelledby="est-out-title">
+        <h3 id="est-out-title">Your estimate</h3>
+        <div aria-live="polite" data-out>
+          <ul class="lines" data-lines>
+            <li><span>{first.name}</span><span>{money(first.min)} to {money(first.max)}</span></li>
+          </ul>
+          <p class="total"><span class="lbl">Total range</span><span class="num" data-total>{money(first.min)} to {money(first.max)}</span></p>
+          <p class="monthly" data-monthly>Paid on the day. Most insurance plans cover part of a check-up.</p>
+        </div>
+        <h4>Included</h4>
+        <ul class="inc" data-includes>
+          {first.includes.map((x) => <li>{x}</li>)}
+        </ul>
+        <p class="fine">No booking fee. No charge for the first consultation if you go ahead with treatment.</p>
+        <a class="book" href="#book" data-est-book>Book a visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .est { background: var(--bs-mist); padding: clamp(64px, 9vw, 120px) 20px; }
+  .wrap { max-width: 1160px; margin-inline: auto; }
+  .head { max-width: 40rem; }
+  h2 {
+    margin: 0;
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-weight: 750;
+  }
+  .head p { margin: 16px 0 0; font-size: 1.1rem; line-height: 1.55; color: var(--bs-ink-2); }
+  .grid { display: grid; gap: 28px; margin-top: 40px; }
+  @media (min-width: 920px) {
+    .grid { grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
+  }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; padding: 0; }
+  .opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .opt { position: relative; background: #fff; border-radius: 18px; border: 1.5px solid var(--bs-line); transition: border-color 0.15s, box-shadow 0.15s; }
+  .opt:has(input:checked) { border-color: var(--bs-ink); box-shadow: inset 0 0 0 1px var(--bs-ink); }
+  .opt input[type='checkbox'] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .opt > label {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    grid-template-areas: 'box name range' 'box short range';
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 16px 18px;
+    cursor: pointer;
+    align-items: center;
+  }
+  .box {
+    grid-area: box;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 2px solid var(--bs-ink-2);
+    display: grid;
+    place-items: center;
+    align-self: center;
+  }
+  .box svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  input:checked + label .box { background: var(--bs-ink); border-color: var(--bs-ink); }
+  input:checked + label .box svg { opacity: 1; }
+  input:focus-visible + label { outline: 3px solid var(--bs-mint-deep); outline-offset: 3px; border-radius: 18px; }
+  .name { grid-area: name; font-weight: 700; font-size: 1.05rem; }
+  .short { grid-area: short; color: var(--bs-ink-2); font-size: 0.93rem; }
+  .range { grid-area: range; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; font-size: 0.98rem; }
+  .unit { display: block; font-weight: 450; font-size: 0.82rem; color: var(--bs-ink-2); }
+  @media (max-width: 520px) {
+    .opt > label { grid-template-columns: 28px 1fr; grid-template-areas: 'box name' 'box short' 'box range'; }
+    .range { text-align: left; margin-top: 4px; }
+    .unit { display: inline; }
+  }
+  .qty { display: flex; align-items: center; gap: 10px; padding: 0 18px 14px 60px; font-size: 0.93rem; }
+  .qty select {
+    font: inherit;
+    color: var(--bs-ink);
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--bs-line);
+    background: #fff;
+  }
+  .qty select:focus-visible { outline: 3px solid var(--bs-mint-deep); outline-offset: 2px; }
+  .plan { margin-top: 28px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 400px; padding: 5px; background: #fff; border-radius: 999px; border: 1.5px solid var(--bs-line); }
+  .seg span { display: flex; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg label { flex: 1; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; min-height: 44px; padding: 0 8px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+  .seg input:checked + label { background: var(--bs-ink); color: #fff; }
+  .seg input:focus-visible + label { outline: 3px solid var(--bs-mint-deep); outline-offset: 2px; }
+  .fine { font-size: 0.88rem; line-height: 1.5; color: var(--bs-ink-2); margin: 12px 0 0; }
+
+  /* the receipt: an honest, itemised ticket */
+  .receipt {
+    position: relative;
+    background: #fff;
+    border-radius: 22px 22px 6px 6px;
+    padding: 28px clamp(20px, 3vw, 32px) 30px;
+    box-shadow: 0 1px 0 var(--bs-line), 0 30px 60px -40px rgb(11 59 74 / 0.5);
+  }
+  @media (min-width: 920px) { .receipt { position: sticky; top: 96px; } }
+  .receipt::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 10px;
+    background: radial-gradient(circle at 10px 0, #fff 7px, transparent 7.5px) 0 0 / 20px 10px repeat-x;
+  }
+  h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .lines { list-style: none; margin: 14px 0 0; padding: 0; }
+  .lines :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1.5px dashed var(--bs-line);
+    font-size: 0.98rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .lines :global(li span:last-child) { text-align: right; white-space: nowrap; }
+  .lines :global(li.empty) { color: var(--bs-ink-2); }
+  .total { display: grid; gap: 2px; margin: 18px 0 0; }
+  .lbl { font-size: 0.9rem; color: var(--bs-ink-2); font-weight: 600; }
+  .num { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem); font-weight: 780; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .monthly { margin: 10px 0 0; padding: 12px 14px; background: var(--bs-mint-tint); border-radius: 12px; font-size: 0.98rem; line-height: 1.45; }
+  .monthly :global(strong) { font-weight: 750; }
+  h4 { margin: 22px 0 8px; font-size: 0.95rem; font-weight: 700; }
+  .inc { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .inc :global(li) { position: relative; padding-left: 26px; line-height: 1.4; font-size: 0.97rem; }
+  .inc :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.3em;
+    width: 14px;
+    height: 8px;
+    border-left: 2.5px solid var(--bs-mint-deep);
+    border-bottom: 2.5px solid var(--bs-mint-deep);
+    rotate: -45deg;
+  }
+  .inc :global(li.grp) { padding-left: 0; margin-top: 8px; font-weight: 650; font-size: 0.9rem; color: var(--bs-ink-2); }
+  .inc :global(li.grp:first-child) { margin-top: 0; }
+  .inc :global(li.grp)::before { content: none; }
+  .book {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 54px;
+    margin-top: 22px;
+    border-radius: 999px;
+    background: var(--bs-ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+  .book:hover { background: #0e4a5c; }
+  .book:focus-visible { outline: 3px solid var(--bs-mint-deep); outline-offset: 3px; }
+</style>

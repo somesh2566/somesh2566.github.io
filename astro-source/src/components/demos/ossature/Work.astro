@@ -1,0 +1,202 @@
+---
+// Selected work + project views. Without JS: the list, then every project in full, all readable.
+// With JS (project-index.ts): project views are hidden, and choosing a project morphs its picture and name into
+// the project view (View Transitions API), with Back, browser history and keyboard focus handled.
+import ProjectMedia from './ProjectMedia.astro';
+import { drawings } from './drawings';
+import { projects, area } from './projects';
+import { ai } from './photos';
+
+const years = projects.map((p) => p.year);
+const interiorCap: Record<string, string> = {
+  'interior-library': 'The reading room, lit through the oak fins.',
+  'interior-baths': 'The pool hall. Each skylight throws a disc of light onto the water.',
+  'interior-market': 'Under the sawtooth roof: north light, no glare.',
+};
+// sizes per slot in the list (see the grid below)
+const listSizes = [
+  '(max-width: 720px) 92vw, 56vw',
+  '(max-width: 720px) 92vw, 31vw',
+  '(max-width: 720px) 92vw, 39vw',
+  '(max-width: 720px) 92vw, 48vw',
+  '(max-width: 720px) 92vw, 56vw',
+  '(max-width: 720px) 92vw, 31vw',
+];
+---
+
+<section class="work" id="work" aria-labelledby="work-h" data-index tabindex="-1">
+  <div class="work-head">
+    <h2 id="work-h" tabindex="-1">Selected work</h2>
+    <p>{projects.length} public buildings, completed between {Math.min(...years)} and {Math.max(...years)}. Choose one to see the building, its drawings and how it was made.</p>
+  </div>
+
+  <ol class="entries" data-list>
+    {projects.map((p, i) => (
+      <li class={`entry e-${i}`} data-vt-scope data-entry={p.slug}>
+        <a class="e-pic" href={`#${p.slug}`} data-open={p.slug} tabindex="-1" aria-hidden="true">
+          <ProjectMedia p={p} uid={`w${i}`} sizes={listSizes[i]} />
+        </a>
+        <div class="e-info">
+          <h3 class="e-name"><a href={`#${p.slug}`} data-open={p.slug} data-row data-vt-title>{p.name}</a></h3>
+          <p class="e-year">{p.year}</p>
+          <p class="e-meta">{p.type}, {p.place}</p>
+          <p class="e-sum">{p.summary}</p>
+          <dl class="e-facts">
+            <div><dt>Area</dt><dd>{area(p.area)} m²</dd></div>
+            <div><dt>Structure</dt><dd>{p.structure}</dd></div>
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="details">
+    {projects.map((p, i) => {
+      const prev = projects[(i - 1 + projects.length) % projects.length];
+      const next = projects[(i + 1) % projects.length];
+      const shot = ai(p.photo, '100vw');
+      const inside = p.interior ? ai(p.interior, '(max-width: 720px) 92vw, 40vw') : null;
+      return (
+        <article class="detail" id={p.slug} data-detail={p.slug} data-vt-scope aria-labelledby={`t-${p.slug}`}>
+          <div class="d-bar">
+            <a class="back" href="#work" data-close>Back to selected work</a>
+            <span class="d-no">Project {i + 1} of {projects.length}</span>
+          </div>
+          <h3 class="d-title" id={`t-${p.slug}`} tabindex="-1" data-vt-title>{p.name}</h3>
+          <p class="d-sub">{p.type} in {p.place}, {p.year}</p>
+          <figure class="d-main">
+            <ProjectMedia p={p} uid={`d${i}`} sizes="(max-width: 720px) 92vw, 94vw" />
+            {!shot && <figcaption>{p.drawingLabel}, drawn by the practice, beside the {p.materialLabel.toLowerCase()}.</figcaption>}
+          </figure>
+          <dl class="facts">
+            <div><dt>Type</dt><dd>{p.type}</dd></div>
+            <div><dt>Place</dt><dd>{p.place}</dd></div>
+            <div><dt>Year</dt><dd>{p.year}</dd></div>
+            <div><dt>Area</dt><dd>{area(p.area)} m²</dd></div>
+            <div><dt>Structure</dt><dd>{p.structure}</dd></div>
+            <div><dt>Status</dt><dd>{p.status}</dd></div>
+          </dl>
+          <div class="d-text">
+            {p.text.map((t) => <p>{t}</p>)}
+          </div>
+          {(inside || shot) && (
+            <div class={`d-more${inside ? '' : ' d-more-dw'}`}>
+              {inside && (
+                <figure class="d-int">
+                  <img {...inside} alt={`Inside ${p.name}.`} loading="lazy" decoding="async" />
+                  <figcaption>{interiorCap[p.interior!]}</figcaption>
+                </figure>
+              )}
+              {shot && (
+                <figure class="d-dw">
+                  <div class="dw"><Fragment set:html={drawings[p.drawing](`x${i}`)} /></div>
+                  <figcaption>{p.drawingLabel}, drawn by the practice.</figcaption>
+                </figure>
+              )}
+            </div>
+          )}
+          <nav class="d-nav" aria-label="More projects">
+            <a href={`#${prev.slug}`} data-open={prev.slug}><span>Previous project</span>{prev.name}</a>
+            <a href={`#${next.slug}`} data-open={next.slug}><span>Next project</span>{next.name}</a>
+          </nav>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .work { padding: var(--sec) var(--m); max-width: var(--max); margin-inline: auto; }
+  .work:focus { outline: none; }
+  .work-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: baseline; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .work-head h2 { grid-column: 1 / 5; margin: 0; font-size: var(--o-h2); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+  .work-head h2:focus { outline: none; }
+  .work-head p { grid-column: 7 / 12; margin: 0; color: var(--o-grey); max-width: 44ch; }
+
+  .details { margin-top: 0; }
+  .detail[hidden], .entries[hidden] { display: none; }
+
+  /* list: pairs of unequal width, the smaller one set lower, so the page reads like a printed monograph */
+  .entries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: clamp(4rem, 9vw, 8.5rem); align-items: start; }
+  .entry { min-width: 0; }
+  .e-0, .e-4 { grid-column: 1 / 8; }
+  .e-1, .e-5 { grid-column: 9 / 13; margin-top: clamp(4rem, 12vw, 13rem); }
+  .e-2 { grid-column: 1 / 6; margin-top: clamp(3rem, 8vw, 8rem); }
+  .e-3 { grid-column: 7 / 13; }
+  .e-pic { display: block; color: inherit; }
+  .e-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--o-ink); }
+  .e-name { margin: 0; font-size: clamp(1.35rem, 1rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; }
+  .e-name a { text-decoration: none; color: inherit; display: inline-block; }
+  .entry:hover .e-name a, .e-name a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: var(--o-red); }
+  .e-year { margin: 0; font-variant-numeric: tabular-nums; color: var(--o-grey); padding-top: 0.2rem; }
+  .e-meta { grid-column: 1 / -1; margin: 0.35rem 0 0; color: var(--o-grey); }
+  .e-sum { grid-column: 1 / -1; margin: 0.9rem 0 0; max-width: 40ch; }
+  .e-facts { grid-column: 1 / -1; margin: 1rem 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--gut); font-size: 0.875rem; }
+  .e-facts div { display: contents; }
+  .e-facts dt { color: var(--o-grey); }
+  .e-facts dd { margin: 0; }
+  .e-1 .e-facts, .e-5 .e-facts { grid-template-columns: 1fr; }
+  .e-1 .e-facts dd, .e-5 .e-facts dd { margin-bottom: 0.3rem; }
+
+  /* project view */
+  .detail { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 1.6rem; padding: 0 0 3rem; }
+  .detail + .detail { margin-top: 5rem; border-top: 1px solid var(--o-ink); padding-top: 1.2rem; }
+  .d-bar { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--o-ink); }
+  .back, .d-nav a { color: inherit; }
+  .back { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; }
+  .back::before { content: ''; width: 18px; height: 2px; background: var(--o-red); }
+  .back:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .d-no { color: var(--o-grey); font-variant-numeric: tabular-nums; font-size: 0.875rem; }
+  .d-title { grid-column: 1 / -1; margin: 1.5rem 0 0; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 7.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 0.9; width: fit-content; }
+  .d-title:focus { outline: none; }
+  .d-sub { grid-column: 1 / -1; margin: -0.6rem 0 0.6rem; color: var(--o-grey); font-size: 1.0625rem; }
+  .d-main { grid-column: 1 / -1; margin: 0; }
+  .d-main :global(.pm) { aspect-ratio: 16 / 9; }
+  .d-main figcaption, .d-more figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--o-grey); }
+  .facts { grid-column: 1 / 4; margin: 0; display: grid; align-content: start; }
+  .facts div { border-top: 1px solid var(--o-rule); padding: 0.55rem 0; display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; }
+  .facts dt { font-size: 0.875rem; color: var(--o-grey); }
+  .facts dd { margin: 0; font-size: 0.9375rem; }
+  .d-text { grid-column: 5 / 11; font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.4rem); line-height: 1.4; letter-spacing: -0.01em; }
+  .d-text p { margin: 0 0 1em; max-width: 34em; }
+  .d-more { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: end; margin-top: 2rem; }
+  .d-int { grid-column: 1 / 6; margin: 0; }
+  .d-int img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .d-dw { grid-column: 7 / 13; margin: 0; }
+  .d-more-dw .d-dw { grid-column: 4 / 13; }
+  .dw { aspect-ratio: 3 / 2; overflow: hidden; background: #ecebe6; }
+  .dw :global(svg) { display: block; width: 100%; height: 100%; }
+  .d-nav { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gut); margin-top: 2rem; }
+  .d-nav a { display: grid; gap: 0.2rem; text-decoration: none; border-top: 1px solid var(--o-ink); padding: 0.7rem 0 1rem; font-weight: 600; font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem); letter-spacing: -0.02em; }
+  .d-nav a:last-child { text-align: right; }
+  .d-nav a span { font-size: 0.875rem; font-weight: 400; color: var(--o-grey); letter-spacing: 0; }
+  .d-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--o-red); }
+
+  @media (max-width: 1000px) {
+    .work-head h2 { grid-column: 1 / -1; }
+    .work-head p { grid-column: 1 / -1; margin-top: 0.8rem; }
+    .e-0, .e-4 { grid-column: 1 / 8; }
+    .e-1, .e-5 { grid-column: 8 / 13; }
+    .e-2 { grid-column: 1 / 7; }
+    .e-3 { grid-column: 7 / 13; }
+    .facts { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gut); }
+    .d-text { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .entries { row-gap: 3.5rem; }
+    .entry { grid-column: 1 / -1 !important; margin-top: 0 !important; }
+    .e-1 .e-facts, .e-5 .e-facts { grid-template-columns: auto minmax(0, 1fr); }
+    .e-1 .e-facts dd, .e-5 .e-facts dd { margin-bottom: 0; }
+    .d-main :global(.pm) { aspect-ratio: 3 / 2; }
+    .facts { grid-template-columns: 1fr; }
+    .d-int, .d-dw, .d-more-dw .d-dw { grid-column: 1 / -1; }
+    .d-dw { margin-top: 2rem; }
+    .d-nav { grid-template-columns: 1fr; }
+    .d-nav a:last-child { text-align: left; }
+  }
+</style>
+
+<script>
+  import { initIndex } from './project-index';
+  document.querySelectorAll<HTMLElement>('[data-index]').forEach(initIndex);
+</script>

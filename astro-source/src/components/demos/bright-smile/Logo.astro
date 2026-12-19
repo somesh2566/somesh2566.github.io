@@ -1,0 +1,39 @@
+---
+// Bright Smile Dental lockup: a deep-teal tile with one mint smile line and a small spark (the "bright"),
+// beside the name set in Figtree. size: 'top' (header), 'hero' (the landing, as the h1), 'foot'.
+interface Props { size?: 'top' | 'hero' | 'foot'; tag?: 'span' | 'h1' | 'p'; id?: string }
+const { size = 'top', tag: Tag = 'span', id } = Astro.props;
+---
+<Tag class:list={['bs-logo', `bs-logo-${size}`]} id={id}>
+  <svg class="bs-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <rect width="48" height="48" rx="14" class="bs-tile" />
+    <path d="M12.5 25.5c5.6 7.6 17.4 7.6 23 0" class="bs-smile" />
+    <path d="M34.5 9.5l1.25 3.25L39 14l-3.25 1.25L34.5 18.5l-1.25-3.25L30 14l3.25-1.25z" class="bs-spark" />
+  </svg>
+  <span class="bs-name"><span class="bs-a">Bright Smile</span> <span class="bs-b">Dental</span></span>
+</Tag>
+
+<style>
+  .bs-logo { display: inline-flex; align-items: center; gap: 0.5em; margin: 0; color: var(--bs-ink, #0b3b4a); line-height: 1; }
+  .bs-mark { width: 1.6em; height: 1.6em; flex: none; }
+  .bs-tile { fill: var(--bs-ink, #0b3b4a); }
+  .bs-smile { fill: none; stroke: #7ee0d2; stroke-width: 4.2; stroke-linecap: round; }
+  .bs-spark { fill: #fff; }
+  .bs-name { white-space: nowrap; }
+  .bs-a { font-weight: 780; letter-spacing: -0.03em; }
+  .bs-b { font-weight: 430; letter-spacing: -0.01em; }
+
+  .bs-logo-top { font-size: 1.15rem; gap: 0.55rem; }
+  .bs-logo-top .bs-mark { width: 34px; height: 34px; }
+  .bs-logo-foot { font-size: 1.3rem; gap: 0.6rem; }
+  .bs-logo-foot .bs-mark { width: 38px; height: 38px; }
+
+  /* the landing: the tile sits above a two-line name, the brand is the first thing you read */
+  .bs-logo-hero { display: grid; justify-items: start; gap: clamp(18px, 2.4vw, 28px); font-size: clamp(3.1rem, 1.6rem + 5.4vw, 6.4rem); }
+  .bs-logo-hero .bs-mark { width: clamp(56px, 4vw + 30px, 84px); height: auto; aspect-ratio: 1; }
+  .bs-logo-hero .bs-name { display: grid; white-space: normal; line-height: 0.94; }
+  .bs-logo-hero .bs-a { letter-spacing: -0.045em; font-weight: 800; }
+  .bs-logo-hero .bs-b { font-weight: 340; letter-spacing: -0.035em; }
+  /* on phones the header lockup sits just above: the name alone carries the landing */
+  @media (max-width: 759px) { .bs-logo-hero .bs-mark { display: none; } }
+</style>

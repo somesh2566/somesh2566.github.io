@@ -1,0 +1,57 @@
+---
+import { waveRowsSVG } from './waves';
+const rows = waveRowsSVG(1440, 820, 0);
+---
+<section class="hero" aria-labelledby="tw-title">
+  <div class="sea" aria-hidden="true">
+    <canvas data-waves></canvas>
+    <svg class="sea-static" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" data-waves-static>
+      {rows.map((r) => <path d={r.d} fill="none" stroke="#E6F4F1" stroke-opacity={r.o.toFixed(2)} stroke-width={r.w.toFixed(2)} />)}
+    </svg>
+  </div>
+  <div class="copy">
+    <h1 id="tw-title">Sixty-five years of sea temperature, and a pattern for you to find.</h1>
+    <p class="lede">Tidewatch is an independent ocean research group. Our findings used to live in a sixty-page PDF. This page lets you read the record yourself, one chart at a time, then test what happens next.</p>
+    <div class="actions">
+      <a class="btn" href="#summary-pdf">Download the summary</a>
+      <a class="link" href="#briefing">Join the briefing list</a>
+    </div>
+    <p class="meta">4-page PDF. All data on this page is illustrative, made for a design concept.</p>
+  </div>
+  <a class="start" href="#record">Start reading</a>
+</section>
+
+<style>
+  .hero {
+    position: relative; min-height: min(100svh, 980px); display: grid; align-content: start;
+    padding: clamp(6rem, 13vh, 9rem) var(--gutter) 10rem;
+    background:
+      radial-gradient(55% 16% at 74% 50%, rgb(255 138 112 / 0.22), transparent 70%),
+      radial-gradient(80% 24% at 70% 49%, rgb(233 196 106 / 0.14), transparent 72%),
+      radial-gradient(120% 70% at 70% 30%, #0D4060 0%, #04263A 55%, #062C44 100%);
+    overflow: hidden; isolation: isolate;
+  }
+  .sea { position: absolute; inset: 0; z-index: -1; }
+  .sea canvas, .sea svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sea::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(4 38 58 / 0.0) 40%, rgb(2 24 36 / 0.65) 100%); }
+  .copy { max-width: 1180px; }
+  h1 {
+    font-family: var(--serif); font-weight: 340; font-variation-settings: 'opsz' 72;
+    font-size: clamp(2.6rem, 1.2rem + 5vw, 6.2rem); line-height: 0.98; letter-spacing: -0.025em;
+    margin: 0 0 1.75rem; max-width: 15ch; text-wrap: balance;
+  }
+  .lede { font-family: var(--serif); font-size: clamp(1.1rem, 1rem + 0.45vw, 1.4rem); line-height: 1.5; max-width: 44ch; margin: 0 0 2.25rem; color: rgb(230 244 241 / 0.88); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.5rem; border-radius: 4px; background: var(--teal); color: var(--abyss); font: 600 1rem/1 var(--label); text-decoration: none; transition: background-color 0.2s; }
+  .btn:hover { background: #7FE3D9; }
+  .link { color: var(--foam); font: 500 1rem/1.4 var(--label); text-underline-offset: 0.3em; text-decoration-thickness: 1px; padding-block: 0.5rem; }
+  .link:hover { color: var(--teal); }
+  .meta { margin: 1.25rem 0 0; font: 400 0.85rem/1.5 var(--label); color: rgb(230 244 241 / 0.7); }
+  .start { position: absolute; left: var(--gutter); bottom: 6rem; color: var(--foam); font: 500 0.9rem/1 var(--label); text-decoration: none; display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
+  .start::before { content: ''; width: 2.5rem; height: 1px; background: var(--sand); }
+  .start:hover { color: var(--teal); }
+  @media (max-width: 640px) {
+    .hero { padding-top: 5.5rem; min-height: 100svh; }
+    .start { bottom: 5.5rem; }
+  }
+</style>

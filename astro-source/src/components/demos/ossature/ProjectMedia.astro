@@ -1,0 +1,34 @@
+---
+// The picture of a building. The owner's photograph when it has arrived; until then the practice's own drawing
+// shown beside a real photograph of the material, like a presentation board. Both fill the same 3:2 frame.
+import { drawings } from './drawings';
+import type { Project } from './projects';
+import { ai, img } from './photos';
+
+interface Props { p: Project; uid: string; sizes: string; eager?: boolean; vt?: boolean }
+const { p, uid, sizes, eager = false, vt = true } = Astro.props;
+const shot = ai(p.photo, sizes);
+const load = eager ? { loading: 'eager' as const, fetchpriority: 'high' as const } : { loading: 'lazy' as const, decoding: 'async' as const };
+---
+
+{shot ? (
+  <div class="pm pm-photo" data-vt-fig={vt ? '' : undefined} data-distort>
+    <img {...shot} {...load} alt={`${p.name}, ${p.place}: ${p.structure.toLowerCase()}.`} />
+  </div>
+) : (
+  <div class="pm pm-board" data-vt-fig={vt ? '' : undefined}>
+    <div class="pm-dw" data-distort><Fragment set:html={drawings[p.drawing](uid).replace('xMidYMid slice', 'xMidYMid meet')} /></div>
+    <div class="pm-mat"><img {...img(p.material, '(max-width: 720px) 30vw, 12vw')} {...load} alt="" /></div>
+  </div>
+)}
+
+<style>
+  .pm { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #e4e2dc; }
+  .pm img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* presentation board: drawing on the left, a strip of the real material on the right */
+  .pm-board { display: grid; grid-template-columns: minmax(0, 1fr) 24%; gap: 0; background: #ecebe6; }
+  .pm-dw { position: relative; overflow: hidden; }
+  .pm-dw :global(svg) { display: block; width: 100%; height: 100%; }
+  .pm-mat { position: relative; overflow: hidden; border-left: 1px solid rgb(22 22 21 / 0.12); }
+  .pm-mat img { filter: grayscale(1) contrast(1.04); }
+</style>

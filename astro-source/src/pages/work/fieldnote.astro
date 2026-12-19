@@ -1,0 +1,311 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import '@fontsource-variable/onest/index.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import ProductTour from '../../components/demos/fieldnote/ProductTour.astro';
+import Bento from '../../components/demos/fieldnote/Bento.astro';
+import Pricing from '../../components/demos/fieldnote/Pricing.astro';
+import Mark from '../../components/demos/fieldnote/Mark.astro';
+
+const faqs = [
+  { q: 'Does Fieldnote join calls on its own?', a: 'Only when you ask it to. Connect your calendar and choose which meetings it records: all external calls, calls with a keyword in the title, or none until someone clicks Record.' },
+  { q: 'Can we import calls we already recorded?', a: 'Yes. Drop in audio or video files, or connect your call tool and pick a date range. Most teams import their last year of calls on the first day; it finishes overnight.' },
+  { q: 'Who pays for a seat?', a: 'Only editors, the people who tag quotes and build reports. Anyone who only searches, listens or reads the weekly digest is a free viewer, with no limit on how many.' },
+  { q: 'How accurate are the transcripts?', a: 'Accurate enough to quote from, and every quote links to the exact second of audio, so you can always check the words against the recording before you share them.' },
+  { q: 'Where is our data stored, and who can hear it?', a: 'Recordings stay in the region you choose. Auto-redaction removes names, numbers and emails for everyone without admin access, and you can delete any call permanently.' },
+  { q: 'What happens when the trial ends?', a: 'You pick a plan or your workspace becomes read-only. Nothing is deleted for 60 days, and you can export every quote and transcript at any time.' },
+];
+---
+
+<DemoLayout slug="fieldnote" title="Fieldnote - Customer calls, as a research library" description="Fieldnote turns customer calls into a searchable research library for product teams. Try the live demo: tag a quote, then search for it." themeColor="#F4F6FB">
+  <div class="fn">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="logo" href="#top" aria-label="Fieldnote home">
+          <Mark size={24} />
+          <span>Fieldnote</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#product">Product</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </nav>
+        <div class="top-cta">
+          <a class="link-quiet" href="#demo">Book a demo</a>
+          <a class="btn btn-primary btn-sm" href="#start">Start free trial</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="hero-h">
+        <div class="wrap hero-top">
+          <h1 id="hero-h">
+            <span class="brand"><Mark size={64} class="brand-mark" />Fieldnote</span>
+            <span class="claim">Turn customer calls into research your whole team can search.</span>
+          </h1>
+          <div class="hero-side" data-rise>
+            <p class="lede">Fieldnote records your calls, writes the transcript and suggests the quotes worth keeping, so anyone can find the words behind a decision.</p>
+            <div class="ctas">
+              <a class="btn btn-primary" href="#start">Start free trial</a>
+              <a class="link-quiet link-under" href="#demo">or book a demo</a>
+            </div>
+            <p class="trust">14 days free, no card. Viewers are always free.</p>
+          </div>
+        </div>
+        <div class="wrap hero-app" data-rise>
+          <ProductTour />
+        </div>
+      </section>
+
+      <section class="why" aria-labelledby="why-h">
+        <div class="wrap why-in">
+          <h2 id="why-h" class="statement">Your best research is already recorded. It is buried in four hundred hours of calls nobody will rewatch.</h2>
+          <ol class="steps">
+            <li><span class="step-n" aria-hidden="true">1</span><div><h3>Record</h3><p>Fieldnote joins the calls you choose, or imports the ones you already have.</p></div></li>
+            <li><span class="step-n" aria-hidden="true">2</span><div><h3>Tag</h3><p>It suggests the lines worth keeping. One click files them under a theme.</p></div></li>
+            <li><span class="step-n" aria-hidden="true">3</span><div><h3>Search</h3><p>Anyone on the team types a word and hears the customer say it.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="product" id="product" aria-labelledby="product-h" tabindex="-1">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="product-h">Every tile below is working software. Go ahead and use it.</h2>
+            <p>Play the call, switch themes, press a shortcut, turn on redaction. Nothing here is a screenshot.</p>
+          </div>
+          <Bento />
+        </div>
+      </section>
+
+      <section class="price-sec" id="pricing" aria-labelledby="pricing-h" tabindex="-1">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="pricing-h">Pay for the people who tag. Everyone who listens is free.</h2>
+            <p>Prices in US dollars, before tax. Switch to annual billing to see what you save.</p>
+          </div>
+          <Pricing />
+        </div>
+      </section>
+
+      <section class="faq" id="faq" aria-labelledby="faq-h" tabindex="-1">
+        <div class="wrap faq-in">
+          <h2 id="faq-h">Questions teams ask before the trial</h2>
+          <div class="faq-list">
+            {faqs.map((f, i) => (
+              <details open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="final" id="start" aria-labelledby="start-h" tabindex="-1">
+        <div class="wrap final-in">
+          <h2 id="start-h" class="statement">Your next roadmap decision is in a call you already had.</h2>
+          <form class="signup" data-signup novalidate>
+            <label for="fn-email">Work email</label>
+            <div class="signup-row">
+              <input id="fn-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="fn-email-msg" />
+              <button class="btn btn-primary" type="submit">Start free trial</button>
+            </div>
+            <p class="signup-msg" id="fn-email-msg" data-signup-msg aria-live="polite">14 days of the Team plan. No card needed.</p>
+          </form>
+          <div class="demo-box" id="demo" tabindex="-1">
+            <h3>Prefer a walkthrough?</h3>
+            <p>Book 25 minutes with a product researcher. Bring one of your own recordings and leave with a tagged library.</p>
+            <a class="btn btn-ghost-light" href="#demo" data-demo-link>Book a demo</a>
+            <p class="demo-msg" data-demo-msg aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p class="foot-logo">
+          <Mark tone="light" size={22} />
+          Fieldnote
+        </p>
+        <ul class="foot-links">
+          <li><a href="#product">Product</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#demo">Book a demo</a></li>
+        </ul>
+        <p class="foot-note">Fieldnote is a fictional product, designed as a concept site. Every call, quote, person and company in the demo is invented.</p>
+      </div>
+    </footer>
+  </div>
+</DemoLayout>
+
+<style is:global>
+  body:has(.fn) { background: #f4f6fb; margin: 0; }
+</style>
+
+<style>
+  .fn {
+    --fn-paper: #f4f6fb;
+    --fn-surface: #ffffff;
+    --fn-ink: #121a33;
+    --fn-muted: #4b5573;
+    --fn-line: #d9deec;
+    --fn-indigo: #4f5bff;
+    --fn-indigo-ink: #3340e6;
+    --fn-tint: #e7e9ff;
+    --fn-sans: 'Onest Variable', 'Segoe UI', system-ui, sans-serif;
+    --fn-serif: 'Instrument Serif', Georgia, serif;
+    background: var(--fn-paper);
+    color: var(--fn-ink);
+    font-family: var(--fn-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1280px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--fn-ink); color: #fff; padding: 0.6rem 1rem; border-radius: 6px; }
+  .skip:focus { top: 1rem; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--fn-indigo); outline-offset: 3px; }
+  main:focus, section:focus, .demo-box:focus { outline: none; }
+
+  /* header */
+  .top { position: sticky; top: 0; z-index: 50; background: rgb(244 246 251 / 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; }
+  .top-in { display: flex; align-items: center; gap: 2rem; height: 68px; }
+  .logo { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; text-decoration: none; }
+  .top nav ul { list-style: none; display: flex; gap: 0.3rem; margin: 0; padding: 0; }
+  .top nav a { text-decoration: none; padding: 0.55rem 0.75rem; border-radius: 6px; font-size: 0.95rem; color: var(--fn-muted); }
+  .top nav a:hover { color: var(--fn-ink); background: #e8ebf4; }
+  .top-cta { margin-left: auto; display: flex; align-items: center; gap: 1.1rem; }
+  .link-quiet { font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 0.4rem 0.2rem; }
+  .link-quiet:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 1.4rem; border-radius: 8px; font: 650 1rem/1 var(--fn-sans); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; white-space: nowrap; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+  .btn-sm { min-height: 40px; padding: 0 1rem; font-size: 0.92rem; }
+  .btn-primary { background: var(--fn-indigo); color: #fff; }
+  .btn-primary:hover { background: var(--fn-ink); }
+  .btn-ghost { border-color: var(--fn-ink); color: var(--fn-ink); }
+  .btn-ghost:hover { background: var(--fn-ink); color: #fff; }
+  .btn-ghost-light { border-color: #cfd4ea; color: #fff; }
+  .btn-ghost-light:hover { background: #fff; color: var(--fn-ink); }
+
+  /* hero */
+  .hero { position: relative; padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .hero-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 1.6rem; align-items: end; margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+  h1 { grid-column: 1 / 9; margin: 0; display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+  .brand { display: inline-flex; align-items: center; gap: 0.16em; font-size: clamp(3.6rem, 1.6rem + 7vw, 8.25rem); line-height: 0.9; font-weight: 700; letter-spacing: -0.058em; margin-left: -0.04em; }
+  .brand :global(.brand-mark) { width: 0.74em; height: 0.74em; flex: none; transform: translateY(0.03em); }
+  .claim { font-size: clamp(1.45rem, 1.05rem + 1.35vw, 2.4rem); line-height: 1.12; font-weight: 560; letter-spacing: -0.03em; max-width: 24ch; text-wrap: balance; color: var(--fn-ink); }
+  .hero-side { grid-column: 9 / 13; }
+  .lede { margin: 0 0 1.4rem; font-size: 1.08rem; line-height: 1.55; color: #2c3552; max-width: 40ch; }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.4rem; }
+  .link-under { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; min-height: 44px; display: inline-flex; align-items: center; }
+  .trust { margin: 0.9rem 0 0; font-size: 0.88rem; color: var(--fn-muted); }
+  .hero-app { position: relative; }
+
+  /* why */
+  .why { padding: clamp(4rem, 9vw, 8rem) 0 clamp(3rem, 6vw, 5rem); }
+  .why-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 3rem; }
+  .statement { font-family: var(--fn-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; margin: 0; }
+  .why .statement { grid-column: 1 / 11; font-size: clamp(2.2rem, 1.2rem + 3.8vw, 4.6rem); text-wrap: balance; }
+  .steps { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--fn-ink); }
+  .steps li { display: flex; gap: 1rem; padding: 1.4rem 1.5rem 0 0; }
+  .steps li + li { padding-left: 1.5rem; border-left: 1px solid var(--fn-line); }
+  .step-n { font: 400 2.2rem/1 var(--fn-serif); color: var(--fn-indigo); min-width: 1.2rem; }
+  .steps h3 { margin: 0 0 0.35rem; font-size: 1.1rem; font-weight: 650; }
+  .steps p { margin: 0; color: var(--fn-muted); max-width: 32ch; }
+
+  /* section heads */
+  .product, .price-sec, .faq { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 0.8rem; align-items: end; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
+  .sec-head h2 { grid-column: 1 / 8; margin: 0; font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); line-height: 1.04; font-weight: 620; letter-spacing: -0.035em; text-wrap: balance; }
+  .sec-head p { grid-column: 9 / 13; margin: 0; color: var(--fn-muted); max-width: 38ch; }
+  .price-sec { background: var(--fn-surface); border-top: 1px solid var(--fn-line); border-bottom: 1px solid var(--fn-line); }
+
+  /* faq */
+  .faq-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .faq h2 { grid-column: 1 / 5; margin: 0; font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); line-height: 1.04; font-weight: 620; letter-spacing: -0.035em; align-self: start; position: sticky; top: 96px; }
+  .faq-list { grid-column: 6 / 13; border-top: 1px solid var(--fn-ink); }
+  details { border-bottom: 1px solid var(--fn-line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; font-weight: 600; font-size: 1.08rem; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 12px; height: 12px; margin-top: 0.35em; background: linear-gradient(var(--fn-ink), var(--fn-ink)) center / 100% 2px no-repeat, linear-gradient(var(--fn-ink), var(--fn-ink)) center / 2px 100% no-repeat; transition: transform 0.2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 1.3rem; color: #2c3552; max-width: 60ch; }
+
+  /* final */
+  .final { background: var(--fn-ink); color: #e9ecf8; padding: clamp(4rem, 9vw, 7.5rem) 0 clamp(4.5rem, 9vw, 7rem); }
+  .final-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 3rem; }
+  .final .statement { grid-column: 1 / 10; font-size: clamp(2.3rem, 1.2rem + 4.2vw, 5rem); color: #fff; text-wrap: balance; }
+  .signup { grid-column: 1 / 7; }
+  .signup label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+  .signup-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .signup input { flex: 1 1 240px; min-height: 50px; border-radius: 8px; border: 1.5px solid #4b5573; background: #1b2442; color: #fff; padding: 0 1rem; font: inherit; }
+  .signup input::placeholder { color: #8f97b5; }
+  .signup input:focus-visible { outline: 2px solid #9aa2ff; outline-offset: 2px; border-color: #9aa2ff; }
+  .signup input[aria-invalid='true'] { border-color: #ff9b9b; }
+  .signup-msg { margin: 0.7rem 0 0; color: #b8bfd8; font-size: 0.92rem; }
+  .signup-msg.err { color: #ffb4b4; }
+  .signup-msg.ok { color: #c3c8ff; font-weight: 600; }
+  .final .btn-primary:hover { background: #fff; color: var(--fn-ink); }
+  .final :focus-visible { outline-color: #9aa2ff; }
+  .demo-box { grid-column: 8 / 13; border-left: 1px solid #36405f; padding-left: clamp(1.2rem, 3vw, 2.4rem); }
+  .demo-box h3 { margin: 0 0 0.5rem; font-size: 1.2rem; font-weight: 650; }
+  .demo-box p { margin: 0 0 1.2rem; color: #b8bfd8; max-width: 40ch; }
+  .demo-msg { margin: 0.8rem 0 0 !important; color: #c3c8ff !important; font-size: 0.9rem; }
+
+  /* footer */
+  .foot { background: #0c1226; color: #b8bfd8; padding: 2.5rem 0 6.5rem; font-size: 0.92rem; }
+  .foot-in { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; }
+  .foot-logo { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; color: #fff; font-weight: 700; font-size: 1.05rem; }
+  .foot-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0; padding: 0; }
+  .foot-links a { text-decoration: none; display: inline-block; padding: 0.3rem 0; }
+  .foot-links a:hover { color: #fff; text-decoration: underline; }
+  .foot-note { flex-basis: 100%; margin: 0.5rem 0 0; color: #8f97b5; }
+
+  @media (max-width: 1000px) {
+    h1 { grid-column: 1 / -1; }
+    .hero-side { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; column-gap: 2rem; align-items: end; }
+    .hero-side .lede { margin: 0; }
+    .hero-side .trust { grid-column: 1 / -1; }
+    .sec-head h2, .sec-head p { grid-column: 1 / -1; }
+    .faq h2 { grid-column: 1 / -1; position: static; margin-bottom: 1.5rem; }
+    .faq-list { grid-column: 1 / -1; }
+    .signup, .demo-box, .final .statement { grid-column: 1 / -1; }
+    .demo-box { border-left: 0; border-top: 1px solid #36405f; padding: 2rem 0 0; }
+  }
+  @media (max-width: 760px) {
+    .top nav { display: none; }
+    .top-in { height: 60px; gap: 1rem; }
+    .top-cta .link-quiet { display: none; }
+    .hero { padding-top: 1.5rem; }
+    .hero-side { display: block; }
+    .hero-side .lede { margin-bottom: 1.2rem; }
+    .ctas .btn { flex: 1 1 100%; }
+    .steps { grid-template-columns: 1fr; }
+    .steps li, .steps li + li { padding: 1.2rem 0; border-left: 0; border-bottom: 1px solid var(--fn-line); }
+    .why .statement { grid-column: 1 / -1; }
+    .signup-row .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-rise] { animation: fn-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-app[data-rise] { animation-delay: 0.12s; }
+  }
+  @keyframes fn-rise { from { opacity: 0; transform: translateY(18px); } }
+  @media (prefers-reduced-motion: reduce) {
+    summary::after, .btn { transition: none; }
+  }
+</style>
+
+<script>
+  import { initPage } from '../../components/demos/fieldnote/page';
+  initPage();
+</script>

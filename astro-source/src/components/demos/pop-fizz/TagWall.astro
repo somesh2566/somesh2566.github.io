@@ -1,0 +1,69 @@
+---
+// "Tag us" wall: what fans post. The owner's tag-* photos when supplied; until then the fruit photo for that
+// flavour, then the closest real citrus/ice photo, each with a caption written for the photo actually shown.
+import { pick } from './images';
+
+type Shot = { ai: string; who: string; cap: string; alt: string; fruit: string; fb: string; pos: string; fbCap: string; fbAlt: string };
+const shots: Shot[] = [
+  { ai: 'tag-pool', who: '@juno.wav', cap: 'pool day, 31°', alt: 'A Cherry Riot can on the hot tiled edge of a pool next to a pink ring', fruit: 'fruit-cherry', fb: 'citrus-pink', pos: '50% 20%', fbCap: 'blood orange season', fbAlt: 'Halved blood oranges and pink grapefruit' },
+  { ai: 'tag-desk', who: '@sami.k', cap: '3am essay fuel', alt: 'A Lime Rave can on a desk at night next to an open laptop', fruit: 'fruit-lime', fb: 'citrus-wheels', pos: '30% 62%', fbCap: 'lime o’clock', fbAlt: 'Slices of lime and grapefruit' },
+  { ai: 'tag-picnic', who: '@ama.eats', cap: 'roof picnic', alt: 'A Yuzu Zing can on a checked blanket on a rooftop at golden hour', fruit: 'fruit-yuzu', fb: 'citrus-spread', pos: '50% 48%', fbCap: 'picnic prep', fbAlt: 'Halved oranges, lemons and limes on a table' },
+  { ai: 'tag-gig', who: '@lio_mx', cap: 'front row, no regrets', alt: 'A hand holding up a Grape Static can at a concert', fruit: 'fruit-grape', fb: 'ice-fruit', pos: '50% 55%', fbCap: 'berry ice for the cooler', fbAlt: 'Blackberries and raspberries frozen into ice cubes' },
+  { ai: 'tag-bus', who: '@noor.x', cap: 'bus home, golden hour', alt: 'A Blood Orange Bop can on a bus window ledge at sunset', fruit: 'fruit-orange', fb: 'glass-cubes', pos: '62% 50%', fbCap: 'the fridge, but make it glass', fbAlt: 'Pink, green and blue glass cubes' },
+  { ai: 'tag-beach', who: '@dee.on.film', cap: 'low tide, cold can', alt: 'An Ice Berry can pushed into wet sand as a small wave comes in', fruit: 'fruit-berry', fb: 'citrus-wheels', pos: '70% 22%', fbCap: 'grapefruit for the jug', fbAlt: 'A halved pink grapefruit' },
+];
+const SIZES = '(max-width: 560px) 44vw, (max-width: 1000px) 30vw, 200px';
+const rot = [-3, 2, -1.5, 3, -2, 1.5];
+const items = shots.map((s) => {
+  const tag = pick([s.ai], SIZES);
+  if (tag) return { ...s, img: tag, caption: s.cap, alt: s.alt, pos: undefined as string | undefined };
+  const fruit = pick([s.fruit], SIZES);
+  if (fruit) return { ...s, img: fruit, caption: s.fbCap, alt: '', pos: undefined };
+  return { ...s, img: pick([], SIZES, s.fb)!, caption: s.fbCap, alt: s.fbAlt, pos: s.pos };
+});
+const allTagged = items.every((i) => i.caption === i.cap);
+---
+<section class="tag" aria-labelledby="tag-title">
+  <span class="anchor" id="tag"></span>
+  <div class="top">
+    <h2 id="tag-title">tag us <span>#popfizzpit</span></h2>
+    <p>Post your can, tag <strong>@popfizz</strong>, and we send a sheet of stickers to our favourite every Friday.</p>
+  </div>
+  <ul class="wall" role="list">
+    {items.map((s, i) => (
+      <li class="pol" style={`--r:${rot[i]}deg`}>
+        <figure>
+          <img src={s.img.src} srcset={s.img.srcset} sizes={s.img.sizes} width={s.img.width} height={s.img.height} alt={s.alt} loading="lazy" decoding="async" style={s.pos ? `object-position:${s.pos}` : undefined} />
+          <figcaption><span class="cap">{s.caption}</span><span class="who">{s.who}</span></figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+  <p class="fine">{allTagged ? 'Photos made for this concept. Handles are fictional.' : 'Handles are fictional.'}</p>
+</section>
+
+<style>
+  section { position: relative; }
+  .anchor { position: absolute; top: -76px; left: 0; }
+  .tag { background: var(--butter); padding: clamp(3.5rem, 7vw, 6rem) var(--gutter) clamp(3.5rem, 6vw, 5rem); overflow: hidden; }
+  .top { max-width: 1300px; margin: 0 auto clamp(2rem, 4vw, 3.5rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.8rem, 1.8rem + 4.4vw, 6rem); line-height: 0.86; letter-spacing: -0.02em; margin: 0; }
+  h2 span { display: block; font-size: 0.42em; margin-top: 0.5rem; color: var(--pop-deep); }
+  .top p { margin: 0; max-width: 34ch; line-height: 1.6; font-size: 0.95rem; }
+  .wall { list-style: none; margin: 0 auto; padding: 0; max-width: 1300px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.75rem); }
+  .pol { rotate: var(--r); transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .pol:nth-child(even) { translate: 0 1.5rem; }
+  .pol:hover { rotate: 0deg; }
+  figure { margin: 0; background: #fff; padding: 7% 7% 0; border-radius: 4px; box-shadow: 0 14px 24px -14px rgb(42 23 64 / 0.45), 0 0 0 1px rgb(42 23 64 / 0.06); }
+  figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+  figcaption { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.7rem 0 0.9rem; }
+  .cap { font-family: var(--display); font-size: clamp(0.9rem, 0.8rem + 0.35vw, 1.1rem); line-height: 1.05; }
+  .who { font-size: 0.72rem; font-weight: 600; color: rgb(42 23 64 / 0.8); }
+  .fine { max-width: 1300px; margin: 2.75rem auto 0; font-size: 0.78rem; }
+  @media (max-width: 1000px) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; } }
+  @media (max-width: 560px) {
+    .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.9rem; }
+    .pol:nth-child(even) { translate: 0 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pol { transition: none; } }
+</style>

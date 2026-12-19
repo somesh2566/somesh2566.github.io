@@ -1,0 +1,27 @@
+---
+// The day at the house in four photographs of one composition (dawn, noon, dusk, night), stacked in order.
+// scene.ts fades each one in over the one before it as you scroll, so there is never a dip to black between them.
+// The page passes the owner's matched four-frame set when it exists, else four real photos of the hotel's day.
+type Frame = { src: string; srcset: string; sizes: string; width: number; height: number };
+interface Props { frames: Frame[] }
+const { frames } = Astro.props;
+---
+<div class="frames" data-frames>
+  {frames.map((f, i) => <img {...f} alt="" loading="lazy" decoding="async" data-frame={i} style={i === 0 ? undefined : 'opacity:0'} />)}
+</div>
+
+<style>
+  .frames { position: absolute; inset: 0; overflow: hidden; background: #0b111b; }
+  .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; will-change: opacity; }
+  /* a quiet scrim on the side the chapter copy sits, and under the masthead */
+  .frames::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgb(8 12 20 / 0.5) 0, rgb(8 12 20 / 0) 160px),
+      linear-gradient(90deg, rgb(8 12 20 / 0.62) 0%, rgb(8 12 20 / 0.32) 34%, rgb(8 12 20 / 0) 58%);
+  }
+  @media (max-width: 759px) {
+    .frames img { object-position: 50% 50%; }
+    .frames::after { background: linear-gradient(180deg, rgb(8 12 20 / 0.45) 0, rgb(8 12 20 / 0) 140px); }
+  }
+</style>

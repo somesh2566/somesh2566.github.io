@@ -1,0 +1,110 @@
+---
+// Shop grid: one tile per flavour. The can photo (can-<id>) fills the tile when the owner has supplied it; until then
+// the flat can drawing stands on the same pale flavour backdrop, so both states share one layout.
+import Can from './Can.astro';
+import { flavours, packs, money } from './data';
+import { pick } from './images';
+const SIZES = '(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 300px';
+---
+<section class="shop" aria-labelledby="shop-title">
+  <span class="anchor" id="shop"></span>
+  <div class="head">
+    <h2 id="shop-title">pick your fizz</h2>
+    <fieldset class="packs" data-pack-toggle>
+      <legend>Pack size</legend>
+      <div class="seg">
+        {packs.map((p) => (
+          <label>
+            <input type="radio" name="pf-pack" value={p.size} checked={p.size === 12} />
+            <span><b>{p.size}</b> cans <em>{money(p.price)}</em></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+  <p class="perk">Every pack ships in 2 days. The 12-pack works out at $2 a can.</p>
+
+  <ul class="grid" role="list">
+    {flavours.map((f) => {
+      const can = pick([`can-${f.id}`], SIZES);
+      return (
+        <li class="tile" style={`--c:${f.body};--t:${f.tint}`}>
+          <div class:list={['art', { photo: !!can }]}>
+            {can
+              ? <img src={can.src} srcset={can.srcset} sizes={can.sizes} width={can.width} height={can.height} alt={`A can of Pop Fizz ${f.name}`} loading="lazy" decoding="async" />
+              : <div class="can-wrap" data-spring-can><Can flavour={f} /></div>}
+          </div>
+          <div class="meta">
+            <h3>{f.name}</h3>
+            <p class="note">{f.note}</p>
+            <div class="buy">
+              <p class="price"><span data-price>{money(24)}</span> <span class="per" data-per>12 cans, $2 each</span></p>
+              <button class="add" type="button" data-quick-add={f.id} data-spring aria-label={`Quick add ${f.name}, 12-pack, $24`}>
+                <span aria-hidden="true">+</span> Add
+              </button>
+            </div>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  section { position: relative; }
+  .anchor { position: absolute; top: -76px; left: 0; }
+  .shop { max-width: 1440px; margin-inline: auto; padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(2rem, 4vw, 3rem); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 2rem; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 2rem + 4.6vw, 6.4rem); line-height: 0.85; margin: 0; letter-spacing: -0.02em; }
+  .packs { border: 0; padding: 0; margin: 0; }
+  .packs legend { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.5rem; padding: 0; }
+  .seg { display: inline-flex; padding: 5px; gap: 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+  .seg label { position: relative; cursor: pointer; }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seg span { display: flex; align-items: baseline; gap: 0.35rem; padding: 0.7rem 1rem; border-radius: 999px; font-size: 0.82rem; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+  .seg b { font-family: var(--display); font-weight: 400; font-size: 1.25rem; }
+  .seg em { font-style: normal; font-weight: 700; opacity: 0.75; }
+  .seg input:checked + span { background: var(--ink); color: #fff; }
+  .seg input:focus-visible + span { outline: 3px solid var(--pop-deep); outline-offset: 2px; }
+  .seg label:hover input:not(:checked) + span { background: var(--sky); }
+  .perk { margin: 1.25rem 0 0; font-size: 0.9rem; }
+
+  .grid { list-style: none; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1rem, 2.5vw, 2.5rem); }
+  .tile { display: grid; grid-template-rows: auto 1fr; gap: 1rem; }
+  /* every tile is the same 4:5 frame as the can photos, on the flavour's pale backdrop */
+  .art {
+    position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
+    background: var(--t); box-shadow: inset 0 0 0 2px rgb(42 23 64 / 0.08);
+    display: grid; place-items: center;
+  }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .can-wrap { width: 40%; rotate: -4deg; }
+  .tile:nth-child(even) .can-wrap { rotate: 4deg; }
+  .meta { display: grid; align-content: start; }
+  h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.4rem, 1.1rem + 0.9vw, 2rem); line-height: 1; margin: 0 0 0.4rem; }
+  .note { margin: 0 0 1rem; font-size: 0.82rem; line-height: 1.45; }
+  .buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+  .price { margin: 0; font-weight: 800; font-size: 1.1rem; }
+  .per { font-weight: 500; font-size: 0.78rem; }
+  .add {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    min-height: 44px; padding: 0 1.2rem; border-radius: 999px; cursor: pointer;
+    font: 700 0.85rem/1 var(--ui); color: var(--ink);
+    border: 2px solid var(--ink); background: var(--c);
+  }
+  .add:hover { background: #fff; }
+  .add span { font-family: var(--display); font-size: 1.3rem; line-height: 0; }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .grid { gap: 2rem 0.75rem; }
+    .art { border-radius: 16px; }
+    .can-wrap { width: 46%; }
+    h3 { font-size: 1.25rem; }
+    .note { font-size: 0.75rem; margin-bottom: 0.75rem; }
+    .per { display: block; }
+    .seg span { padding: 0.65rem 0.7rem; font-size: 0.75rem; }
+    .seg em { display: none; }
+    .add { padding: 0 1rem; }
+  }
+</style>

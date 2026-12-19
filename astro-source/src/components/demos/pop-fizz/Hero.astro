@@ -1,0 +1,175 @@
+---
+import Logo from './Logo.astro';
+import Photo from './Photo.astro';
+import { PIT_SIZES } from './data';
+import { pick } from './images';
+// The glass-cubes photo behind the stickers is the page's LCP image: eager + preloaded in pop-fizz.astro with PIT_SIZES.
+// Stickers are type and shape only (badges, a bolt, a speech bubble) plus real fruit slices cut from the citrus photos.
+// Once the owner's can photo arrives, a cherry can joins the pile as a photo sticker.
+
+const burst = Array.from({ length: 32 }, (_, i) => {
+  const a = (i / 32) * Math.PI * 2, r = i % 2 ? 50 : 64;
+  return `${(65 + Math.cos(a) * r).toFixed(1)},${(65 + Math.sin(a) * r).toFixed(1)}`;
+}).join(' ');
+const scallop = Array.from({ length: 40 }, (_, i) => {
+  const a = (i / 40) * Math.PI * 2, r = i % 2 ? 44 : 48;
+  return `${(50 + Math.cos(a) * r).toFixed(1)},${(50 + Math.sin(a) * r).toFixed(1)}`;
+}).join(' ');
+// static pile (used with JS off and for reduced motion): left %, top %, rotation, size in px before the --k scale
+const place = (l: number, t: number, r: number, w: number, h: number) =>
+  `left:${l}%;top:${t}%;rotate:${r}deg;width:calc(var(--k) * ${w}px);height:calc(var(--k) * ${h}px)`;
+const slices = [
+  { src: '/media/pop-fizz/sticker-lime.webp', pos: place(56, 56, 0, 104, 104) },
+  { src: '/media/pop-fizz/sticker-yuzu.webp', pos: place(76, 34, 0, 112, 112) },
+  { src: '/media/pop-fizz/sticker-grapefruit.webp', pos: place(4, 34, 0, 96, 96) },
+];
+const can = pick(['can-cherry'], '120px');
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="copy">
+    <h1 id="hero-title"><Logo class="hero-logo" title="Pop Fizz" /><span class="sr-only">, low-sugar soda</span></h1>
+    <p class="tagline">all fizz, no crash.</p>
+    <p class="lede">Low-sugar soda in six fruit flavours. 5g of sugar a can, 10% real juice, bubbles that bite back.</p>
+    <div class="cta-row">
+      <a class="btn-pop" href="#shop" data-spring data-pick-pack="12">Shop the 12-pack</a>
+      <p class="cta-note"><strong>12 cans, $24</strong> Free shipping from $35</p>
+    </div>
+    <a class="quiet" href="#mix">Or build a mixed pack</a>
+  </div>
+
+  <div class="window" data-sticker-root>
+    <div class="titlebar">
+      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="wtitle">sticker_pit.exe</p>
+      <button class="shake" type="button" data-shake data-spring>Shake</button>
+    </div>
+    <p class="sr-only" id="pit-desc">A pile of Pop Fizz stickers: a 5g sugar badge, a heart, a lightning bolt, a no crash pill, a pop speech bubble, a 25 calorie badge, bubbles and three real fruit slices. Drag and fling them with a mouse or finger, or press Shake.</p>
+    <div class="pit" data-pit aria-describedby="pit-desc" role="group" aria-label="Sticker pit">
+      <Photo name="glass-cubes" eager class="pit-bg" sizes={PIT_SIZES} alt="" />
+      <span class="pit-tint" aria-hidden="true"></span>
+      <div class="sticker" data-sticker style={place(6, 62, -12, 130, 130)}><div class="st-in">
+        <svg viewBox="0 0 130 130" aria-hidden="true"><polygon points={burst} fill="#EC6BA2" class="cut" /><text x="65" y="66" text-anchor="middle" font-size="40" class="bf" fill="#2A1740">5g</text><text x="65" y="90" text-anchor="middle" font-size="17" class="bf" fill="#2A1740">sugar</text></svg>
+      </div></div>
+      <div class="sticker" data-sticker style={place(30, 70, 8, 120, 108)}><div class="st-in">
+        <svg viewBox="0 0 120 108" aria-hidden="true"><path class="cut" fill="#A991DE" d="M60 100 C14 72 2 44 18 24 C32 8 54 12 60 30 C66 12 88 8 102 24 C118 44 106 72 60 100Z" /><text x="60" y="58" text-anchor="middle" font-size="20" class="bf" fill="#2A1740" transform="rotate(-8 60 58)">fizz u</text></svg>
+      </div></div>
+      <div class="sticker" data-sticker style={place(46, 30, 14, 78, 118)}><div class="st-in">
+        <svg viewBox="0 0 80 120" aria-hidden="true"><polygon class="cut" fill="#F2CF5B" points="50,4 8,70 38,70 26,116 72,44 42,44 58,4" /></svg>
+      </div></div>
+      <div class="sticker" data-sticker style={place(24, 46, 16, 158, 64)}><div class="st-in">
+        <svg viewBox="0 0 160 64" aria-hidden="true"><rect class="cut" x="4" y="4" width="152" height="56" rx="28" fill="#DDF1F6" /><rect x="10" y="10" width="140" height="44" rx="22" fill="none" stroke="#2A1740" stroke-width="3" stroke-dasharray="6 6" /><text x="80" y="41" text-anchor="middle" font-size="22" class="bf" fill="#2A1740">no crash</text></svg>
+      </div></div>
+      <div class="sticker" data-sticker style={place(40, 10, -4, 126, 100)}><div class="st-in">
+        <svg viewBox="0 0 130 100" aria-hidden="true"><path class="cut" fill="#F39A62" d="M65 6 C108 6 124 26 124 46 C124 68 104 84 70 84 L40 96 L46 80 C20 74 6 62 6 46 C6 24 26 6 65 6Z" /><text x="65" y="58" text-anchor="middle" font-size="34" class="bf" fill="#2A1740">pop!</text></svg>
+      </div></div>
+      <div class="sticker" data-sticker style={place(14, 10, 6, 100, 100)}><div class="st-in">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><polygon class="cut" points={scallop} fill="#9BD06C" /><text x="50" y="50" text-anchor="middle" font-size="26" class="bf" fill="#2A1740">25</text><text x="50" y="70" text-anchor="middle" font-size="14" class="bf" fill="#2A1740">cal a can</text></svg>
+      </div></div>
+      <div class="sticker" data-sticker style={place(64, 12, 0, 88, 88)}><div class="st-in">
+        <svg viewBox="0 0 90 90" aria-hidden="true"><g class="cut" fill="#DDF1F6"><circle cx="34" cy="52" r="28" /><circle cx="66" cy="30" r="18" /><circle cx="70" cy="70" r="12" /></g><g fill="#fff"><circle cx="24" cy="42" r="7" /><circle cx="60" cy="24" r="4.5" /><circle cx="66" cy="66" r="3" /></g><g fill="none" stroke="#7FC3E3" stroke-width="2.5"><circle cx="34" cy="52" r="28" /><circle cx="66" cy="30" r="18" /><circle cx="70" cy="70" r="12" /></g></svg>
+      </div></div>
+      {slices.map((s) => (
+        <div class="sticker slice" data-sticker style={s.pos}><div class="st-in">
+          <img src={s.src} width="320" height="320" alt="" loading="lazy" decoding="async" draggable="false" />
+        </div></div>
+      ))}
+      {can && (
+        <div class="sticker can-photo" data-sticker style={place(84, 54, 8, 84, 105)}><div class="st-in">
+          <img src={can.src} srcset={can.srcset} sizes="120px" width={can.width} height={can.height} alt="" loading="lazy" decoding="async" draggable="false" />
+        </div></div>
+      )}
+    </div>
+    <p class="status">Drag and fling. Then screenshot it.</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  h1 { margin: 0 0 clamp(1rem, 2vw, 1.5rem); color: var(--ink); line-height: 0; }
+  h1 :global(.hero-logo) { width: min(100%, 560px); height: auto; }
+  .tagline {
+    margin: 0 0 1.25rem; font-family: var(--display); font-size: clamp(1.7rem, 1.1rem + 2.2vw, 2.9rem); line-height: 1;
+    letter-spacing: -0.01em; color: var(--ink);
+  }
+  .lede { font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem); line-height: 1.6; max-width: 34ch; margin: 0 0 2rem; text-wrap: pretty; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
+  .cta-note { margin: 0; font-size: 0.85rem; line-height: 1.45; }
+  .cta-note strong { font-weight: 700; display: block; }
+  .quiet { display: inline-block; margin-top: 1.25rem; color: var(--ink); font-weight: 600; font-size: 0.9rem; text-underline-offset: 0.25em; text-decoration-thickness: 2px; padding-block: 0.3rem; }
+  .quiet:hover { color: var(--pop-deep); }
+
+  .window {
+    position: relative;
+    border-radius: 22px;
+    background: #fff;
+    padding: 6px;
+    box-shadow: 0 0 0 2px var(--ink), 0 10px 0 -2px var(--ink);
+  }
+  .titlebar {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+    border-radius: 16px 16px 6px 6px;
+    background: var(--sky);
+  }
+  .lights { display: flex; gap: 6px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--pop); box-shadow: inset 0 0 0 2px var(--ink); }
+  .lights i:nth-child(2) { background: #F2CF5B; }
+  .lights i:nth-child(3) { background: #9BD06C; }
+  .wtitle { margin: 0; flex: 1; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.02em; }
+  .shake {
+    font: 700 0.85rem/1 var(--ui); color: var(--ink);
+    min-height: 40px; padding: 0 1.1rem; border-radius: 999px; border: 2px solid var(--ink); cursor: pointer;
+    background: #fff;
+  }
+  .shake:hover { background: var(--pop-soft); }
+  .pit {
+    --k: 1.4;
+    position: relative;
+    height: clamp(400px, 34vw, 500px);
+    overflow: hidden;
+    border-radius: 6px 6px 16px 16px;
+    margin-top: 6px;
+    background: var(--sky);
+    touch-action: pan-y;
+  }
+  /* photo floor of glass cubes, washed toward the page's sky blue so the stickers stay the loudest thing */
+  .pit :global(.pit-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; pointer-events: none; user-select: none; }
+  .pit-tint { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(221 241 246 / 0.55), rgb(221 241 246 / 0.25)); }
+  .sticker {
+    position: absolute;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+    filter: drop-shadow(0 4px 0 rgb(42 23 64 / 0.16));
+  }
+  .sticker:global(.is-held) { cursor: grabbing; filter: drop-shadow(0 14px 10px rgb(42 23 64 / 0.22)); }
+  .st-in, .st-in :global(svg) { width: 100%; height: 100%; display: block; }
+  .sticker :global(.cut) { stroke: #fff; stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+  .sticker :global(.bf) { font-family: var(--display); }
+  /* real fruit slices: a round die-cut with the same white sticker edge as the drawn ones */
+  .slice .st-in { border-radius: 50%; background: #fff; padding: calc(var(--k) * 4px); box-sizing: border-box; }
+  .slice img, .can-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; pointer-events: none; }
+  .slice img { border-radius: 50%; }
+  .can-photo .st-in { border-radius: 14px; background: #fff; padding: calc(var(--k) * 4px); box-sizing: border-box; }
+  .can-photo img { border-radius: 10px; }
+  .status { margin: 0; padding: 0.55rem 0.8rem 0.35rem; font-size: 0.78rem; font-weight: 600; text-align: right; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 1.5rem; gap: 2.25rem; }
+    h1 :global(.hero-logo) { width: min(100%, 420px); }
+    .pit { --k: 0.9; height: 360px; }
+    .status { text-align: left; }
+    .lede { margin-bottom: 1.5rem; }
+  }
+</style>

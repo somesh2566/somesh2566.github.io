@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "live-site", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "4173", "--bind", "127.0.0.1"], "port": 4173 },
+    { "name": "astro-dev", "runtimeExecutable": "pnpm", "runtimeArgs": ["--dir", "astro-source", "dev", "--port", "4321", "--host", "127.0.0.1"], "port": 4321 }
+  ]
+}

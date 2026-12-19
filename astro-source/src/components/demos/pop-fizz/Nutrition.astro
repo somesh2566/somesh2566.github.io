@@ -1,0 +1,82 @@
+---
+// Sugar, read in two seconds: two bars on one scale, in grams, cut into teaspoon blocks (1 teaspoon = 4g).
+// Figures are illustrative for a fictional brand.
+const TSP = 4;
+const MAX = 36; // scale end in grams: a whole number of teaspoons, just past the cola
+const rows = [
+  { who: 'Pop Fizz', g: 5, tsp: 'about 1 teaspoon', me: true },
+  { who: 'Typical cola', g: 35, tsp: 'about 9 teaspoons', me: false },
+];
+---
+<section class="inside" aria-labelledby="inside-title" style={`--blocks:${MAX / TSP}`}>
+  <span class="anchor" id="inside"></span>
+  <div class="wrap">
+    <h2 id="inside-title">what's inside a can</h2>
+    <p class="claim">7 times less sugar than a typical cola.</p>
+
+    <figure class="sugar">
+      <ul class="rows" role="list">
+        {rows.map((r) => (
+          <li class:list={['row', { me: r.me }]}>
+            <p class="who"><span class="name">{r.who}</span> <span class="g">{r.g}g sugar</span> <span class="tsp">{r.tsp}</span></p>
+            <div class="track" aria-hidden="true"><span class="fill" style={`width:${(r.g / MAX) * 100}%`}></span></div>
+          </li>
+        ))}
+      </ul>
+      <figcaption>Each block is one teaspoon of sugar (4g), in a 330ml can.</figcaption>
+    </figure>
+
+    <div class="facts">
+      <table>
+        <caption>Per 330ml can</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Nutrient</span></th><th scope="col">Pop Fizz</th><th scope="col">Typical cola</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Calories</th><td>25</td><td>140</td></tr>
+          <tr><th scope="row">Sugar</th><td>5g</td><td>35g</td></tr>
+          <tr><th scope="row">Real fruit juice</th><td>10%</td><td>0%</td></tr>
+          <tr><th scope="row">Sweetened with</th><td>Fruit, a little cane sugar, monk fruit</td><td>Sugar or glucose syrup</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Illustrative figures for a fictional brand. "Typical cola" is an average of full-sugar colas, not a named product.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { position: relative; }
+  .anchor { position: absolute; top: -76px; left: 0; }
+  .inside { background: var(--lilac); margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(3.5rem, 7vw, 6rem) var(--gutter); border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; }
+  .wrap { max-width: 1100px; margin-inline: auto; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 1.8rem + 3.6vw, 5.2rem); line-height: 0.9; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+  .claim { margin: 0 0 clamp(2rem, 4vw, 3rem); font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.4rem); font-weight: 600; line-height: 1.35; max-width: 30ch; }
+
+  .sugar { margin: 0 0 clamp(2.5rem, 5vw, 4rem); padding: clamp(1.25rem, 3vw, 2.25rem); background: #fff; border-radius: 28px; }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+  .who { margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .name { font-family: var(--display); font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); line-height: 1; }
+  .g { font-weight: 800; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem); }
+  .tsp { font-size: 0.82rem; color: rgb(42 23 64 / 0.78); }
+  /* the empty track shows the scale; white gaps every 4g turn both bars into teaspoon blocks */
+  .track { position: relative; height: clamp(30px, 4vw, 44px); border-radius: 10px; background: rgb(42 23 64 / 0.05); overflow: hidden; }
+  .fill { position: absolute; inset: 0 auto 0 0; background: #B6AECB; }
+  .me .fill { background: var(--pop); }
+  .track::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent calc(100% - 4px), #fff calc(100% - 4px)) 0 0 / calc(100% / var(--blocks)) 100% repeat-x;
+  }
+  figcaption { margin-top: 1.25rem; font-size: 0.8rem; color: rgb(42 23 64 / 0.78); }
+
+  .facts { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: end; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 0.75rem; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 0.85rem 0.75rem 0.85rem 0; border-bottom: 1px solid rgb(42 23 64 / 0.16); vertical-align: top; }
+  thead th { font-weight: 700; }
+  tbody th { font-weight: 500; }
+  td:nth-child(2) { font-weight: 700; }
+  .fine { margin: 0; font-size: 0.78rem; max-width: 40ch; line-height: 1.5; color: rgb(42 23 64 / 0.8); }
+  @media (max-width: 700px) {
+    .facts { grid-template-columns: 1fr; }
+    table { font-size: 0.8rem; }
+    .sugar { border-radius: 20px; }
+  }
+</style>

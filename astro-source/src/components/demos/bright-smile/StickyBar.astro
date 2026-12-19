@@ -1,0 +1,53 @@
+---
+import { PHONE_TEL, WHATSAPP } from './contact';
+---
+
+<div class="sticky" data-sticky role="region" aria-label="Quick booking">
+  <a class="book" href="#book">Book a visit</a>
+  <a class="alt" href={WHATSAPP} rel="noopener" target="_blank">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z" class="fill" /></svg>
+    <span>WhatsApp<span class="sr-only"> (opens in a new tab)</span></span>
+  </a>
+  <a class="alt" href={PHONE_TEL}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+    <span>Call</span>
+  </a>
+</div>
+
+<style>
+  .sticky {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 70px;
+    z-index: 60;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--bs-line), 0 12px 30px -8px rgb(11 59 74 / 0.35);
+    transition: translate 0.25s ease, opacity 0.25s ease;
+  }
+  .sticky:global(.is-tucked) { translate: 0 calc(100% + 90px); opacity: 0; pointer-events: none; }
+  @media (min-width: 900px) { .sticky { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .sticky { transition: none; } }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+  .book { flex: 1.4; background: var(--bs-ink); color: #fff; }
+  .alt { flex: 1; color: var(--bs-ink); background: var(--bs-mist); padding: 0 10px; }
+  a:focus-visible { outline: 3px solid var(--bs-mint-deep); outline-offset: 2px; }
+  svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+  svg .fill { fill: currentColor; stroke: none; }
+  @media (max-width: 370px) { .alt > span { font-size: 0.88rem; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

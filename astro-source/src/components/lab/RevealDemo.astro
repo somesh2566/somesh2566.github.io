@@ -1,0 +1,25 @@
+---
+// Stage for "Scroll reveal": the about page of a fictional coffee roaster, told one line at a time.
+// Without JS, or with reduced motion, every line is simply shown in full.
+const lines = [
+  'We roast on Tuesdays and Fridays.',
+  'Small batches, so nothing waits in a warehouse.',
+  'Every bag carries the name of the farm',
+  'and the day it was roasted,',
+  'because fresh is something you can check.',
+];
+---
+<figure class="rv-wrap">
+  <div class="rv">
+    {lines.map((l) => <p class="rv-line">{l}</p>)}
+  </div>
+  <figcaption class="rv-cap">The about page of Kiln Coffee, a small roaster. Scroll slowly.</figcaption>
+</figure>
+
+<style>
+  .rv-wrap { margin: 0; display: grid; gap: 2.5rem; }
+  .rv { display: grid; gap: 0.18em; font-size: var(--step-3); line-height: 1; letter-spacing: -0.03em; font-weight: 700; color: var(--ink); }
+  .rv-line { --rw: 100; font-variation-settings: 'wdth' var(--rw), 'opsz' 96; text-wrap: balance; }
+  .rv-line:nth-child(even) { padding-left: clamp(0rem, 6vw, 6rem); }
+  .rv-cap { font-size: var(--step--1); color: var(--ink-soft); }
+</style>

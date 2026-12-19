@@ -1,0 +1,267 @@
+---
+import { menu, slots, gbp } from './menu';
+import Photo from './Photo.astro';
+import { pic } from './pics';
+// The photographed favourites: the AI menu shoot when supplied (six), else the Unsplash photos that honestly show the item.
+const favourites = menu.flatMap((c) => c.items).filter((it) => it.photo && pic(it.photo.ai, it.photo.fallback));
+---
+
+<section class="order" id="menu" aria-labelledby="menu-title" tabindex="-1">
+  <div class="order-head">
+    <h2 id="menu-title">Tomorrow morning’s menu</h2>
+    <p>Choose what you want, pick a time, and we put it aside with your name on the bag. You pay at the counter when you collect.</p>
+  </div>
+
+  <ul class:list={['favs', `favs-${favourites.length}`]} aria-label="Favourites, photographed this morning">
+    {favourites.map((it) => (
+      <li class="fav">
+        <figure>
+          <Photo ai={it.photo!.ai} name={it.photo!.fallback} alt={it.photo!.alt} sizes={favourites.length > 3 ? '(max-width: 600px) 46vw, (max-width: 1100px) 31vw, 400px' : '(max-width: 600px) 92vw, 600px'} />
+        </figure>
+        <div class="fav-row">
+          <p class="fav-name">{it.name}<span>{gbp(it.price)}</span></p>
+          <button type="button" class="fav-add" data-add={it.id} aria-label={`Add a ${it.name.toLowerCase()} to your order`}>Add</button>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="order-grid">
+    <div class="sheet">
+      {menu.map((cat) => (
+        <section class="cat" aria-labelledby={`cat-${cat.id}`}>
+          <div class="cat-head">
+            <h3 id={`cat-${cat.id}`}>{cat.name}</h3>
+            <p class="hand">{cat.hand}</p>
+          </div>
+          <ul class="items">
+            {cat.items.map((it) => (
+              <li class="item" data-item={it.id} data-name={it.name} data-price={it.price}>
+                <div class="item-main">
+                  <p class="item-line">
+                    <span class="item-name">{it.name}</span>
+                    <span class="leader" aria-hidden="true"></span>
+                    <span class="item-price">{gbp(it.price)}</span>
+                  </p>
+                  <p class="item-note">
+                    {it.note}
+                    {it.soldOutBy11 && (
+                      <span class="sold">
+                        <svg viewBox="0 0 140 44" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 26 C10 10 60 4 104 8 C134 11 138 28 120 36 C92 46 30 44 14 34 C6 28 16 14 40 10" /></svg>
+                        <span>sold out by 11</span>
+                      </span>
+                    )}
+                  </p>
+                </div>
+                <div class="step" role="group" aria-label={`Quantity of ${it.name}`}>
+                  <button type="button" data-dec aria-label={`One less ${it.name}`} disabled>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 C8 9.6 12 10.4 16 9.8" /></svg>
+                  </button>
+                  <output data-qty aria-label={`${it.name} in your order`}>0</output>
+                  <button type="button" data-inc aria-label={`One more ${it.name}`}>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 C8 9.6 12 10.4 16 9.8 M10.2 4 C9.8 8 10.4 12 9.9 16" /></svg>
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <aside class="ticket" id="order" aria-labelledby="ticket-title" tabindex="-1">
+      <form class="ticket-form" data-order novalidate>
+        <h3 id="ticket-title">Your order for tomorrow</h3>
+        <p class="empty" data-empty>Nothing yet. Press + next to anything on the menu.</p>
+        <ul class="lines" data-lines></ul>
+
+        <fieldset class="slots">
+          <legend>Pickup time, tomorrow</legend>
+          <div class="slot-grid">
+            {slots.map((s) => (
+              <label>
+                <input type="radio" name="slot" value={s} />
+                <span>{s}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class="name-l" for="gg-name">Name for the bag</label>
+        <input id="gg-name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="e.g. Sam" />
+
+        <p class="total"><span>Total</span><strong data-total>£0.00</strong></p>
+        <p class="err" data-err aria-live="assertive"></p>
+        <button type="submit" class="reserve">Reserve for pickup</button>
+        <p class="small">Pay at the counter when you collect. Reserved pastries are held until your time, even the ones that sell out by 11.</p>
+      </form>
+
+      <div class="done" data-done tabindex="-1" hidden>
+        <p class="done-hand" data-done-title>See you tomorrow.</p>
+        <p class="done-ref">Order <strong data-done-ref>#0000</strong>, reserved for pickup at <strong data-done-slot></strong>.</p>
+        <ul class="lines" data-done-lines></ul>
+        <p class="total"><span>To pay at the counter</span><strong data-done-total></strong></p>
+        <p class="small">Your bag will be on the shelf behind the counter with your name on it. Plans change? Edit the order until 20:00 tonight.</p>
+        <button type="button" class="edit" data-edit>Change this order</button>
+      </div>
+      <p class="sr-only" aria-live="polite" data-announce></p>
+    </aside>
+  </div>
+
+  <div class="bar" data-bar hidden>
+    <p><strong data-bar-count>0 items</strong> <span data-bar-total>£0.00</span></p>
+    <a href="#order">Review and reserve</a>
+  </div>
+</section>
+
+<style>
+  .order { padding: clamp(4rem, 9vw, 8rem) var(--gut); }
+  .order:focus { outline: none; }
+  .order-head { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem 4rem; align-items: end; }
+  .order-head h2 { margin: 0; font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 420; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.02em; max-width: 12ch; }
+  .order-head p { margin: 0; max-width: 38ch; font-size: 1.1rem; }
+
+
+  .favs { list-style: none; padding: 0; max-width: 1240px; margin: clamp(2.5rem, 5vw, 4rem) auto 0; display: grid; gap: clamp(1rem, 2.4vw, 2rem); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .favs-1, .favs-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .favs-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fav figure { margin: 0; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--flour); }
+  .favs-1 .fav figure, .favs-2 .fav figure { aspect-ratio: 3 / 2; }
+  .fav :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fav-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.8rem; }
+  .fav-name { margin: 0; font-family: var(--serif); font-variation-settings: 'SOFT' 80; font-weight: 520; font-size: 1.2rem; line-height: 1.2; }
+  .fav-name span { display: block; font-weight: 400; font-size: 1rem; color: var(--ink-soft); font-variant-numeric: lining-nums; }
+  .fav-add {
+    min-height: 44px; padding: 0 1.1rem; cursor: pointer; font: inherit; font-weight: 600; font-size: 1rem;
+    background: transparent; color: var(--green); border: 1.5px solid var(--green); border-radius: 999px;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .fav-add:hover { background: var(--green); color: var(--flour); }
+  .fav-add.added { background: var(--green); color: var(--flour); }
+  @media (max-width: 600px) {
+    .favs, .favs-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 0.9rem; }
+    .favs-1, .favs-2 { grid-template-columns: 1fr; }
+    .fav-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .fav-name { font-size: 1.08rem; }
+  }
+
+  .order-grid { max-width: 1240px; margin: clamp(2.5rem, 5vw, 4rem) auto 0; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+
+  .sheet {
+    background: var(--flour); padding: clamp(1.4rem, 4vw, 3.5rem);
+    box-shadow: 0 1px 0 rgb(42 36 32 / 0.08), 0 18px 40px -24px rgb(42 36 32 / 0.45);
+    transform: rotate(-0.4deg);
+    border-radius: 3px 6px 4px 5px;
+  }
+  .cat + .cat { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .cat-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 1rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.4rem; }
+  .cat-head h3 { margin: 0; font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  .cat-head .hand { margin: 0; font-family: var(--hand); font-size: 1.45rem; color: var(--green); line-height: 1; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: center; padding: 1rem 0; border-bottom: 1px dashed rgb(42 36 32 / 0.3); }
+  .item-line { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; }
+  .item-name { font-family: var(--serif); font-variation-settings: 'SOFT' 80; font-weight: 520; font-size: 1.2rem; line-height: 1.2; }
+  .leader { flex: 1; border-bottom: 2px dotted rgb(42 36 32 / 0.45); transform: translateY(-0.3em); min-width: 1rem; }
+  .item-price { font-variant-numeric: tabular-nums lining-nums; font-weight: 500; }
+  .item-note { margin: 0.25rem 0 0; font-size: 0.95rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.8rem; }
+  .sold { position: relative; display: inline-grid; place-items: center; padding: 0.15rem 0.8rem; font-family: var(--hand); font-size: 1.3rem; line-height: 1; color: var(--green); font-weight: 600; transform: rotate(-3deg); }
+  .sold svg { position: absolute; inset: -6px -10px; width: calc(100% + 20px); height: calc(100% + 12px); overflow: visible; }
+  .sold path { fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; }
+
+  .step { display: flex; align-items: center; gap: 0.2rem; }
+  .step button {
+    width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer;
+    background: transparent; color: var(--ink); border: 1.5px solid var(--ink);
+    border-radius: 48% 52% 50% 46% / 52% 46% 54% 48%;
+    transition: background-color 0.15s, color 0.15s, transform 0.15s;
+  }
+  .step button:hover:not(:disabled) { background: var(--ink); color: var(--flour); }
+  .step button:active:not(:disabled) { transform: scale(0.92); }
+  .step button:disabled { opacity: 0.3; cursor: default; }
+  .step button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .step output { min-width: 2ch; text-align: center; font-family: var(--hand); font-size: 1.7rem; font-weight: 600; line-height: 1; }
+  .item.has .item-name { text-decoration: underline wavy rgb(47 79 62 / 0.6) 1.5px; text-underline-offset: 5px; }
+
+  .ticket {
+    position: sticky; top: 1.5rem;
+    background: var(--flour); padding: clamp(1.4rem, 3vw, 2.2rem);
+    box-shadow: 0 18px 40px -24px rgb(42 36 32 / 0.45);
+    transform: rotate(0.6deg);
+    border-radius: 4px 3px 6px 4px;
+    /* torn top edge */
+    -webkit-mask: radial-gradient(7px 6px at 7px 0, #0000 98%, #000) -7px 0 / 14px 100% repeat-x;
+            mask: radial-gradient(7px 6px at 7px 0, #0000 98%, #000) -7px 0 / 14px 100% repeat-x;
+  }
+  .ticket:focus { outline: none; }
+  .ticket h3 { margin: 0.4rem 0 0; font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 600; font-size: 1.6rem; line-height: 1.1; }
+  .empty { margin: 0.8rem 0 0; font-family: var(--hand); font-size: 1.45rem; line-height: 1.2; color: var(--ink-soft); }
+  .lines { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+  .lines:empty { display: none; }
+  .lines :global(li) { display: flex; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px dashed rgb(42 36 32 / 0.28); }
+  .lines :global(li span:first-child) { font-family: var(--hand); font-size: 1.35rem; line-height: 1; min-width: 2ch; color: var(--green); font-weight: 600; }
+  .lines :global(li span:nth-child(2)) { flex: 1; }
+  .lines :global(li span:last-child) { font-variant-numeric: tabular-nums; }
+  .slots { border: 0; margin: 1.4rem 0 0; padding: 0; }
+  .slots legend, .name-l { font-weight: 560; font-size: 0.98rem; padding: 0; margin-bottom: 0.5rem; display: block; }
+  .slot-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
+  .slot-grid label { position: relative; cursor: pointer; }
+  .slot-grid input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .slot-grid span {
+    display: grid; place-items: center; height: 40px; font-variant-numeric: tabular-nums; font-size: 0.95rem;
+    border: 1.5px solid rgb(42 36 32 / 0.45); border-radius: 6px 9px 7px 8px;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .slot-grid label:hover span { border-color: var(--ink); }
+  .slot-grid input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+  .slot-grid input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .name-l { margin-top: 1.2rem; }
+  #gg-name {
+    width: 100%; min-height: 46px; padding: 0 0.2rem; font: inherit; font-family: var(--hand); font-size: 1.6rem;
+    background: transparent; color: var(--ink); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0;
+  }
+  #gg-name::placeholder { color: #6E6357; }
+  #gg-name:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 1.4rem 0 0; padding-top: 0.8rem; border-top: 2px solid var(--ink); }
+  .total strong { font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-size: 1.9rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+  .err { margin: 0.6rem 0 0; min-height: 1.2em; color: #8E2A14; font-weight: 560; font-size: 0.95rem; }
+  .reserve, .edit {
+    width: 100%; min-height: 56px; margin-top: 0.6rem; cursor: pointer;
+    font: inherit; font-weight: 600; font-size: 1.1rem;
+    background: var(--green); color: #fff; border: 0;
+    border-radius: 10px 14px 12px 16px / 14px 10px 16px 12px;
+    transition: background-color 0.2s, transform 0.15s;
+  }
+  .reserve:hover { background: var(--green); }
+  .reserve:active { transform: scale(0.98); }
+  .reserve:focus-visible, .edit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .small { margin: 0.9rem 0 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5; }
+  .done-hand { margin: 0.3rem 0 0; font-family: var(--hand); font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1; color: var(--green); font-weight: 600; transform: rotate(-2deg); }
+  .done:focus { outline: none; }
+  .done-ref { margin: 1rem 0 0; }
+  .edit { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .edit:hover { background: var(--ink); color: var(--flour); }
+
+  .bar {
+    position: fixed; left: 12px; right: 12px; bottom: 72px; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.6rem 0.6rem 0.6rem 1.1rem; background: var(--ink); color: var(--flour);
+    border-radius: 16px 12px 18px 14px; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5);
+  }
+  .bar[hidden] { display: none; }
+  .bar p { margin: 0; font-size: 0.98rem; }
+  .bar span { margin-left: 0.5rem; opacity: 0.85; }
+  .bar a { background: var(--green); color: #fff; text-decoration: none; font-weight: 600; padding: 0 1rem; min-height: 44px; display: inline-flex; align-items: center; border-radius: 10px 12px 11px 13px; }
+  .bar a:focus-visible { outline: 2px solid var(--flour); outline-offset: 2px; }
+
+  @media (min-width: 961px) { .bar { display: none !important; } }
+  @media (max-width: 960px) {
+    .order-head, .order-grid { grid-template-columns: 1fr; }
+    .ticket { position: static; transform: none; }
+    .sheet { transform: none; }
+  }
+  @media (max-width: 520px) {
+    .item { grid-template-columns: 1fr; gap: 0.6rem; }
+    .step { justify-self: end; margin-top: -0.2rem; }
+    .slot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

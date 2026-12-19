@@ -1,0 +1,113 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import { demos } from '../config/site';
+import { photos, models, videos, labCredits } from '../config/credits';
+import { aiImages } from '../config/ai-images';
+
+const groups = demos
+  .map((d) => ({
+    demo: d,
+    photos: photos.filter((p) => p.concept === d.slug),
+    models: models.filter((m) => m.concept === d.slug),
+    videos: videos.filter((v) => v.concept === d.slug),
+    ai: aiImages.filter((a) => a.concept === d.slug),
+  }))
+  .filter((g) => g.photos.length || g.models.length || g.videos.length || g.ai.length);
+const labAi = aiImages.filter((a) => a.concept === 'lab');
+---
+
+<StudioLayout title="Photo and 3D credits" description="The photographers and 3D artists whose free work appears in our concept sites.">
+  <header class="cr-head on-klein">
+    <div class="wrap">
+      <h1>Credits</h1>
+      <p class="cr-lede">
+        The concept sites use real photographs and 3D assets shared freely by the people below. Photos are used under the{' '}
+        <a href="https://unsplash.com/license">Unsplash License</a>, video under the{' '}
+        <a href="https://www.pexels.com/license/">Pexels License</a>; 3D models and lighting come from{' '}
+        <a href="https://polyhaven.com/license">Poly Haven</a> under CC0 and from Sketchfab under CC BY 4.0. Thank you.
+      </p>
+      {aiImages.length > 0 && (
+        <p class="cr-lede">
+          Some pictures of things that do not exist, such as the imagined hotels, bottles, garments and buildings, were made with
+          AI image tools for these concepts. They are marked below as generated, and no person in them is real.
+        </p>
+      )}
+    </div>
+  </header>
+  <section class="cr on-light">
+    <div class="wrap">
+      {groups.map((g) => (
+        <section class="cr-group" aria-labelledby={`cr-${g.demo.slug}`}>
+          <h2 id={`cr-${g.demo.slug}`}><a href={`/work/${g.demo.slug}`}>{g.demo.name}</a></h2>
+          <ul class="cr-list">
+            {g.photos.map((p) => (
+              <li>
+                <img src={p.src800} alt="" width="160" height={Math.round((160 * p.height) / p.width)} loading="lazy" decoding="async" />
+                <span>
+                  Photo by{' '}<a href={p.authorUrl}>{p.author}</a>{' '}on{' '}<a href={p.source}>Unsplash</a>
+                </span>
+              </li>
+            ))}
+            {g.videos.map((v) => (
+              <li>
+                <img src={v.poster720} alt="" width="160" height="90" loading="lazy" decoding="async" />
+                <span>
+                  Video by{' '}<a href={v.authorUrl}>{v.author}</a>{' '}on{' '}<a href={v.source}>Pexels</a>
+                </span>
+              </li>
+            ))}
+            {g.ai.map((a) => (
+              <li>
+                <img src={a.src800} alt="" width="160" height={Math.round((160 * a.height) / a.width)} loading="lazy" decoding="async" />
+                <span>Image generated with {a.tool} for this concept</span>
+              </li>
+            ))}
+            {g.models.map((m) => (
+              <li class="cr-model">
+                <span>
+                  {m.name} by{' '}<a href={m.source}>{m.author}</a>, {'licenseUrl' in m && m.licenseUrl ? <a href={m.licenseUrl}>{m.license}</a> : m.license}{'changes' in m && m.changes ? ` (${m.changes})` : ''}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {(labAi.length > 0 || labCredits.length > 0) && (
+        <section class="cr-group" aria-labelledby="cr-lab">
+          <h2 id="cr-lab"><a href="/lab">Interaction Lab</a></h2>
+          <ul class="cr-list">
+            {labCredits.map((m) => (
+              <li class="cr-model">
+                <span>
+                  {m.name} by{' '}<a href={m.source}>{m.author}</a>, {m.licenseUrl ? <a href={m.licenseUrl}>{m.license}</a> : m.license}{m.changes ? ` (${m.changes})` : ''}
+                </span>
+              </li>
+            ))}
+            {labAi.map((a) => (
+              <li>
+                <img src={a.src800} alt="" width="160" height={Math.round((160 * a.height) / a.width)} loading="lazy" decoding="async" />
+                <span>Image generated with {a.tool} for this page</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </section>
+</StudioLayout>
+
+<style>
+  .cr-head { padding-block: 9rem 4rem; }
+  .cr { padding-block: 4rem 5rem; }
+  .cr-head a { color: inherit; text-underline-offset: 0.2em; }
+  .cr-head h1 { font-size: clamp(3rem, 1.5rem + 6vw, 6.5rem); font-stretch: 78%; letter-spacing: -0.02em; line-height: 0.9; }
+  .cr-lede { font-size: var(--step-0); max-width: 52ch; margin-top: 1.25rem; }
+  .cr a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .cr-group { margin-top: 3.5rem; }
+  .cr-group:first-child { margin-top: 0; }
+  .cr-group h2 { font-size: var(--step-2); letter-spacing: -0.01em; }
+  .cr-list { list-style: none; padding: 0; margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.25rem 1.5rem; }
+  .cr-list li { display: grid; align-content: start; gap: 0.35rem; font-size: 11px; line-height: 1.35; opacity: 0.85; }
+  .cr-list img { width: 100%; height: 7rem; object-fit: cover; border-radius: 6px; background: rgb(0 0 0 / 0.06); }
+  .cr-model { align-self: end; }
+</style>

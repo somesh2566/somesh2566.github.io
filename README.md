@@ -1,5 +1,7 @@
 # Refract studio portfolio
 
+> **Continuing this project (any Claude account or AI tool):** read [HANDOVER.md](HANDOVER.md) on the `handover` branch. It has the Astro source, the Claude skills and agents, the knowledge notes and the open work.
+
 [Website](https://somesh2566.github.io/) · [Selected Work](https://somesh2566.github.io/#range) · [Lab](https://somesh2566.github.io/lab/) · [Attribution](https://somesh2566.github.io/credits/) · [Production files](https://github.com/somesh2566/somesh2566.github.io/tree/refract-production/production)
 
 ## Handoff · 18 December 2026

@@ -1,0 +1,88 @@
+---
+// "The shoreline moves while you read": a pinned aerial shot of a wave crossing a reef, scrubbed by scroll.
+// No JS, reduced motion or Save-Data: a single poster frame with both lines shown, no pin, no video download.
+import { videos } from '../../../config/credits';
+const v = videos.find((x) => x.name === 'shore-scrub')!;
+---
+<section class="shore" aria-labelledby="shore-title" data-shore>
+  <div class="pin">
+    <div class="media" aria-hidden="true">
+      <img
+        class="poster"
+        src={v.poster720}
+        srcset={`${v.poster720} 720w, ${v.poster} 1280w`}
+        sizes="100vw"
+        width={v.width}
+        height={v.height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <video
+        data-scrub
+        data-src1280={v.src1280}
+        data-src720={v.src720}
+        data-duration={v.durationSeconds}
+        muted
+        playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        preload="none"
+        tabindex="-1"
+        aria-hidden="true"
+        width={v.width}
+        height={v.height}
+      ></video>
+    </div>
+    <div class="copy">
+      <p class="kicker">Before the numbers</p>
+      <h2 id="shore-title" class="line" data-at="0-0.5">The shoreline moves while you read.</h2>
+      <p class="line second" data-at="0.5-1.01">Warm water takes up more room. Every step up in the record below pushes the tide a little further up the beach.</p>
+    </div>
+    <span class="tide" aria-hidden="true"><span data-tide></span></span>
+  </div>
+</section>
+
+<style>
+  .shore { position: relative; background: var(--abyss); }
+  .pin { position: relative; height: min(100svh, 860px); min-height: 520px; overflow: hidden; display: grid; align-items: end; isolation: isolate; }
+  .media { position: absolute; inset: 0; z-index: -1; background: #0B3550; }
+  .media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .media video { opacity: 0; transition: opacity 0.6s ease; }
+  .shore:global(.has-video) .media video { opacity: 1; }
+  /* scrim: abyss from the bottom-left where the type sits, plus a top fade from the hero */
+  .media::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, var(--abyss) 0%, rgb(4 38 58 / 0) 22%),
+      linear-gradient(0deg, rgb(4 38 58 / 0.94) 0%, rgb(4 38 58 / 0.78) 30%, rgb(4 38 58 / 0) 64%),
+      linear-gradient(90deg, rgb(4 38 58 / 0.62) 0%, rgb(4 38 58 / 0) 65%);
+  }
+  .copy { position: relative; display: grid; padding: 0 var(--gutter) clamp(3.5rem, 9vh, 6rem); max-width: 1240px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+  .kicker { margin: 0 0 1rem; font: 600 0.85rem/1.3 var(--label); color: var(--sand); }
+  .line {
+    grid-area: 2 / 1; margin: 0; max-width: 18ch;
+    font-family: var(--serif); font-weight: 340; font-variation-settings: 'opsz' 72;
+    font-size: clamp(2.3rem, 1.3rem + 4vw, 5rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance;
+    text-shadow: 0 1px 24px rgb(4 38 58 / 0.6);
+  }
+  .second { font-size: clamp(1.35rem, 1rem + 1.4vw, 2.1rem); line-height: 1.3; max-width: 30ch; letter-spacing: -0.01em; }
+  .tide { display: none; }
+
+  /* Scrubbing (html.tw-scrub, set in <head> only without reduced motion / Save-Data): a tall track, a sticky frame,
+     and the two lines take turns. Transform + opacity only. */
+  :global(html.tw-scrub) .shore { height: 280vh; }
+  :global(html.tw-scrub) .pin { position: sticky; top: 0; height: 100vh; height: 100svh; max-height: none; }
+  :global(html.tw-scrub) .line { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  :global(html.tw-scrub) .line:global(.is-on) { opacity: 1; transform: none; }
+  :global(html.tw-scrub) .tide { display: block; position: absolute; right: var(--gutter); top: 18vh; bottom: 18vh; width: 2px; background: rgb(230 244 241 / 0.22); }
+  :global(html.tw-scrub) .tide span { position: absolute; inset: 0; background: var(--teal); transform-origin: bottom; transform: scaleY(0); }
+
+  /* Static: both lines visible, one under the other */
+  :global(html:not(.tw-scrub)) .second { grid-area: 3 / 1; margin-top: 1.25rem; }
+
+  @media (max-width: 640px) {
+    .media img, .media video { object-position: 40% 50%; }
+    .copy { padding-bottom: 6rem; }
+  }
+</style>

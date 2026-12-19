@@ -1,0 +1,18 @@
+---
+// The Ossature mark: a solid block with a doorway cut from its base. Post, lintel, post: the frame a building
+// stands on (ossature = structural frame). Drawn on an 8-unit grid; the opening is exactly a third of the width.
+interface Props { tag?: 'a' | 'p' | 'span'; href?: string; label?: string; class?: string }
+const { tag = 'span', href, label, class: cls } = Astro.props;
+const Tag = tag;
+---
+
+<Tag class:list={['o-logo', cls]} href={href} aria-label={label}>
+  <svg class="o-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 0H24V24H16V9H8V24H0Z" /></svg>
+  <span class="o-word" aria-hidden={label ? 'true' : undefined}>Ossature</span>
+</Tag>
+
+<style>
+  .o-logo { display: inline-flex; align-items: center; gap: 0.55em; text-decoration: none; color: inherit; font-weight: 640; letter-spacing: -0.015em; line-height: 1; white-space: nowrap; }
+  .o-mark { width: 0.95em; height: 0.95em; flex: none; fill: var(--o-red, #d4241b); }
+  .o-word { display: block; padding-top: 0.04em; }
+</style>

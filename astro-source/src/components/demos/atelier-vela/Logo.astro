@@ -1,0 +1,22 @@
+---
+// The Atelier Vela logo: a full sail (vela) cut from one curve, beside the name set in Cormorant Garamond.
+// The sail is coral, the only colour the label adds to its undyed cloth. Size follows the font size it sits in.
+interface Props { tag?: 'a' | 'p' | 'span' | 'h1'; href?: string; label?: string; class?: string }
+const { tag = 'span', href, label, class: cls } = Astro.props;
+const Tag = tag;
+---
+
+<Tag class:list={['av-logo', cls]} href={href} aria-label={label}>
+  <svg class="av-sail" viewBox="0 0 26 32" aria-hidden="true" focusable="false">
+    <path d="M7 1.5C15.6 7.6 21.6 16.4 23.4 26.2C17.9 23.4 12.3 22.6 7 23.4Z" />
+    <path class="av-sail-line" d="M2.5 29.2H24" />
+  </svg>
+  <span class="av-logo-w" aria-hidden={label ? 'true' : undefined}>Atelier Vela</span>
+</Tag>
+
+<style>
+  .av-logo { display: inline-flex; align-items: flex-end; gap: 0.2em; color: inherit; text-decoration: none; font-family: var(--serif); font-weight: 500; letter-spacing: 0.005em; line-height: 0.9; white-space: nowrap; }
+  .av-sail { width: 0.66em; height: 0.82em; flex: none; margin-bottom: 0.02em; overflow: visible; }
+  .av-sail path:first-child { fill: var(--coral, #f59e8b); }
+  .av-sail-line { fill: none; stroke: currentColor; stroke-width: 1.4; }
+</style>

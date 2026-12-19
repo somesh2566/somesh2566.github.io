@@ -1,0 +1,30 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+---
+
+<StudioLayout title="Page not found" description="This page does not exist. Find the work, the lab or book a call.">
+  <section class="nf on-klein">
+    <div class="wrap">
+      <svg class="nf-prism" viewBox="0 0 400 220" aria-hidden="true">
+        <path d="M0 150 L170 120" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+        <path d="M200 60 L260 170 L140 170 Z" fill="rgb(255 255 255 / 0.18)" stroke="#fff" stroke-width="2" />
+        <path d="M225 118 L400 118" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14" opacity="0.6" />
+      </svg>
+      <h1>This beam went nowhere.</h1>
+      <p>The page you followed does not exist, or it moved. Here is where the light goes instead.</p>
+      <div class="nf-actions">
+        <a class="btn btn-primary" href="/#contact">Book a discovery call</a>
+        <a class="btn btn-ghost" href="/#range">See the ten concept sites</a>
+        <a class="btn btn-ghost" href="/lab">Open the interaction lab</a>
+      </div>
+    </div>
+  </section>
+</StudioLayout>
+
+<style>
+  .nf { min-height: 100svh; display: grid; align-items: center; padding-block: 6rem 3rem; }
+  .nf-prism { width: min(18rem, 60vw); height: auto; margin-bottom: 1.5rem; }
+  .nf h1 { font-size: clamp(3rem, 1.5rem + 6vw, 7rem); font-stretch: 78%; letter-spacing: -0.02em; line-height: 0.9; max-width: 13ch; }
+  .nf p { font-size: var(--step-1); margin-top: 1.5rem; max-width: 34ch; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+</style>

@@ -1,0 +1,152 @@
+---
+// Act 0: the promise. Prism canvas mounts lazily over an SVG poster of the same composition.
+---
+
+<section class="hero on-klein" id="top" data-hero>
+  <div class="hero-visual" data-prism-host aria-hidden="true">
+    <!-- Poster: a still of the 3D prism's exact first frame (made by scripts/hero-poster.mjs), so the live 3D fades in
+         over the same picture with no visible swap. Reduced-motion and low-power visitors keep this still. -->
+    <picture>
+      <source media="(max-aspect-ratio: 9/10)" srcset="/media/hero/prism-tall-500.webp 500w, /media/hero/prism-tall-800.webp 800w" sizes="100vw" />
+      <img
+        class="prism-poster"
+        src="/media/hero/prism-wide-1600.webp"
+        srcset="/media/hero/prism-wide-1000.webp 1000w, /media/hero/prism-wide-1600.webp 1600w, /media/hero/prism-wide-2400.webp 2400w"
+        sizes="240vh"
+        width="2400"
+        height="1000"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <canvas class="prism-canvas" data-prism-canvas></canvas>
+  </div>
+
+  <div class="wrap hero-content">
+    <h1 class="hero-title" data-hero-title>
+      <span class="line"><span class="line-inner">We build websites</span></span>
+      <span class="line"><span class="line-inner">that sound like you.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-lede" data-hero-fade>
+        Fast, distinctive websites for founder-led brands, from a one-page launch to products your customers can try on screen.
+        Live in one to ten weeks.
+      </p>
+      <div class="hero-actions" data-hero-fade>
+        <a class="btn btn-primary" href="#contact">Book a discovery call</a>
+        <a class="btn btn-ghost" href="#range">See ten sample sites</a>
+        <p class="hero-note">Thirty minutes, no slides, a reply within one working day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: end;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .hero-visual { position: absolute; inset: 0; z-index: -1; }
+  .prism-poster, .prism-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .prism-poster { object-fit: cover; object-position: 50% 50%; }
+  .prism-canvas { opacity: 0; transition: opacity 1.2s var(--ease-out); }
+  :global(.prism-ready) .prism-canvas { opacity: 1; }
+  .hero-content { padding-block: 6.5rem clamp(2rem, 5vh, 4rem); }
+  .hero-title {
+    font-size: var(--step-4);
+    font-weight: 750;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+    font-stretch: 100%;
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+  .line { display: block; overflow: clip; padding-bottom: 0.06em; }
+  .line-inner { display: inline-block; }
+  .hero-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) auto;
+    gap: 1.5rem 3rem;
+    align-items: end;
+    justify-content: start;
+    margin-top: clamp(1.5rem, 4vh, 3rem);
+  }
+  .hero-lede { font-size: var(--step-1); line-height: 1.38; max-width: 42ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero-note { flex-basis: 100%; font-size: var(--step--1); opacity: 0.85; }
+  @media (max-width: 760px) {
+    .hero { align-items: end; }
+    .hero-foot { grid-template-columns: 1fr; }
+    .hero-content { padding-top: 30svh; padding-bottom: 1.5rem; }
+    .hero-title { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+    .hero-lede { font-size: var(--step-0); }
+    .hero-foot { margin-top: 1rem; gap: 1rem; }
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, prefersReducedMotion } from '../../scripts/smooth';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const host = document.querySelector<HTMLElement>('[data-prism-host]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-prism-canvas]');
+  const title = document.querySelector<HTMLElement>('[data-hero-title]');
+
+  // Page-load sequence: the one orchestrated moment
+  if (!prefersReducedMotion() && hero && title) {
+    gsap.from(title.querySelectorAll('.line-inner'), { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
+    // The lede can be the LCP element on phones, so it only slides (no opacity fade): it paints on first render.
+    gsap.from(hero.querySelector('.hero-lede'), { y: 14, duration: 0.9, ease: 'power3.out', delay: 0.45 });
+    gsap.from(hero.querySelector('.hero-actions'), { opacity: 0, y: 18, duration: 0.9, ease: 'power3.out', delay: 0.53 });
+    // Scroll: the headline condenses, like light being focused
+    gsap.to(title, {
+      fontStretch: '75%',
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+  }
+
+  // Header turns solid once the hero is passed
+  if (hero) {
+    ScrollTrigger.create({
+      trigger: hero,
+      start: 'bottom 80px',
+      onEnter: () => document.body.classList.add('header-solid'),
+      onLeaveBack: () => document.body.classList.remove('header-solid'),
+    });
+  }
+
+  // Lazy-mount the WebGL prism after first paint, only if WebGL works
+  function supportsWebGL() {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  }
+  // Mount after load, on the first sign of a person (pointer, scroll, touch, key) or after a quiet spell.
+  // Low-power devices and reduced-motion users keep the SVG poster: the story reads the same without it.
+  const lowPower = (navigator.hardwareConcurrency ?? 8) <= 4 || (navigator as any).deviceMemory <= 2 || (navigator as any).connection?.saveData;
+  if (host && canvas && !prefersReducedMotion() && !lowPower && supportsWebGL()) {
+    let started = false;
+    const events = ['pointermove', 'scroll', 'touchstart', 'keydown', 'wheel'] as const;
+    const go = () => {
+      if (started) return;
+      started = true;
+      events.forEach((e) => window.removeEventListener(e, go));
+      import('./prism').then(({ mountPrism }) => mountPrism(canvas, host)).catch(() => {});
+    };
+    const arm = () => {
+      events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
+      const idle = () => setTimeout(go, 3500);
+      'requestIdleCallback' in window ? (window as any).requestIdleCallback(idle) : idle();
+    };
+    document.readyState === 'complete' ? arm() : window.addEventListener('load', arm, { once: true });
+  }
+</script>

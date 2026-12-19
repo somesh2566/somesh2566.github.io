@@ -1,0 +1,55 @@
+{
+  "name": "studio-showcase",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource-variable/syne": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/bagel-fat-one": "^5.3.1",
+    "@fontsource/dm-serif-display": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/italiana": "^5.3.1",
+    "@fontsource/libre-caslon-text": "^5.3.1",
+    "@fontsource/rubik-mono-one": "^5.3.1",
+    "@google/model-viewer": "^4.4.0",
+    "@mediapipe/tasks-vision": "^1.4.0",
+    "@sparkjsdev/spark": "2.4.0",
+    "astro": "^7.5.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@types/qrcode": "^1.5.6",
+    "@types/three": "^0.187.0",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}

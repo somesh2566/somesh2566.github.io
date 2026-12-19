@@ -1,0 +1,263 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import '@fontsource-variable/figtree/index.css';
+import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import SmileSlider from '../../components/demos/bright-smile/SmileSlider.astro';
+import Nervous from '../../components/demos/bright-smile/Nervous.astro';
+import Estimator from '../../components/demos/bright-smile/Estimator.astro';
+import FirstVisit from '../../components/demos/bright-smile/FirstVisit.astro';
+import Doctors from '../../components/demos/bright-smile/Doctors.astro';
+import Practice from '../../components/demos/bright-smile/Practice.astro';
+import Practical from '../../components/demos/bright-smile/Practical.astro';
+import Faq from '../../components/demos/bright-smile/Faq.astro';
+import Booking from '../../components/demos/bright-smile/Booking.astro';
+import StickyBar from '../../components/demos/bright-smile/StickyBar.astro';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP } from '../../components/demos/bright-smile/contact';
+import Logo from '../../components/demos/bright-smile/Logo.astro';
+import { photo, photosFor } from '../../config/credits';
+import { aiImg, aiImagesFor } from '../../config/ai-images';
+
+const authors = [...new Set(photosFor('bright-smile').map((p) => p.author))];
+const photoCredit = authors.length > 2 ? `${authors.slice(0, 2).join(', ')} & others` : authors.join(' & ');
+
+// The landing picture: the before/after slider once both example photos exist. Until then, never the drawn teeth:
+// a calm photo of the practice in the same place, and the slider stays out of the page.
+const heroSizes = '(min-width: 960px) min(600px, 48vw), calc(100vw - 40px)';
+const before = aiImg('bright-smile', 'smile-before', heroSizes);
+const after = aiImg('bright-smile', 'smile-after', heroSizes);
+const hasSlider = !!(before && after);
+const calm = photo('bright-smile', 'waiting-tree');
+const calmImg = { src: calm.src800, srcset: `${calm.src800} 800w, ${calm.src1600} 1600w`, sizes: heroSizes, width: calm.width, height: calm.height };
+const lcp = hasSlider ? before! : calmImg;
+const usesAi = aiImagesFor('bright-smile').length > 0;
+---
+
+<DemoLayout
+  slug="bright-smile"
+  title="Bright Smile Dental - Gentle family and cosmetic dentistry"
+  description="Gentle family and cosmetic dentistry for nervous patients. Every price on the page, sedation if you want it, and booking in two steps."
+  themeColor="#0B3B4A"
+  smooth={false}
+>
+  <link slot="head" rel="preload" as="font" type="font/woff2" href={figtreeLatin} crossorigin />
+  <link slot="head" rel="preload" as="image" imagesrcset={lcp.srcset} imagesizes={lcp.sizes} fetchpriority="high" />
+  <div class="bs-root">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="logo" href="#main" aria-label="Bright Smile Dental, home"><Logo size="top" /></a>
+      <p class="status" data-open-status>Open 6 days, evenings until 8pm</p>
+      <a class="phone" href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+      <a class="top-cta" href="#book">Book a visit</a>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="bs-h1">
+        <div class="hero-copy">
+          <Logo size="hero" tag="h1" id="bs-h1" />
+          <p class="sub">Family and cosmetic dentist on Harbour Lane. Gentle with nervous patients, clear on price.</p>
+          <div class="cta-row" data-hide-sticky>
+            <a class="btn" href="#book">Book a visit</a>
+            <a class="btn-quiet" href="#prices">See prices</a>
+          </div>
+          <ul class="ticks">
+            <li>Call back within 2 hours</li>
+            <li>Evenings and Saturdays</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          {hasSlider ? (
+            <SmileSlider before={before!} after={after!} />
+          ) : (
+            <figure class="calm">
+              <img {...calmImg} alt="The practice's quiet waiting room: white walls, low seating and a small tree growing in the middle." loading="eager" fetchpriority="high" />
+            </figure>
+          )}
+        </div>
+      </section>
+
+      <Nervous />
+      <Estimator />
+      <FirstVisit />
+      <Practice skip={hasSlider ? undefined : 'waiting-tree'} />
+      <Doctors />
+      <Practical />
+      <Faq />
+      <Booking />
+    </main>
+
+    <footer class="foot">
+      <div class="foot-in">
+        <div>
+          <p class="foot-name"><Logo size="foot" /></p>
+          <p>12 Harbour Lane, ground floor<br />Mon to Fri 8am to 8pm, Sat 9am to 3pm</p>
+        </div>
+        <div>
+          <p><a href={PHONE_TEL}>{PHONE_DISPLAY}</a><br /><a href={WHATSAPP} rel="noopener" target="_blank">Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+        <p class="foot-note">
+          Bright Smile Dental is a fictional clinic. Prices, people and reviews are illustrative, and the phone number is a
+          placeholder.
+        </p>
+      </div>
+      <p class="foot-credit">Photos: {photoCredit} on Unsplash{usesAi ? ', and example images generated with AI' : ''}. <a href="/credits">Credits</a></p>
+    </footer>
+
+    <StickyBar />
+  </div>
+</DemoLayout>
+
+<style is:global>
+  body:has(.bs-root) { margin: 0; background: #fff; }
+  :where(.bs-root) a { color: inherit; }
+  :where(.bs-root) h2 { text-wrap: balance; }
+  /* Keep focused controls clear of the sticky Book/WhatsApp/Call bar and the concept bar on phones */
+  @media (max-width: 759px) { html:has(.bs-root) { scroll-padding-bottom: 9rem; } }
+  /* Arial scaled to Figtree's widths so the font swap does not reflow the hero */
+  @font-face { font-family: 'BS Fallback'; src: local('Arial'), local('ArialMT'); font-weight: 100 549; size-adjust: 102%; ascent-override: 93%; descent-override: 24.5%; line-gap-override: 0%; }
+  @font-face { font-family: 'BS Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial'); font-weight: 550 900; size-adjust: 96%; ascent-override: 99%; descent-override: 26%; line-gap-override: 0%; }
+</style>
+
+<style>
+  .bs-root {
+    --bs-ink: #0b3b4a;
+    --bs-ink-2: #3f6470;
+    --bs-mint: #14b8a6;
+    --bs-mint-deep: #0f766e;
+    --bs-mint-light: #7ee0d2;
+    --bs-mint-tint: #ddf4f0;
+    --bs-mist: #eef7f6;
+    --bs-line: #d3e5e3;
+    font-family: 'Figtree Variable', 'BS Fallback', sans-serif;
+    font-weight: 420;
+    color: var(--bs-ink);
+    background: #fff;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  .bs-root :global(*) { box-sizing: border-box; }
+  .bs-root :global([id]) { scroll-margin-top: 84px; }
+  main { outline: none; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: #fff; border-radius: 999px; box-shadow: 0 0 0 2px var(--bs-ink); font-weight: 700; }
+  .skip:focus { top: 12px; }
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 68px;
+    padding: 0 clamp(14px, 3vw, 40px);
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--bs-line);
+  }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; min-height: 44px; }
+  .status { margin: 0; font-size: 0.92rem; color: var(--bs-ink-2); display: none; align-items: center; gap: 8px; }
+  .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--bs-mint); }
+  .status[data-state='closed']::before { background: #c2d3d1; }
+  .phone { margin-left: auto; font-weight: 650; text-decoration: none; display: none; min-height: 44px; align-items: center; padding: 0 6px; }
+  .phone:hover { text-decoration: underline; }
+  .top-cta {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--bs-ink);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .phone + .top-cta { margin-left: 0; }
+  .top-cta:hover { background: #0e4a5c; }
+  .logo:focus-visible, .phone:focus-visible, .top-cta:focus-visible { outline: 3px solid var(--bs-mint-deep); outline-offset: 3px; border-radius: 999px; }
+  @media (min-width: 760px) { .status { display: inline-flex; } }
+  @media (min-width: 1000px) { .phone { display: inline-flex; } }
+  @media (max-width: 380px) { .logo :global(.bs-b) { display: none; } }
+
+  .hero {
+    display: grid;
+    gap: 36px;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding: clamp(28px, 6vw, 88px) 20px clamp(56px, 8vw, 112px);
+    align-items: center;
+    isolation: isolate;
+  }
+  @media (min-width: 960px) { .hero { grid-template-columns: 1fr 1.05fr; gap: 64px; } }
+  .sub { margin: clamp(20px, 2.6vw, 32px) 0 0; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.32rem); line-height: 1.5; color: var(--bs-ink-2); max-width: 30rem; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 58px;
+    padding: 0 30px;
+    border-radius: 999px;
+    background: var(--bs-ink);
+    color: #fff;
+    font-weight: 720;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -12px rgb(11 59 74 / 0.7);
+  }
+  .btn:hover { background: #0e4a5c; }
+  .btn-quiet { font-weight: 650; text-underline-offset: 4px; text-decoration-color: var(--bs-mint); text-decoration-thickness: 2px; min-height: 44px; display: inline-flex; align-items: center; }
+  .btn:focus-visible, .btn-quiet:focus-visible { outline: 3px solid var(--bs-mint-deep); outline-offset: 3px; border-radius: 999px; }
+  .ticks { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .ticks li { position: relative; padding-left: 24px; font-size: 0.97rem; font-weight: 560; }
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.28em;
+    width: 12px;
+    height: 7px;
+    border-left: 2.5px solid var(--bs-mint-deep);
+    border-bottom: 2.5px solid var(--bs-mint-deep);
+    rotate: -45deg;
+  }
+  .hero-visual { position: relative; }
+  .calm { margin: 0; }
+  .calm img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 42% 50%; border-radius: 180px 28px 28px 28px; background: var(--bs-mist); }
+  @media (max-width: 959px) { .calm img { aspect-ratio: 3 / 2; border-radius: 96px 22px 22px 22px; } }
+  @media (min-width: 960px) {
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: -8% -12% -14% 8%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, var(--bs-mint-tint), rgb(221 244 240 / 0));
+      z-index: -1;
+    }
+  }
+
+  .foot { background: #fff; border-top: 1px solid var(--bs-line); padding: 48px 20px 64px; }
+  .foot-in { max-width: 1160px; margin-inline: auto; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .foot p { margin: 0; line-height: 1.6; }
+  .foot .foot-name { margin-bottom: 14px; }
+  .foot a { font-weight: 650; text-underline-offset: 3px; }
+  .foot a:focus-visible { outline: 3px solid var(--bs-mint-deep); outline-offset: 2px; }
+  .foot-note { color: var(--bs-ink-2); font-size: 0.92rem; }
+  /* photo credit: as small as legible (11px), muted ink-2 at 6.4:1 on white, 24px tap target via padding */
+  .foot .foot-credit { max-width: 1160px; margin: 24px auto 0; font-size: 0.6875rem; font-weight: 400; line-height: 24px; color: var(--bs-ink-2); }
+  .foot .foot-credit a { display: inline-block; padding: 6px 4px; line-height: 12px; font-weight: 400; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<script>
+  // Nothing here is needed for first paint: wire everything up when the main thread is idle.
+  import { initSlider } from '../../components/demos/bright-smile/slider';
+  import { initEstimator } from '../../components/demos/bright-smile/estimator';
+  import { initBooking } from '../../components/demos/bright-smile/booking';
+  import { initStatus } from '../../components/demos/bright-smile/status';
+  const idle = (fn: () => void) =>
+    'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 120);
+  idle(initSlider);
+  idle(initStatus);
+  idle(initEstimator);
+  idle(initBooking);
+</script>

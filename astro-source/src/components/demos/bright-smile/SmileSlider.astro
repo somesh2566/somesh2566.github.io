@@ -1,0 +1,98 @@
+---
+// Before / after with two photographs of the same crop (smile-before, smile-after, supplied by the owner).
+// The "after" photo sits on top and is clipped to the right of the handle with a CSS variable, so dragging never
+// shifts layout. The page only renders this when both photos exist; until then it shows a photo of the practice.
+type Img = { src: string; srcset: string; sizes: string; width: number; height: number };
+interface Props { before: Img; after: Img }
+const { before, after } = Astro.props;
+---
+
+<figure class="cmp" data-compare>
+  <div class="stage" data-stage style={`aspect-ratio:${before.width} / ${before.height}`}>
+    <img {...before} alt="Example result, before: healthy but slightly yellowed teeth with a small gap between the front teeth." loading="eager" fetchpriority="high" draggable="false" />
+    <img {...after} class="after" alt="Example result, after: naturally white teeth with the gap closed and the lower tooth straightened." loading="lazy" decoding="async" draggable="false" />
+
+    <span class="tag tag-before" aria-hidden="true">Before</span>
+    <span class="tag tag-after" aria-hidden="true">After</span>
+
+    <div class="handle" data-handle>
+      <div
+        class="knob"
+        role="slider"
+        tabindex="0"
+        aria-label="Compare before and after"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+        aria-valuetext="50% before, 50% after"
+        aria-describedby="bs-cmp-cap"
+        data-knob
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg>
+      </div>
+    </div>
+  </div>
+  <figcaption id="bs-cmp-cap">
+    Example result of whitening and aligners, not a real patient. Drag the handle or use the arrow keys.
+  </figcaption>
+</figure>
+
+<style>
+  .cmp { margin: 0; }
+  .stage {
+    --p: 50;
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--bs-mist);
+    touch-action: pan-y;
+    cursor: ew-resize;
+    user-select: none;
+    box-shadow: 0 30px 60px -34px rgb(11 59 74 / 0.5);
+  }
+  .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .stage > .after { clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+  .tag {
+    position: absolute;
+    top: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 650;
+    pointer-events: none;
+  }
+  .tag-before { left: 14px; background: rgb(6 38 48 / 0.78); color: #fff; }
+  .tag-after { right: 14px; background: #fff; color: var(--bs-ink); }
+  /* the handle spans the stage and slides with a transform, so moving it never shifts layout */
+  .handle { position: absolute; inset: 0; pointer-events: none; translate: calc(var(--p) * 1%) 0; }
+  .handle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    background: rgb(255 255 255 / 0.9);
+    box-shadow: 0 0 12px rgb(0 0 0 / 0.2);
+  }
+  .knob {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    translate: -50% -50%;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: var(--bs-ink);
+    box-shadow: 0 8px 22px rgb(4 29 37 / 0.35);
+    cursor: ew-resize;
+    outline: none;
+    pointer-events: auto;
+  }
+  .knob svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .knob:focus-visible { box-shadow: 0 0 0 3px var(--bs-ink), 0 0 0 7px var(--bs-mint-light), 0 8px 22px rgb(4 29 37 / 0.35); }
+  figcaption { margin-top: 12px; font-size: 0.92rem; line-height: 1.45; color: var(--bs-ink-2); max-width: 34rem; }
+</style>

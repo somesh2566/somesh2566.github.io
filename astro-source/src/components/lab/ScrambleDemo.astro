@@ -1,0 +1,20 @@
+<div class="sc">
+  <p class="sc-text">
+    <span class="sc-live" aria-hidden="true">Doors open 14 March, 7pm</span>
+    <span class="visually-hidden">Doors open 14 March, 7pm</span>
+  </p>
+  <button type="button" class="sc-again">Decode it again</button>
+</div>
+
+<style>
+  .sc { display: grid; gap: 1.5rem; justify-items: start; }
+  .sc-text { font-size: var(--step-2); font-weight: 720; font-stretch: 75%; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; max-width: 14ch; min-height: 2em; }
+  .sc-live { display: inline; }
+  .sc-again {
+    min-height: 2.75rem; padding: 0.5rem 1.2rem; border-radius: 999px; border: 2px solid currentColor;
+    background: transparent; font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+  }
+  .sc-again:hover { background: var(--paper); color: var(--klein); }
+  .sc-again[hidden] { display: none; }
+  .sc-text :global(.sc-noise) { color: var(--signal); }
+</style>

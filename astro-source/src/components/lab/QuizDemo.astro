@@ -1,0 +1,79 @@
+---
+import { packages } from '../../config/site';
+const questions = [
+  {
+    q: 'What should the site do first?',
+    name: 'goal',
+    options: [
+      { v: 'sell', label: 'Sell products online' },
+      { v: 'leads', label: 'Bring in enquiries or bookings' },
+      { v: 'brand', label: 'Make people remember us' },
+      { v: 'launch', label: 'Launch something people should explore' },
+    ],
+  },
+  {
+    q: 'What do you have today?',
+    name: 'now',
+    options: [
+      { v: 'none', label: 'Nothing yet' },
+      { v: 'leaky', label: 'A site that gets visits but few enquiries' },
+      { v: 'dated', label: 'A site that looks dated' },
+    ],
+  },
+  {
+    q: 'When do you need it?',
+    name: 'when',
+    options: [
+      { v: 'month', label: 'This month' },
+      { v: 'quarter', label: 'This quarter' },
+      { v: 'right', label: 'When it is right' },
+    ],
+  },
+];
+const pkgData = JSON.stringify(packages.map(({ name, for: f, includes, usd, inr, timeline }) => ({ name, for: f, includes, usd, inr, timeline })));
+---
+<form class="qz" data-packages={pkgData} aria-describedby="qz-help">
+  <p id="qz-help" class="qz-help">This one runs on our own packages. Three questions; nothing is sent anywhere.</p>
+  {questions.map((q) => (
+    <fieldset class="qz-q">
+      <legend>{q.q}</legend>
+      <div class="qz-opts">
+        {q.options.map((o) => (
+          <label class="qz-opt">
+            <input type="radio" name={q.name} value={o.v} />
+            <span>{o.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  ))}
+  <div class="qz-result" aria-live="polite" aria-atomic="true">
+    <p class="qz-empty">Answer the three questions and the package we would start with appears here.</p>
+  </div>
+</form>
+
+<style>
+  .qz { display: grid; gap: 1.75rem; }
+  .qz-help { color: var(--ink-soft); font-size: var(--step--1); }
+  .qz-q { border: 0; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  legend { font-size: var(--step-1); font-weight: 700; font-stretch: 85%; margin-bottom: 0.75rem; padding: 0; }
+  .qz-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .qz-opt { position: relative; cursor: pointer; }
+  .qz-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .qz-opt span {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1rem;
+    border: 2px solid var(--ink); border-radius: 999px; font-weight: 550; transition: background-color 0.2s, color 0.2s;
+  }
+  .qz-opt:hover span { background: rgb(16 19 74 / 0.07); }
+  .qz-opt input:checked + span { background: var(--ink); color: var(--paper); }
+  .qz-opt input:focus-visible + span { outline: 3px solid var(--klein); outline-offset: 3px; }
+  .qz-result { border-top: 3px solid var(--ink); padding-top: 1.25rem; min-height: 12rem; }
+  .qz-empty { color: var(--ink-soft); max-width: 40ch; }
+  .qz-result :global(.qz-pick) { display: grid; gap: 0.6rem; }
+  .qz-result :global(.qz-kicker) { font-size: var(--step--1); color: var(--ink-soft); }
+  .qz-result :global(.qz-name) { font-size: var(--step-3); font-weight: 780; font-stretch: 76%; line-height: 0.9; letter-spacing: -0.03em; color: var(--klein); }
+  .qz-result :global(.qz-for) { font-weight: 600; }
+  .qz-result :global(ul) { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); }
+  .qz-result :global(.qz-price) { font-variant-numeric: tabular-nums; }
+  .qz-result :global(.btn) { justify-self: start; margin-top: 0.5rem; }
+</style>

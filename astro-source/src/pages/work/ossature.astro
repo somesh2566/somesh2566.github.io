@@ -1,0 +1,348 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import '@fontsource-variable/familjen-grotesk/index.css';
+import Logo from '../../components/demos/ossature/Logo.astro';
+import Work from '../../components/demos/ossature/Work.astro';
+import { img, ai, photographers } from '../../components/demos/ossature/photos';
+
+// Hero: the owner's dusk photograph of the Long Library; until it arrives, the practice's material, full bleed.
+const heroSizes = '100vw';
+const heroAi = ai('hero-long-library', heroSizes);
+const hero = heroAi ?? img('concrete-boardform', heroSizes);
+const model = ai('studio-model', '(max-width: 720px) 92vw, 40vw');
+
+const principles = [
+  { h: 'Structure is the finish', p: 'Concrete is left as poured and timber as cut. If a surface needs covering, we have designed it wrong.' },
+  { h: 'Daylight before lighting', p: 'Every room gets daylight from at least two directions before we place a single lamp.' },
+  { h: 'Public means open', p: 'Ground floors stay glazed and doors stay many. A civic building should be easy to walk into.' },
+  { h: 'Built to be repaired', p: 'Every joint is drawn so a builder in fifty years can reach it, understand it and replace it.' },
+];
+const steps = [
+  { h: 'Listen', p: 'Weeks with the people who will use the building, not only those who commission it.', t: '4 to 6 weeks' },
+  { h: 'Site', p: 'We measure and draw the site by hand. Light, noise and existing paths decide where the building sits.', t: '2 to 4 weeks' },
+  { h: 'Concept', p: 'One idea, drawn in plan and section and built as a card model.', t: '6 to 8 weeks' },
+  { h: 'Detail', p: 'Structure, joints and materials drawn at full size and tested with the builders.', t: '4 to 9 months' },
+  { h: 'Build', p: 'On site every week, and back after the first winter to fix what the building has taught us.', t: '12 to 30 months' },
+];
+---
+
+<DemoLayout slug="ossature" title="Ossature - Architects of public buildings" description="Ossature is a practice of fourteen architects designing calm public buildings in concrete and timber: libraries, schools, baths and halls. See selected work and discuss a project." themeColor="#F3F2EF">
+  <link slot="head" rel="preload" as="image" imagesrcset={hero.srcset} imagesizes={heroSizes} fetchpriority="high" />
+  <div class="oss">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="g top-in">
+        <Logo tag="a" href="#main" label="Ossature, back to top" class="top-logo" />
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#practice">Practice</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="cta cta-sm" href="#contact">Discuss a project</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-h">
+        <div class="g hero-in">
+          <h1 id="hero-h" class="hero-word"><span data-word>Ossature</span></h1>
+          <p class="hero-line" data-rise>Architects of public buildings in concrete and timber.</p>
+          <p class="hero-more" data-rise>Libraries, schools, baths and halls, built plainly enough to be used by everyone and well enough to last a hundred years.</p>
+          <div class="hero-act" data-rise>
+            <a class="cta" href="#contact">Discuss a project</a>
+            <a class="quiet" href="#work">See selected work</a>
+          </div>
+        </div>
+        <figure class="hero-fig">
+          <div class="hero-frame">
+            <img data-hero-pic {...hero} loading="eager" fetchpriority="high" decoding="async"
+              alt={heroAi ? 'The Long Library at dusk: a long, low concrete building with tall oak fins, lit from inside.' : 'Fair-faced grey concrete wall with a regular grid of small round tie holes.'}
+              class={heroAi ? '' : 'is-material'} />
+          </div>
+          <figcaption class="g hero-cap">
+            {heroAi ? (
+              <>
+                <span class="cap-t">The Long Library, Marnhout, 2024</span>
+                <a href="#long-library" data-open="long-library">View the project</a>
+              </>
+            ) : (
+              <>
+                <span class="cap-t">Fair-faced concrete, tie holes left open</span>
+                <span>The material of every building on this page</span>
+              </>
+            )}
+          </figcaption>
+        </figure>
+      </section>
+
+      <Work />
+
+      <section class="practice" id="practice" aria-labelledby="prac-h" tabindex="-1">
+        <div class="g prac-in">
+          <h2 id="prac-h" class="sec-h">Practice</h2>
+          <p class="lead">We start every project by asking what the building could leave out. What remains has to be built well enough to last a hundred years, and plainly enough to be liked for all of them.</p>
+          <figure class="p-fig">
+            {model ? (
+              <img {...model} alt="A white card model of a civic building on a table covered in tracing-paper drawings." loading="lazy" decoding="async" />
+            ) : (
+              <img {...img('concrete-light', '(max-width: 720px) 92vw, 40vw')} class="is-material" alt="Close view of a concrete surface, lit from one side." loading="lazy" decoding="async" />
+            )}
+            <figcaption>{model ? 'Every building starts as a card model on the studio table.' : 'Concrete lit from one side. We test every finish at full size before it is poured.'}</figcaption>
+          </figure>
+          <div class="p-body">
+            <dl class="p-facts">
+              <div><dt>Founded</dt><dd>2009</dd></div>
+              <div><dt>Architects</dt><dd>14</dd></div>
+              <div><dt>Buildings</dt><dd>31</dd></div>
+            </dl>
+            <div class="principles">
+              {principles.map((x) => (
+                <div class="pr">
+                  <h3>{x.h}</h3>
+                  <p>{x.p}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <h3 class="steps-h">How a building comes together</h3>
+          <ol class="steps">
+            {steps.map((s) => (
+              <li>
+                <h4>{s.h}</h4>
+                <p class="s-t"><span class="sr">Usually takes </span>{s.t}</p>
+                <p>{s.p}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-h" tabindex="-1">
+        <div class="c-tex" aria-hidden="true"><img {...img('concrete-light', '100vw')} alt="" loading="lazy" decoding="async" /></div>
+        <div class="g c-in">
+          <h2 id="contact-h">Discuss a project</h2>
+          <div class="c-info">
+            <p>Tell us what the building is for and when it needs to open. We reply within two working days, and the first meeting costs nothing.</p>
+            <p><a href="mailto:studio@ossature.example">studio@ossature.example</a></p>
+            <p class="c-addr">Ossature<br />Kade 14, Marnhout</p>
+          </div>
+          <form class="c-form" data-enquiry novalidate>
+            <div class="f f-half"><label for="o-name">Name</label><input id="o-name" name="name" autocomplete="name" required data-name="name" /></div>
+            <div class="f f-half"><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required data-name="email address" /></div>
+            <div class="f f-half"><label for="o-org">Organisation (optional)</label><input id="o-org" name="org" autocomplete="organization" /></div>
+            <div class="f f-half">
+              <label for="o-type">Building type</label>
+              <select id="o-type" name="type">
+                <option>Library or archive</option>
+                <option>School or college</option>
+                <option>Civic or community building</option>
+                <option>Baths or sports</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="f"><label for="o-msg">What are you planning?</label><textarea id="o-msg" name="message" rows="4" required data-name="plans"></textarea></div>
+            <div class="f f-send">
+              <button class="cta cta-light" type="submit">Send enquiry</button>
+              <p class="f-msg" data-enquiry-msg aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="g foot-in">
+        <Logo tag="p" class="foot-logo" />
+        <p class="f2">Architects of public buildings in concrete and timber. Founded 2009.</p>
+        <div class="f3">
+          <p>Ossature is a fictional practice. Every building, place and drawing here was made for this concept site.</p>
+          <p class="credit">Photos: {photographers()} on Unsplash. <a href="/credits">Full credits</a></p>
+        </div>
+        <p class="f4"><a href="#main">Back to top</a></p>
+      </div>
+    </footer>
+  </div>
+</DemoLayout>
+
+<style is:global>
+  body:has(.oss) { background: #f3f2ef; margin: 0; }
+  ::view-transition-group(oss-fig), ::view-transition-group(oss-title) { animation-duration: 0.65s; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+  ::view-transition-old(oss-fig), ::view-transition-new(oss-fig) { height: 100%; object-fit: cover; }
+  ::view-transition-old(oss-title), ::view-transition-new(oss-title) { height: 100%; width: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+</style>
+
+<style>
+  .oss {
+    --o-paper: #f3f2ef;
+    --o-ink: #171716;
+    --o-grey: #5e5d58;
+    --o-rule: #cdcbc5;
+    --o-red: #d4241b;
+    --m: clamp(16px, 2.5vw, 40px);
+    --gut: clamp(10px, 1.4vw, 24px);
+    --max: 1680px;
+    --sec: clamp(5rem, 11vw, 10rem);
+    --o-h2: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+    background: var(--o-paper);
+    color: var(--o-ink);
+    font-family: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    position: relative;
+  }
+  .g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); padding-inline: var(--m); max-width: var(--max); margin-inline: auto; box-sizing: border-box; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--o-ink); outline-offset: 3px; }
+  main:focus, section:focus { outline: none; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--o-ink); color: var(--o-paper); padding: 0.6rem 1rem; }
+  .skip:focus { top: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* header */
+  .top { position: sticky; top: 0; z-index: 50; background: rgb(243 242 239 / 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--o-rule); }
+  .top-in { align-items: center; min-height: 64px; }
+  .top :global(.top-logo) { grid-column: 1 / 4; font-size: 1.25rem; justify-self: start; min-height: 44px; }
+  .top nav { grid-column: 7 / 10; }
+  .top nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.6rem; }
+  .top nav a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .top .cta-sm { grid-column: 10 / 13; justify-self: end; }
+
+  .cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.5rem; background: var(--o-ink); color: var(--o-paper); font-weight: 600; font-size: 1rem; line-height: 1; font-family: inherit; text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; transition: background-color 0.2s; }
+  .cta:hover { background: #3a3936; }
+  .cta-sm { min-height: 42px; padding: 0 1.1rem; font-size: 0.9375rem; }
+  .quiet { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .quiet:hover { text-decoration-thickness: 2px; }
+
+  /* hero: the name of the practice, set like an inscription, then the building */
+  .hero { padding-top: clamp(1.5rem, 3vw, 3rem); }
+  .hero-in { row-gap: 0; align-items: end; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .hero-word { grid-column: 1 / -1; margin: 0 0 clamp(1.5rem, 3vw, 3rem); font-size: clamp(5rem, 25.4vw, 27.5rem); font-weight: 640; letter-spacing: -0.055em; line-height: 0.8; margin-left: -0.05em; }
+  .hero-word span { display: block; padding-bottom: 0.02em; }
+  .hero-line { grid-column: 1 / 6; margin: 0; font-size: clamp(1.45rem, 1rem + 1.4vw, 2.35rem); line-height: 1.1; letter-spacing: -0.025em; font-weight: 560; max-width: 20ch; }
+  .hero-more { grid-column: 6 / 10; margin: 0; color: var(--o-grey); max-width: 38ch; }
+  .hero-act { grid-column: 10 / 13; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.6rem 1.4rem; }
+  .hero-fig { margin: 0; }
+  .hero-frame { overflow: hidden; background: #dddbd5; aspect-ratio: 16 / 9; max-height: 86vh; width: 100%; }
+  .hero-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hero-frame img.is-material { object-position: 50% 42%; filter: grayscale(1) contrast(1.05); }
+  .hero-cap { padding-top: 0.7rem; font-size: 0.875rem; color: var(--o-grey); }
+  .hero-cap > * { grid-column: span 4; }
+  .hero-cap .cap-t { color: var(--o-ink); font-weight: 600; }
+  .hero-cap a { grid-column: 9 / 13; justify-self: end; color: var(--o-ink); text-underline-offset: 4px; }
+
+  /* section headings: one size for all, set left in the first four columns */
+  .sec-h { margin: 0; font-size: var(--o-h2); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+
+  /* practice */
+  .practice { padding-block: var(--sec); background: #e9e8e3; }
+  .prac-in { row-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+  .practice .sec-h { grid-column: 1 / 5; }
+  .lead { grid-column: 5 / 13; margin: 0; font-size: clamp(1.6rem, 1rem + 2.2vw, 3.1rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 540; max-width: 24ch; }
+  .p-fig { grid-column: 1 / 6; margin: 0; }
+  .p-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .p-fig img.is-material { filter: grayscale(1) contrast(1.06); object-position: 50% 30%; }
+  .p-fig figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--o-grey); max-width: 44ch; }
+  .p-body { grid-column: 7 / 13; display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .p-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); }
+  .p-facts div { border-top: 1px solid var(--o-ink); padding-top: 0.7rem; display: flex; flex-direction: column-reverse; gap: 0.3rem; }
+  .p-facts dt { font-size: 0.875rem; color: var(--o-grey); }
+  .p-facts dd { margin: 0; font-size: clamp(2.2rem, 1.4rem + 2.4vw, 4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+  .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 2rem; }
+  .pr { border-top: 1px solid var(--o-rule); padding-top: 0.8rem; }
+  .pr h3 { margin: 0 0 0.4rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+  .pr p { margin: 0; color: #3c3b38; max-width: 36ch; font-size: 1rem; }
+
+  .steps-h { grid-column: 1 / -1; margin: clamp(1rem, 3vw, 2.5rem) 0 0; font-size: 1.125rem; font-weight: 600; }
+  .steps { grid-column: 1 / -1; list-style: none; margin: -1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gut); counter-reset: step; }
+  .steps li { border-top: 1px solid var(--o-ink); padding-top: 0.8rem; display: grid; align-content: start; gap: 0.35rem; counter-increment: step; }
+  .steps h4 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
+  .steps h4::before { content: counter(step) ' '; color: var(--o-grey); font-weight: 400; margin-right: 0.15rem; font-variant-numeric: tabular-nums; }
+  .steps p { margin: 0; font-size: 0.9375rem; max-width: 30ch; }
+  .steps .s-t { color: var(--o-grey); font-size: 0.875rem; }
+
+  /* contact */
+  .contact { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--sec) calc(var(--sec) * 0.8); background: #1f1f1d; color: var(--o-paper); }
+  .c-tex { position: absolute; inset: 0; z-index: -1; }
+  .c-tex img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1); opacity: 0.35; }
+  .c-tex::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(31 31 29 / 0.55) 0%, rgb(31 31 29 / 0.9) 40%, #1f1f1d 75%); }
+  .c-in { row-gap: 2.5rem; }
+  .contact h2 { grid-column: 1 / -1; margin: 0; font-size: clamp(3rem, 0.8rem + 8vw, 9.5rem); font-weight: 620; letter-spacing: -0.05em; line-height: 0.88; }
+  .c-info { grid-column: 1 / 5; }
+  .c-info p { margin: 0 0 1rem; max-width: 32ch; color: #d6d5d0; }
+  .c-info a { color: #fff; font-weight: 600; text-underline-offset: 4px; }
+  .c-addr { color: #b5b4ae !important; font-size: 0.9375rem; }
+  .c-form { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 1.3rem; }
+  .f { grid-column: 1 / -1; display: grid; gap: 0.35rem; }
+  .f-half { grid-column: span 1; }
+  .f label { font-size: 0.875rem; color: #d6d5d0; }
+  .f input, .f select, .f textarea { font: inherit; color: var(--o-paper); background: transparent; border: 0; border-bottom: 1px solid #8d8c86; border-radius: 0; padding: 0.55rem 0; min-height: 44px; }
+  .f select option { color: var(--o-ink); }
+  .f textarea { resize: vertical; }
+  .f input:focus-visible, .f select:focus-visible, .f textarea:focus-visible { outline: none; border-bottom: 2px solid var(--o-paper); }
+  .f [aria-invalid='true'] { border-bottom-color: #ff8a80; }
+  .f-send { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.6rem; }
+  .cta-light { background: var(--o-paper); color: var(--o-ink); }
+  .cta-light:hover { background: #fff; }
+  .contact :focus-visible { outline-color: var(--o-paper); }
+  .f-msg { margin: 0; font-size: 0.9375rem; color: #d6d5d0; max-width: 46ch; }
+  .f-msg[data-state='error'] { color: #ffb0aa; }
+
+  /* footer */
+  .foot { background: #1f1f1d; color: #b5b4ae; padding: 2rem 0 6rem; font-size: 0.875rem; border-top: 1px solid #3a3936; }
+  .foot-in { row-gap: 1rem; align-items: start; }
+  .foot p { margin: 0; }
+  .foot :global(.foot-logo) { grid-column: 1 / 4; color: var(--o-paper); font-size: 1.15rem; margin: 0; }
+  .f2 { grid-column: 4 / 7; }
+  .f3 { grid-column: 7 / 10; }
+  .f4 { grid-column: 10 / 13; text-align: right; }
+  .foot a { color: var(--o-paper); }
+  .foot .credit { margin-top: 0.5rem; font-size: 0.75rem; line-height: 24px; color: #a6a59f; }
+  .foot .credit a { display: inline-block; min-height: 24px; text-underline-offset: 3px; }
+
+  @media (max-width: 1000px) {
+    .top nav { grid-column: 5 / 9; }
+    .top .cta-sm { grid-column: 9 / 13; }
+    .hero-line { grid-column: 1 / 7; }
+    .hero-more { grid-column: 7 / 13; }
+    .hero-act { grid-column: 1 / -1; justify-self: start; justify-content: flex-start; margin-top: 1.6rem; }
+    .lead { grid-column: 1 / -1; }
+    .p-fig { grid-column: 1 / 7; }
+    .p-body { grid-column: 7 / 13; }
+    .principles { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.8rem; }
+    .c-info, .c-form { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .top-in { min-height: 56px; }
+    .top :global(.top-logo) { grid-column: 1 / 7; font-size: 1.15rem; }
+    .top nav { display: none; }
+    .top .cta-sm { grid-column: 7 / 13; padding: 0 0.9rem; }
+    .hero { padding-top: 1.4rem; }
+    .hero-word { margin-bottom: 1.1rem; }
+    .hero-line, .hero-more { grid-column: 1 / -1; }
+    .hero-more { margin-top: 0.9rem; font-size: 1rem; }
+    .hero-act { margin-top: 1.4rem; }
+    .hero-frame { aspect-ratio: 4 / 5; max-height: none; }
+    .hero-cap > *, .hero-cap a { grid-column: 1 / -1; justify-self: start; }
+    .practice .sec-h { grid-column: 1 / -1; }
+    .p-fig, .p-body { grid-column: 1 / -1; }
+    .p-fig img { aspect-ratio: 4 / 3; }
+    .p-facts dd { font-size: 2.2rem; }
+    .steps { grid-template-columns: 1fr; margin-top: -1rem; }
+    .c-form { grid-template-columns: 1fr; }
+    .foot :global(.foot-logo), .f2, .f3, .f4 { grid-column: 1 / -1; text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta { transition: none; }
+  }
+</style>
+
+<script>
+  import { initPage } from '../../components/demos/ossature/page';
+  initPage();
+</script>

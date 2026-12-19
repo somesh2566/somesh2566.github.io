@@ -1,0 +1,127 @@
+---
+import { sstChart } from './charts';
+import { sst, decades, record, fmt2 } from './data';
+const W = 720, H = 480;
+const top10 = [...sst].sort((a, b) => b.value - a.value).slice(0, 10);
+const recent = top10.filter((p) => p.year >= 2010).length;
+const warmCount = sst.filter((p) => p.value >= 0.6).length;
+const firstWarm = sst.find((p) => p.value >= 0.6)!;
+---
+<section class="record" aria-labelledby="record-title">
+  <span class="anchor" id="record"></span>
+  <header class="intro">
+    <h2 id="record-title">The record</h2>
+    <p>Each step below asks you to look at one thing. The chart changes as you scroll. Use the arrow keys on the chart to read any single year.</p>
+  </header>
+
+  <div class="scrolly">
+    <div class="sticky">
+      <figure class="chart sst" data-sst aria-labelledby="sst-cap">
+        <div class="reader" data-reader tabindex="0" role="group" aria-label="Sea surface temperature anomaly by year, 1960 to 2025. Use the left and right arrow keys to read each year.">
+          <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" set:html={sstChart(W, H)} />
+          <div class="tip" data-tip aria-hidden="true"></div>
+        </div>
+        <p class="sr-only" aria-live="polite" data-sst-live></p>
+        <figcaption id="sst-cap">Sea surface temperature anomaly, yearly average, 1960–2025, against the 1961–1990 average. <strong>Illustrative data for this concept.</strong></figcaption>
+      </figure>
+    </div>
+
+    <ol class="steps" role="list">
+      <li class="step" data-step="0"><div class="card">
+        <p class="n">Step 1 of 5</p>
+        <p>First, the yardstick. We compare every year with the <b>average from 1961 to 1990</b>, the shaded band. The flat line through zero is that average.</p>
+      </div></li>
+      <li class="step" data-step="1"><div class="card">
+        <p class="n">Step 2 of 5</p>
+        <p>Here is the record, one point a year. Above zero means warmer than the yardstick. Take a moment before you scroll on. <b>What do you notice?</b></p>
+      </div></li>
+      <li class="step" data-step="2"><div class="card">
+        <p class="n">Step 3 of 5</p>
+        <p>Now look only at the hottest years, more than 0.6°C above the yardstick. There are {warmCount} of them. <b>Where do they sit on the timeline?</b> The first one is {firstWarm.year}.</p>
+      </div></li>
+      <li class="step" data-step="3"><div class="card">
+        <p class="n">Step 4 of 5</p>
+        <p>Single years are noisy, so here is each decade's average. Before we show the numbers: <b>which decade do you think was warmest?</b></p>
+        <div class="guess" role="group" aria-label="Guess the warmest decade">
+          {decades.map((d) => <button type="button" data-guess={d.decade} aria-pressed="false">{d.label}</button>)}
+        </div>
+        <p class="out" aria-live="polite" data-guess-out></p>
+      </div></li>
+      <li class="step" data-step="4"><div class="card">
+        <p class="n">Step 5 of 5</p>
+        <p>In this record, <b>{record.year} is the warmest year</b>, at {fmt2(record.value)}. {recent === 10 ? 'All ten of the warmest years' : `${recent} of the ten warmest years`} come after 2010. That is the pattern you just found.</p>
+      </div></li>
+    </ol>
+  </div>
+
+  <details class="table">
+    <summary>Show data table</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Sea surface temperature data table">
+      <table>
+        <caption>Sea surface temperature anomaly by year, °C against the 1961–1990 average. Illustrative data for this concept.</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Anomaly (°C)</th></tr></thead>
+        <tbody>{sst.map((p) => <tr><th scope="row">{p.year}</th><td>{fmt2(p.value)}</td></tr>)}</tbody>
+      </table>
+      <table>
+        <caption>Decade averages</caption>
+        <thead><tr><th scope="col">Decade</th><th scope="col">Average anomaly (°C)</th></tr></thead>
+        <tbody>{decades.map((d) => <tr><th scope="row">{d.label}{d.years < 10 ? ` (${d.years} years)` : ''}</th><td>{fmt2(d.mean)}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<style>
+  .record { position: relative; padding: clamp(4rem, 9vw, 8rem) var(--gutter) clamp(3rem, 6vw, 5rem); }
+  .anchor { position: absolute; top: 0; }
+  .intro { max-width: 1240px; margin: 0 auto clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; align-items: end; }
+  h2 { font-family: var(--serif); font-weight: 360; font-size: clamp(2.4rem, 1.6rem + 3vw, 4.4rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
+  .intro p { margin: 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.6; max-width: 46ch; color: rgb(230 244 241 / 0.85); }
+
+  .scrolly { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 4vw, 4rem); }
+  .sticky { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; display: grid; align-content: center; }
+  .steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0 0 30vh; }
+  .step { min-height: 85vh; display: grid; align-content: center; }
+  .step:first-child { min-height: 60vh; align-content: start; padding-top: 20vh; }
+  .card { padding: 1.5rem 1.6rem; border-left: 2px solid rgb(230 244 241 / 0.2); transition: border-color 0.4s, opacity 0.4s; }
+  .step.is-active .card { border-color: var(--sand); }
+  .card p { font-family: var(--serif); font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem); line-height: 1.55; margin: 0; max-width: 34ch; }
+  .card b { font-weight: 600; color: #fff; }
+  .card .n { font: 500 0.82rem/1 var(--label); color: var(--sand); margin-bottom: 0.9rem; }
+  .guess { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+  .guess button { min-height: 40px; min-width: 64px; padding: 0 0.8rem; border-radius: 4px; border: 1px solid rgb(230 244 241 / 0.4); background: transparent; color: var(--foam); font: 500 0.9rem/1 var(--label); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .guess button:hover { border-color: var(--teal); }
+  .guess button[aria-pressed='true'] { background: var(--sand); color: var(--abyss); border-color: var(--sand); }
+  .card .out { font-size: 1.05rem; margin-top: 1rem; min-height: 1.5em; }
+
+  .sst { margin: 0; }
+  .reader { position: relative; height: min(68vh, 540px); border-radius: 4px; outline: none; }
+  .reader:focus-visible { box-shadow: 0 0 0 2px var(--teal); }
+  .tip { position: absolute; left: 0; top: 0; pointer-events: none; padding: 0.45rem 0.6rem; border-radius: 4px; background: var(--foam); color: var(--abyss); font: 600 0.82rem/1 var(--label); white-space: nowrap; opacity: 0; transition: opacity 0.15s; font-variant-numeric: tabular-nums; }
+  .sst:global(.reading) .tip { opacity: 1; }
+  figcaption { margin-top: 1rem; font: 400 0.85rem/1.5 var(--label); color: rgb(230 244 241 / 0.75); max-width: 60ch; }
+  figcaption strong { color: var(--sand); font-weight: 600; }
+
+  .table { max-width: 1240px; margin: 3rem auto 0; font-family: var(--label); }
+  summary { cursor: pointer; display: inline-flex; min-height: 44px; align-items: center; padding: 0 1rem; border: 1px solid rgb(230 244 241 / 0.35); border-radius: 4px; font-weight: 500; }
+  summary:hover { border-color: var(--teal); }
+  .scroll { display: flex; flex-wrap: wrap; gap: 2rem; max-height: 420px; overflow: auto; margin-top: 1rem; padding: 1rem; background: rgb(2 24 36 / 0.6); border-radius: 4px; }
+  table { border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; max-width: 34ch; }
+  th, td { text-align: left; padding: 0.3rem 1.5rem 0.3rem 0; border-bottom: 1px solid rgb(230 244 241 / 0.1); }
+  thead th { color: var(--sand); font-weight: 600; }
+  tbody th { font-weight: 400; }
+
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; }
+    .scrolly { grid-template-columns: 1fr; gap: 0; }
+    /* the chart stays on top: cards slide up underneath it instead of covering the data */
+    .sticky { grid-column: 1; height: auto; top: 0; padding: 0.75rem 0 0.75rem; background: var(--abyss); box-shadow: 0 14px 18px -6px var(--abyss); z-index: 4; }
+    .reader { height: 42vh; min-height: 260px; }
+    figcaption { font-size: 0.75rem; margin-top: 0.4rem; }
+    .steps { grid-column: 1; grid-row: 2; padding-bottom: 20vh; position: relative; z-index: 1; }
+    .step, .step:first-child { min-height: 70vh; padding-top: 0; align-content: end; }
+    .card { background: #0B3550; border: 1px solid rgb(230 244 241 / 0.18); border-left-width: 2px; border-radius: 4px; }
+    .card p { font-size: 1.08rem; }
+  }
+</style>

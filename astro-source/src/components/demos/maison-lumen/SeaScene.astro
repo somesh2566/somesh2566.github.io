@@ -1,0 +1,164 @@
+---
+// Generated seascape: sky, sun/moon, layered sea, the cliff and the fourteen lit windows.
+// time = a fixed chapter (server-rendered, for stacked / reduced-motion mode) or 'live' (driven by scroll in scene.ts).
+import { PALETTES, STATIC_F, paletteStyle, sunAt, moonAt, glintAt, boatAt, type Time } from './palette';
+
+interface Props { time: Time | 'live'; uid: string; label?: string; bare?: boolean }
+const { time, uid, label, bare = false } = Astro.props;
+const f = time === 'live' ? STATIC_F.dawn : STATIC_F[time];
+const pal = PALETTES[time === 'live' ? 'dawn' : time];
+const [sx, sy] = sunAt(f);
+const [mx, my] = moonAt(f);
+const [gx, gv] = glintAt(f);
+const [bx] = boatAt(f);
+
+// Deterministic stars
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 90 }, () => ({ x: rnd() * 1600, y: rnd() * 470, r: 0.5 + rnd() * 1.3, o: 0.35 + rnd() * 0.65 }));
+
+// Wave strip 3200 wide so it can drift by one viewBox width and loop
+function wave(base: number, amp: number, len: number) {
+  let d = `M0 ${base} Q${len / 4} ${base - amp} ${len / 2} ${base}`;
+  for (let x = len; x <= 3200; x += len / 2) d += ` T${x} ${base}`;
+  return d + ' L3200 1000 L0 1000 Z';
+}
+const swells = [600, 625, 655, 690, 735, 790, 860, 940].map((y, i) => ({ y, dash: `${14 + i * 9} ${40 + i * 22}`, off: i * 37, w: 0.8 + i * 0.35 }));
+const glints = Array.from({ length: 13 }, (_, i) => {
+  const w = 8 + i * 7 + (i % 3) * 6;
+  return { x: -w / 2 + ((i * 29) % 17) - 8, y: 566 + i * i * 2.3 + i * 4, w, h: 1.6 + i * 0.45, o: 1 - i * 0.055 };
+});
+const windows: [number, number, number, number][] = [
+  [880, 450, 6, 9], [892, 450, 6, 9], [904, 450, 6, 9],
+  [920, 430, 7, 10], [934, 430, 7, 10], [948, 430, 7, 10], [920, 449, 7, 10], [948, 449, 7, 10],
+  [974, 446, 6, 9], [988, 446, 6, 9], [981, 461, 6, 8],
+  [902, 466, 10, 5], [944, 466, 10, 5],
+];
+const isLive = time === 'live';
+---
+<svg
+  class:list={['sea', { live: isLive, bare }]}
+  viewBox="0 0 1600 1000"
+  preserveAspectRatio="xMidYMid slice"
+  style={isLive ? undefined : paletteStyle(pal)}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  data-scene={isLive ? '' : undefined}
+>
+  <defs>
+    <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="st-top" />
+      <stop offset="0.66" class="st-mid" />
+      <stop offset="1" class="st-bot" />
+    </linearGradient>
+    <radialGradient id={`glow-${uid}`}>
+      <stop offset="0" class="st-sun" stop-opacity="0.6" />
+      <stop offset="0.35" class="st-sun" stop-opacity="0.22" />
+      <stop offset="1" class="st-sun" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`mist-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id={`lamp-${uid}`}>
+      <stop offset="0" stop-color="#FFD69C" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#FFD69C" stop-opacity="0" />
+    </radialGradient>
+    <mask id={`crescent-${uid}`}>
+      <rect x="-40" y="-40" width="80" height="80" fill="#fff" />
+      <circle cx="11" cy="-7" r="23" fill="#000" />
+    </mask>
+  </defs>
+
+  <rect class="sky" width="1600" height="562" fill={`url(#sky-${uid})`} />
+  <g class="stars">
+    {stars.map((s) => <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(2)} opacity={s.o.toFixed(2)} />)}
+  </g>
+
+  <g data-sun transform={`translate(${sx.toFixed(1)} ${sy.toFixed(1)})`}>
+    <circle r="190" fill={`url(#glow-${uid})`} />
+    <circle class="sun" r="30" />
+  </g>
+  <g data-moon transform={`translate(${mx.toFixed(1)} ${my.toFixed(1)})`}>
+    <circle r="120" fill={`url(#glow-${uid})`} opacity="0.5" />
+    <circle class="moon" r="24" mask={`url(#crescent-${uid})`} />
+  </g>
+
+  <rect class="mist" x="0" y="430" width="1600" height="190" fill={`url(#mist-${uid})`} />
+
+  <rect class="sea-far" x="0" y="560" width="1600" height="440" />
+  <g class="drift slow"><path class="sea-mid" d={wave(642, 4, 200)} /></g>
+  <g class="swell">
+    {swells.map((s) => <line x1="0" x2="1600" y1={s.y} y2={s.y} stroke-dasharray={s.dash} stroke-dashoffset={s.off} stroke-width={s.w} />)}
+  </g>
+  <g class="drift"><path class="sea-near" d={wave(772, 7, 320)} /></g>
+
+  <g data-glint transform={`translate(${gx.toFixed(1)} 0)`} style={`opacity:${gv.toFixed(2)}`}>
+    <g class="glint">
+      {glints.map((g) => <rect x={g.x} y={g.y.toFixed(1)} width={g.w} height={g.h.toFixed(1)} rx="1" opacity={g.o.toFixed(2)} />)}
+    </g>
+  </g>
+
+  <g data-boat transform={`translate(${bx.toFixed(1)} 604)`} class="boat">
+    <path d="M-15 0 L15 0 L11 5 L-11 5 Z M0 -1 L0 -24 L11 -2 Z" />
+  </g>
+
+  <path class="land" d="M770 1000 L782 720 C790 650 806 600 822 560 C834 525 850 492 868 478 L1000 472 C1150 462 1380 444 1600 432 L1600 1000 Z" />
+  <g class="house">
+    <rect x="872" y="438" width="46" height="40" />
+    <rect x="912" y="418" width="58" height="60" />
+    <rect x="966" y="434" width="40" height="44" />
+    <rect x="1002" y="384" width="22" height="94" />
+    <rect x="999" y="378" width="28" height="7" />
+    <rect class="house-shade" x="962" y="418" width="8" height="60" />
+    <rect class="house-shade" x="1018" y="384" width="6" height="94" />
+    <rect class="house-wall" x="884" y="462" width="96" height="16" />
+  </g>
+  <g class="windows">
+    {windows.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} />)}
+    <circle cx="1013" cy="398" r="4.5" />
+  </g>
+  <g class="lamps">
+    {windows.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} />)}
+    <circle cx="1013" cy="398" r="4.5" />
+    <circle class="lantern-halo" cx="1013" cy="398" r="30" fill={`url(#lamp-${uid})`} />
+  </g>
+  <path class="land-near" d="M860 1000 C905 840 950 780 1030 740 C1200 690 1400 660 1600 640 L1600 1000 Z" />
+</svg>
+
+<style>
+  .sea { display: block; width: 100%; height: 100%; }
+  .st-top { stop-color: var(--sky-top); }
+  .st-mid { stop-color: var(--sky-mid); }
+  .st-bot { stop-color: var(--sky-bot); }
+  .st-sun { stop-color: var(--sun); }
+  .stars { fill: #fff; opacity: var(--stars); }
+  .sun { fill: var(--sun); }
+  .moon { fill: #ECE8DD; }
+  .mist { opacity: var(--mist); }
+  .sea-far { fill: var(--sea-far); }
+  .sea-mid { fill: var(--sea-mid); }
+  .sea-near { fill: var(--sea-near); }
+  .swell line { stroke: var(--sky-bot); opacity: 0.16; }
+  .glint { fill: var(--sun); opacity: var(--glint); }
+  .boat { fill: var(--land); opacity: calc(1 - var(--stars)); }
+  .land { fill: var(--land); }
+  .land-near { fill: color-mix(in oklab, var(--land) 72%, #000); }
+  .house { fill: var(--house); }
+  .house-shade { fill: color-mix(in oklab, var(--house) 78%, #000); }
+  .house-wall { fill: color-mix(in oklab, var(--house) 88%, #000); }
+  .windows { fill: color-mix(in oklab, var(--land) 60%, #000); }
+  .lamps { fill: #FFD69C; opacity: var(--lamps); }
+  .bare .land, .bare .house, .bare .windows, .bare .lamps, .bare .land-near { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .live .drift { animation: drift 90s linear infinite; }
+    .live .drift.slow { animation-duration: 160s; }
+    .live .glint rect:nth-child(odd) { animation: shimmer 5s ease-in-out infinite alternate; }
+  }
+  @keyframes drift { to { transform: translateX(-1600px); } }
+  @keyframes shimmer { to { opacity: 0.25; } }
+</style>

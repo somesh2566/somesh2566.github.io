@@ -1,0 +1,46 @@
+<div class="tl-wrap">
+  <div class="tl-card" tabindex="0" role="img" aria-label="Pass for a fictional night market: Friday 6 June, gates at 6pm, pass number 0187. Move your pointer over it, or focus it and use the arrow keys to tilt it.">
+    <div class="tl-face" aria-hidden="true">
+      <div class="tl-top">
+        <span class="tl-brand">Night Market</span>
+        <span class="tl-no">No. 0187</span>
+      </div>
+      <svg class="tl-mark" viewBox="0 0 100 90"><path d="M50 4 96 86H4Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 30 74 72H26Z" fill="#ffd23f"/></svg>
+      <div class="tl-bottom">
+        <span><strong>Fri 6 June</strong>Gates 6pm</span>
+        <span><strong>Pier 4</strong>Admits one</span>
+      </div>
+    </div>
+    <span class="tl-glare" aria-hidden="true"></span>
+  </div>
+</div>
+
+<style>
+  .tl-wrap { perspective: 1000px; display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem) 0; touch-action: pan-y; }
+  .tl-card {
+    --rx: 0deg; --ry: 0deg; --gx: 30%; --gy: 20%; --go: 0.25;
+    position: relative; width: min(100%, 24rem); aspect-ratio: 5 / 7;
+    border-radius: 1.25rem; background: var(--klein); color: var(--paper);
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    box-shadow: 0 2rem 3rem -1.5rem rgb(11 19 102 / 0.55);
+    overflow: hidden;
+  }
+  .tl-card:focus-visible { outline-color: var(--klein); outline-offset: 8px; }
+  .tl-face {
+    position: absolute; inset: 0; padding: 1.5rem; display: grid; grid-template-rows: auto 1fr auto;
+    background:
+      repeating-linear-gradient(135deg, rgb(238 240 244 / 0.06) 0 2px, transparent 2px 12px);
+  }
+  .tl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .tl-brand { font-size: var(--step-2); font-weight: 780; font-stretch: 75%; line-height: 0.9; max-width: 6ch; }
+  .tl-no { font-variant-numeric: tabular-nums; font-size: var(--step--1); }
+  .tl-mark { width: 62%; justify-self: center; align-self: center; transform: translateZ(40px); }
+  .tl-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 2px dashed rgb(238 240 244 / 0.5); padding-top: 1rem; font-size: var(--step--1); }
+  .tl-bottom strong { display: block; font-size: var(--step-0); }
+  .tl-glare {
+    position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 55%);
+    opacity: var(--go);
+  }
+</style>

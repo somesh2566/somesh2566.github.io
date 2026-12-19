@@ -1,0 +1,53 @@
+---
+// Stage for "Liquid image": a real photograph the visitor can ripple. The owner's pool photo (lab/liquid-pool)
+// is used when supplied; until then a real open-water photo stands in. The caption is HTML, so it stays crisp.
+import { aiImg } from '../../config/ai-images';
+import { photo } from '../../config/credits';
+const sizes = '(min-width: 1100px) 50vw, (min-width: 900px) 55vw, 92vw';
+const ai = aiImg('lab', 'liquid-pool', sizes);
+const fb = photo('tidewatch', 'ocean-teal');
+const img = ai ?? { src: fb.src800, srcset: `${fb.src800} 800w, ${fb.src1600} 1600w`, sizes, width: fb.width, height: fb.height };
+const isPool = !!ai;
+const label = isPool
+  ? 'Photograph looking down into a clear outdoor pool, with sunlight patterns on pale tiles. Move over it, tap it, or press Enter to ripple the water.'
+  : 'Photograph of deep teal open water. Move over it, tap it, or press Enter to ripple the water.';
+---
+<div class:list={['liq', { 'liq-pool': isPool }]} tabindex="0" role="application" aria-roledescription="water photograph" aria-label={label}>
+  <img class="liq-photo" {...img} alt="" loading="lazy" decoding="async" crossorigin="anonymous" />
+  <canvas class="liq-canvas" aria-hidden="true"></canvas>
+  <div class="liq-cap" aria-hidden="true">
+    <p class="liq-name">{isPool ? 'Lido Nord' : 'Cold Water Club'}</p>
+    <p class="liq-line">{isPool ? 'Open-air pool, heated to 27°. Lanes from 7am.' : 'Sea swims at first light, every Saturday.'}</p>
+  </div>
+</div>
+<p class="liq-hint">Move across the water, or tap it.</p>
+
+<style>
+  .liq {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: #0c3a44;
+    cursor: crosshair;
+    touch-action: pan-y;
+    isolation: isolate;
+  }
+  .liq:focus-visible { outline-offset: 6px; }
+  .liq-photo, .liq-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .liq-photo { object-fit: cover; }
+  .liq-canvas { opacity: 0; transition: opacity 0.6s ease; }
+  .liq-canvas:global(.ready) { opacity: 1; }
+  /* Caption sits on a soft scrim so it stays readable on a bright pool photo too */
+  .liq-cap {
+    position: absolute; inset: auto 0 0 0; z-index: 1; pointer-events: none;
+    padding: clamp(3rem, 2rem + 4vw, 6rem) clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem) clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+    background: linear-gradient(180deg, rgb(4 20 28 / 0) 0%, rgb(4 20 28 / 0.62) 45%, rgb(4 20 28 / 0.82) 100%);
+    color: #fff;
+    display: grid; gap: 0.35rem;
+  }
+  .liq-name { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.6rem); font-weight: 720; font-stretch: 80%; line-height: 0.92; letter-spacing: -0.03em; }
+  .liq-line { font-size: var(--step-0); max-width: 32ch; opacity: 0.92; }
+  .liq-hint { margin-top: 0.75rem; font-size: var(--step--1); opacity: 0.85; }
+  @media (max-width: 520px) { .liq { aspect-ratio: 4 / 5; } }
+</style>

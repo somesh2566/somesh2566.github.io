@@ -1,0 +1,103 @@
+---
+// Act 3: and build it to perform. The page measures itself in the visitor's own browser.
+---
+
+<section class="perform on-deep section" id="perform" aria-labelledby="perform-title">
+  <div class="wrap perform-grid">
+    <div class="perform-copy">
+      <h2 id="perform-title">A story only works if it loads.</h2>
+      <p>
+        Beautiful is the start. Every site we ship is measured against Google's Core Web Vitals, tested with a keyboard and a screen
+        reader, and checked for the leaks that lose enquiries. In Deloitte's study for Google, a mobile site just 0.1 seconds faster
+        lifted retail conversions by 8.4%.
+      </p>
+      <p class="perform-source">
+        Source: <a href="https://web.dev/case-studies/milliseconds-make-millions" rel="noopener">Milliseconds Make Millions, web.dev</a>
+      </p>
+    </div>
+
+    <div class="meter" aria-labelledby="meter-title">
+      <h3 id="meter-title">This page, measured on your device just now</h3>
+      <dl class="vitals">
+        <div class="vital" data-vital="lcp">
+          <dt>Main content visible <span>LCP, good under 2.5 s</span></dt>
+          <dd><output data-out>measuring</output></dd>
+        </div>
+        <p class="lcp-note" data-lcp-note hidden>Slower than our target here, usually a busy network or a device under load. In our lab test on a mid-range phone this page shows its main content in about 1.4 s.</p>
+        <div class="vital" data-vital="cls">
+          <dt>Layout stability <span>CLS, good under 0.1</span></dt>
+          <dd><output data-out>measuring</output></dd>
+        </div>
+        <div class="vital" data-vital="inp">
+          <dt>Response to your clicks <span>INP, good under 200 ms</span></dt>
+          <dd><output data-out>click anything</output></dd>
+        </div>
+      </dl>
+      <p class="meter-note">Measured with the browser's own Performance API. Nothing is sent anywhere.</p>
+    </div>
+
+    <div class="lab-link">
+      <p>Each site also gets one personal touch: a single interaction chosen for that story, never all of them at once.</p>
+      <a class="btn btn-ghost" href="/lab">Browse the interaction lab</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .perform-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2rem, 4vw, 3rem) 1.5rem; }
+  .perform-copy { grid-column: 1 / span 6; }
+  .perform-copy h2 { font-size: var(--step-3); font-stretch: 78%; letter-spacing: -0.025em; margin-bottom: 1.5rem; max-width: 12ch; }
+  .perform-copy p { max-width: 48ch; opacity: 0.9; }
+  .perform-source { margin-top: 1rem; font-size: var(--step--1); opacity: 0.7; }
+  .meter { grid-column: 8 / span 5; align-self: end; border: 1px solid var(--line-on-dark); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: rgb(27 43 214 / 0.35); }
+  .meter h3 { font-size: var(--step-0); font-weight: 650; letter-spacing: 0; margin-bottom: 1.25rem; line-height: 1.3; }
+  .vitals { margin: 0; display: grid; gap: 0; }
+  .vital { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.9rem; border-top: 1px solid var(--line-on-dark); }
+  .vital dt { font-weight: 600; }
+  .vital dt span { display: block; font-weight: 400; font-size: var(--step--1); opacity: 0.7; }
+  .vital dd { margin: 0; font-size: var(--step-2); font-weight: 750; font-stretch: 80%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .vital[data-state='good'] dd { color: var(--signal); }
+  .vital dd output:not(:empty) { display: inline-block; }
+  .vital [data-out] { font-size: inherit; }
+  .lcp-note { font-size: var(--step--1); opacity: 0.8; margin: -0.25rem 0 0.75rem; }
+  .meter-note { margin-top: 1rem; font-size: var(--step--1); opacity: 0.7; }
+  .lab-link { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; border-top: 1px solid var(--line-on-dark); padding-top: 2rem; margin-top: 1rem; }
+  .lab-link p { font-size: var(--step-1); max-width: 36ch; line-height: 1.3; }
+  @media (max-width: 900px) { .perform-copy, .meter { grid-column: 1 / -1; } }
+</style>
+
+<script>
+  const set = (name: string, text: string, good: boolean) => {
+    const el = document.querySelector<HTMLElement>(`[data-vital="${name}"]`);
+    if (!el) return;
+    const out = el.querySelector('[data-out]');
+    if (out) out.textContent = text;
+    el.dataset.state = good ? 'good' : 'needs-work';
+  };
+  try {
+    // LCP: latest candidate before the first input
+    new PerformanceObserver((list) => {
+      const last = list.getEntries().at(-1);
+      if (!last) return;
+      const s = last.startTime / 1000;
+      set('lcp', `${s.toFixed(2)} s`, s <= 2.5);
+      const note = document.querySelector<HTMLElement>('[data-lcp-note]');
+      if (note) note.hidden = s <= 2.5;
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+
+    let cls = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as any[]) if (!e.hadRecentInput) cls += e.value;
+      set('cls', cls.toFixed(3), cls <= 0.1);
+    }).observe({ type: 'layout-shift', buffered: true });
+    set('cls', '0.000', true);
+
+    let worst = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as any[]) if (e.interactionId && e.duration > worst) worst = e.duration;
+      if (worst) set('inp', `${Math.round(worst)} ms`, worst <= 200);
+    }).observe({ type: 'event', buffered: true, durationThreshold: 16 } as any);
+  } catch {
+    document.querySelectorAll('[data-out]').forEach((o) => (o.textContent = 'not supported here'));
+  }
+</script>

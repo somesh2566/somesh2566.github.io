@@ -1,0 +1,131 @@
+---
+// Pricing with a monthly / annual switch. Both prices are in the HTML; pricing.ts flips between them.
+const tiers = [
+  {
+    name: 'Starter',
+    for: 'One researcher or PM building the habit.',
+    monthly: 18,
+    annual: 15,
+    unit: 'per editor a month',
+    features: ['20 hours of calls a month', 'Unlimited viewers', 'Tags, search and clips', 'One workspace'],
+    cta: { label: 'Start free trial', href: '#start', primary: false },
+  },
+  {
+    name: 'Team',
+    for: 'Product teams who share research every week.',
+    monthly: 36,
+    annual: 30,
+    unit: 'per editor a month',
+    features: ['100 hours of calls per editor', 'Everything in Starter', 'Auto-redaction', 'Theme trends and weekly digest', 'Chat, tracker and docs integrations'],
+    cta: { label: 'Start free trial', href: '#start', primary: true },
+    featured: true,
+  },
+  {
+    name: 'Enterprise',
+    for: 'Security reviews, many teams, one library.',
+    monthly: null,
+    annual: null,
+    unit: '',
+    features: ['Unlimited hours', 'Single sign-on and audit log', 'Choose where data is stored', 'A named onboarding lead'],
+    cta: { label: 'Book a demo', href: '#demo', primary: false },
+  },
+];
+---
+
+<div class="pricing" data-pricing data-period="monthly">
+  <fieldset class="period">
+    <legend class="sr">Billing period</legend>
+    <label><input type="radio" name="fn-period" value="monthly" checked /><span>Monthly</span></label>
+    <label><input type="radio" name="fn-period" value="annual" /><span>Annual <em>2 months free</em></span></label>
+  </fieldset>
+
+  <div class="tiers">
+    {tiers.map((t) => (
+      <article class:list={['tier', { featured: t.featured }]} aria-labelledby={`tier-${t.name}`}>
+        {t.featured && <p class="flag">Most teams pick this</p>}
+        <h3 id={`tier-${t.name}`}>{t.name}</h3>
+        <p class="for">{t.for}</p>
+        {t.monthly ? (
+          <div class="price">
+            <p class="amount">
+              <span class="cur">$</span>
+              <span class="num" data-m={t.monthly} data-a={t.annual}>{t.monthly}</span>
+              <span class="unit">{t.unit}</span>
+            </p>
+            <p class="bill" data-m={`Billed monthly. $${t.annual} a month if you pay yearly.`} data-a={`Billed $${t.annual * 12} a year. You save $${(t.monthly - t.annual) * 12} per editor.`}>
+              Billed monthly. ${t.annual} a month if you pay yearly.
+            </p>
+          </div>
+        ) : (
+          <div class="price">
+            <p class="amount"><span class="num custom">Custom</span></p>
+            <p class="bill">Priced on hours and seats. Usually a two-week security review.</p>
+          </div>
+        )}
+        <a class:list={['tier-cta', { primary: t.cta.primary }]} href={t.cta.href}>{t.cta.label}</a>
+        <ul>{t.features.map((f) => <li>{f}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+  <p class="foot">Every plan starts with 14 days of Team, free. No card until you decide. Viewers never cost anything.</p>
+</div>
+
+<style>
+  .period { display: inline-flex; border: 1px solid var(--fn-ink); border-radius: 999px; padding: 3px; margin: 0 0 2rem; gap: 2px; }
+  .period label { position: relative; }
+  .period input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .period span { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; }
+  .period em { font-style: normal; font-size: 0.75rem; font-weight: 650; color: var(--fn-indigo-ink); background: var(--fn-tint); padding: 0.15rem 0.45rem; border-radius: 4px; }
+  .period input:checked + span { background: var(--fn-ink); color: #fff; }
+  .period input:checked + span em { background: var(--fn-indigo); color: #fff; }
+  .period input:focus-visible + span { outline: 2px solid var(--fn-indigo); outline-offset: 2px; }
+
+  .tiers { display: grid; grid-template-columns: 1fr 1.18fr 1fr; align-items: stretch; border-top: 1px solid var(--fn-ink); border-bottom: 1px solid var(--fn-ink); }
+  .tier { padding: 2rem clamp(1.2rem, 2.4vw, 2.2rem) 2.2rem; display: flex; flex-direction: column; gap: 0.9rem; position: relative; }
+  .tier + .tier { border-left: 1px solid var(--fn-line); }
+  .tier.featured { background: var(--fn-ink); color: #e9ecf8; margin: -1.25rem 0; padding-top: 3.25rem; padding-bottom: 3.45rem; border-radius: 4px; border-left: 0; }
+  .tier.featured + .tier { border-left: 0; }
+  .flag { position: absolute; top: 1.1rem; left: clamp(1.2rem, 2.4vw, 2.2rem); margin: 0; font-size: 0.8rem; font-weight: 650; color: #aab1ff; }
+  .tier h3 { margin: 0; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.01em; }
+  .for { margin: 0; color: var(--fn-muted); max-width: 30ch; line-height: 1.45; }
+  .featured .for { color: #b8bfd8; }
+  .price { min-height: 7.2rem; }
+  .amount { margin: 0; display: flex; align-items: baseline; gap: 0.25rem; flex-wrap: wrap; }
+  .cur { font-size: 1.5rem; font-weight: 500; align-self: flex-start; margin-top: 0.4rem; }
+  .num { font-size: clamp(3rem, 2.4rem + 2vw, 4.25rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; display: inline-block; }
+  .num.custom { font-family: var(--fn-serif); font-weight: 400; letter-spacing: -0.01em; }
+  .num.flip { animation: flip 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes flip { from { opacity: 0; transform: translateY(0.25em); } }
+  .unit { font-size: 0.9rem; color: var(--fn-muted); margin-left: 0.35rem; }
+  .featured .unit { color: #b8bfd8; }
+  .bill { margin: 0.6rem 0 0; font-size: 0.88rem; line-height: 1.45; color: var(--fn-muted); }
+  .featured .bill { color: #cfd4ea; }
+  [data-period='annual'] .bill[data-a] { color: var(--fn-indigo-ink); font-weight: 600; }
+  [data-period='annual'] .featured .bill[data-a] { color: #c3c8ff; }
+  .tier-cta { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 8px; font-weight: 650; text-decoration: none; border: 1.5px solid var(--fn-ink); color: var(--fn-ink); }
+  .tier-cta:hover { background: var(--fn-ink); color: #fff; }
+  .tier-cta.primary { background: var(--fn-indigo); border-color: var(--fn-indigo); color: #fff; }
+  .tier-cta.primary:hover { background: #fff; color: var(--fn-ink); border-color: #fff; }
+  .tier-cta:focus-visible { outline: 2px solid var(--fn-indigo); outline-offset: 3px; }
+  .featured .tier-cta:focus-visible { outline-color: #fff; }
+  .tier ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.95rem; }
+  .tier li { padding-left: 1.4rem; position: relative; line-height: 1.4; }
+  .tier li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 0.7rem; height: 0.4rem; border-left: 2px solid var(--fn-indigo); border-bottom: 2px solid var(--fn-indigo); transform: rotate(-45deg); }
+  .featured li::before { border-color: #9aa2ff; }
+  .foot { margin: 2.2rem 0 0; color: var(--fn-muted); font-size: 0.95rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    .tiers { grid-template-columns: 1fr; border: 0; gap: 12px; }
+    .tier { border: 1px solid var(--fn-line); border-radius: 4px; }
+    .tier + .tier { border-left: 1px solid var(--fn-line); }
+    .tier.featured { margin: 0; order: -1; padding-top: 3rem; padding-bottom: 2.2rem; }
+    .price { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .num.flip { animation: none; } }
+</style>
+
+<script>
+  import { initPricing } from './pricing';
+  document.querySelectorAll<HTMLElement>('[data-pricing]').forEach(initPricing);
+</script>

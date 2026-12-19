@@ -1,0 +1,23 @@
+---
+// The Noise Works mark: a record seen from above. Ink disc, faint grooves, a butter label carrying the old Noise Works
+// sound wave, and the spindle hole. It stands in for the "o" in the wordmark and is used alone as the small mark.
+interface Props { class?: string; title?: string }
+const { class: cls, title } = Astro.props;
+---
+
+<svg class:list={['nw-record', cls]} viewBox="0 0 100 100" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'} focusable="false">
+  <circle cx="50" cy="50" r="50" fill="var(--ink, #1C2230)" />
+  <g fill="none" stroke="#fff" stroke-opacity="0.13" stroke-width="0.9">
+    <circle cx="50" cy="50" r="45" />
+    <circle cx="50" cy="50" r="39.5" />
+    <circle cx="50" cy="50" r="34" />
+    <circle cx="50" cy="50" r="28.5" />
+  </g>
+  <circle cx="50" cy="50" r="21" fill="var(--butter, #F2D257)" />
+  <path d="M34.5 50.5 c2.6 -7 5.2 -7 7.8 0 s5.2 7 7.8 0 s5.2 -7 7.8 0 s5.2 7 7.8 0" fill="none" stroke="var(--ink, #1C2230)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 0)" />
+  <circle cx="50" cy="50" r="3" fill="var(--paper, #F1EEE6)" />
+</svg>
+
+<style>
+  .nw-record { display: block; overflow: visible; }
+</style>

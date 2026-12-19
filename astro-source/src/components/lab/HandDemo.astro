@@ -1,0 +1,130 @@
+---
+// Stage for "Turn it with your hand" (lab key `hand`). Without JS it shows the rendered poster and the caption.
+// hand.ts mounts the live bottle over the poster, then loads hand tracking only when the visitor turns on the camera.
+---
+<div class="hand" data-hand>
+  <div
+    class="hand-view"
+    data-view
+    tabindex="0"
+    role="application"
+    aria-roledescription="3D product"
+    aria-label="Vessel Ember Tea perfume bottle. Drag it or use the arrow keys to turn and tilt it, plus and minus to zoom."
+    aria-describedby="hand-status"
+  >
+    <img
+      class="hand-poster"
+      src="/lab/hand/poster-1600.webp"
+      srcset="/lab/hand/poster-800.webp 800w, /lab/hand/poster-1600.webp 1600w"
+      sizes="(min-width: 900px) 58vw, 100vw"
+      width="1600"
+      height="1067"
+      alt="A ribbed glass Vessel perfume bottle with amber Ember Tea scent and a brass cap, floating in klein blue light."
+      loading="lazy"
+      decoding="async"
+    />
+    <p class="hand-status" id="hand-status" data-status aria-live="polite"><span class="dot" aria-hidden="true"></span><span data-status-text>Hold up your hand and the bottle turns with it.</span></p>
+    <div class="hand-preview" data-preview hidden>
+      <canvas data-overlay aria-hidden="true"></canvas>
+    </div>
+    <p class="hand-zoomhint" data-help hidden>Move your open hand to turn it. Pinch, then spread your fingers to zoom.</p>
+  </div>
+
+  <div class="hand-bar">
+    <button type="button" class="btn btn-primary hand-cam" data-cam hidden>Turn on the camera</button>
+    <p class="hand-note" data-cam-note>
+      <span data-note-text>The camera picture stays on this device. It is never recorded or sent anywhere.</span>
+    </p>
+  </div>
+  <p class="hand-caption"><strong>Vessel</strong> Ember Tea eau de parfum, 100 ml. A sample shop window by Refract.</p>
+</div>
+
+<style>
+  .hand { display: grid; gap: 1rem; }
+  .hand-view {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background: radial-gradient(ellipse 62% 58% at 50% 42%, #3a4cf2 0%, #1b2bd6 55%, #0f1c9e 100%);
+    box-shadow: inset 0 0 0 1px rgb(238 240 244 / 0.12);
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .hand-view:active { cursor: grabbing; }
+  .hand-view:focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
+  .hand-poster, .hand-view :global(canvas.hand-gl) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .hand-poster { transition: opacity 0.9s var(--ease-out); }
+  .hand-view :global(canvas.hand-gl) { z-index: 1; opacity: 0; transition: opacity 0.9s var(--ease-out); }
+  .hand-view.is-live :global(canvas.hand-gl) { opacity: 1; }
+  .hand-view.is-live .hand-poster { opacity: 0; }
+
+  .hand-status {
+    position: absolute; left: 1rem; top: 1rem; z-index: 2;
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.45rem 0.85rem 0.45rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(11 19 102 / 0.72);
+    color: var(--paper);
+    font-size: var(--step--1);
+    font-weight: 560;
+    line-height: 1.25;
+  }
+  .hand.has-preview .hand-status { max-width: calc(100% - 2rem - clamp(7rem, 22%, 11.5rem)); }
+  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: rgb(238 240 244 / 0.55); flex: none; transition: background-color 0.3s, transform 0.3s var(--ease-out); }
+  .hand[data-mode='turn'] .dot, .hand[data-mode='zoom'] .dot { background: var(--signal); transform: scale(1.25); }
+  .hand[data-mode='searching'] .dot { animation: hand-pulse 1.6s ease-in-out infinite; }
+  @keyframes hand-pulse { 50% { opacity: 0.3; } }
+
+  .hand-preview {
+    position: absolute; right: 1rem; top: 1rem; z-index: 2;
+    width: clamp(7rem, 22%, 11.5rem);
+    aspect-ratio: 4 / 3;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background: #1b2bd6;
+    isolation: isolate;
+    box-shadow: 0 0 0 1px rgb(238 240 244 / 0.28), 0 12px 32px -12px rgb(6 10 60 / 0.7);
+  }
+  .hand-preview[hidden] { display: none; }
+  .hand-preview :global(video) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transform: scaleX(-1);
+    /* The picture in klein blue: its light and shade only, dimmed so the tracked hand reads on top */
+    filter: grayscale(1) contrast(1.2) brightness(0.5);
+    mix-blend-mode: luminosity;
+  }
+  .hand-preview canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .hand-zoomhint {
+    position: absolute; left: 50%; bottom: 1rem; z-index: 2; transform: translateX(-50%);
+    width: max-content; max-width: calc(100% - 2rem);
+    padding: 0.4rem 0.85rem; border-radius: 999px;
+    background: rgb(11 19 102 / 0.72);
+    font-size: var(--step--1); line-height: 1.3; text-align: center;
+  }
+  .hand-zoomhint[hidden] { display: none; }
+
+  /* Without JS there is nothing to switch on: show the poster and the caption only */
+  :global(html:not(.lab-js)) .hand-status, :global(html:not(.lab-js)) .hand-bar { display: none; }
+
+  .hand-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .hand-cam[hidden] { display: none; }
+  .hand-cam[aria-busy='true'] { cursor: progress; opacity: 0.85; }
+  .hand-note { flex: 1 1 16rem; font-size: var(--step--1); line-height: 1.4; max-width: 44ch; opacity: 0.9; text-wrap: pretty; }
+  .hand-caption { font-size: var(--step--1); opacity: 0.85; }
+  .hand-caption strong { font-weight: 700; }
+
+  @media (max-width: 520px) {
+    .hand-view { aspect-ratio: 4 / 5; }
+    .hand-status { left: 0.75rem; top: 0.75rem; }
+    .hand-preview { right: 0.75rem; top: auto; bottom: 0.75rem; width: 6.5rem; }
+    .hand.has-preview .hand-status { max-width: calc(100% - 1.5rem); }
+    .hand-zoomhint { left: 0.75rem; bottom: 0.75rem; transform: none; max-width: calc(100% - 8.5rem); text-align: left; border-radius: 0.75rem; }
+  }
+</style>

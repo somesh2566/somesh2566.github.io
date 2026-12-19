@@ -1,0 +1,126 @@
+---
+// One "room" of the lab: a wall label (number, name, who it is good for, what it does for their customers) + a live stage.
+interface Props {
+  id: string;
+  no: number;
+  name: string;
+  goodFor: string;
+  does: string;
+  surface?: 'klein' | 'deep' | 'paper';
+  layout?: 'split' | 'split-rev' | 'wide' | 'stage-first' | 'stack';
+  stickyLabel?: boolean;
+  demo: string; // key in boot.ts
+  reducedNote: string;
+  tall?: boolean;
+  class?: string;
+}
+const {
+  id,
+  no,
+  name,
+  goodFor,
+  does,
+  surface = 'paper',
+  layout = 'split',
+  demo,
+  reducedNote,
+  tall = false,
+  stickyLabel = false,
+  class: extra = '',
+} = Astro.props;
+const surfaceClass = surface === 'paper' ? 'on-light' : surface === 'deep' ? 'on-deep' : 'on-klein';
+---
+
+<section
+  id={id}
+  class:list={['exhibit', surfaceClass, `layout-${layout}`, { tall, 'sticky-label': stickyLabel }, extra]}
+  aria-labelledby={`${id}-title`}
+  tabindex="-1"
+>
+  <div class="label">
+    <p class="no" aria-hidden="true">No. {no}</p>
+    <h2 id={`${id}-title`} class="name"><span class="visually-hidden">Number {no}: </span>{name}</h2>
+    <dl class="facts">
+      <div>
+        <dt>Good for</dt>
+        <dd>{goodFor}</dd>
+      </div>
+      <div>
+        <dt>What it does for your customers</dt>
+        <dd>{does}</dd>
+      </div>
+    </dl>
+    <p class="reduced-note" role="note">{reducedNote}</p>
+    <slot name="label-extra" />
+  </div>
+  <div class="stage" data-demo={demo}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .exhibit {
+    --pad: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    row-gap: 2rem;
+    padding: var(--pad) var(--gutter);
+    scroll-margin-top: 4.5rem;
+    outline: none;
+  }
+  .label { grid-column: 1 / -1; display: grid; gap: 1.1rem; align-content: start; max-width: 40rem; }
+  .stage { grid-column: 1 / -1; min-width: 0; position: relative; }
+
+  .no {
+    font-size: var(--step--1);
+    font-weight: 600;
+    font-variation-settings: 'opsz' 14;
+    opacity: 0.75;
+  }
+  .name {
+    font-size: var(--step-3);
+    font-weight: 760;
+    font-stretch: 78%;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .facts { margin: 0; display: grid; gap: 0.9rem; }
+  .facts div { display: grid; align-content: start; gap: 0.15rem; border-top: 1px solid var(--line-on-dark); padding-top: 0.7rem; }
+  .on-light .facts div { border-color: var(--line-on-light); }
+  dt { font-size: var(--step--1); font-weight: 700; font-stretch: 85%; }
+  dd { margin: 0; max-width: 46ch; text-wrap: pretty; }
+  .on-light dd { color: var(--ink-soft); }
+
+  .reduced-note {
+    display: none;
+    font-size: var(--step--1);
+    padding: 0.6rem 0.8rem;
+    border-left: 3px solid var(--signal);
+    background: rgb(255 210 63 / 0.12);
+    max-width: 46ch;
+  }
+  .on-light .reduced-note { border-color: var(--klein); background: rgb(27 43 214 / 0.07); }
+  @media (prefers-reduced-motion: reduce) {
+    .reduced-note { display: block; }
+  }
+
+  @media (min-width: 900px) {
+    .layout-split .label { grid-column: 1 / span 5; }
+    .layout-split .stage { grid-column: 6 / -1; }
+    .layout-split-rev .label { grid-column: 8 / -1; grid-row: 1; }
+    .layout-split-rev .stage { grid-column: 1 / span 7; grid-row: 1; }
+    .layout-wide .label { grid-column: 1 / -1; max-width: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 2.5rem; align-items: start; }
+    .layout-wide .no { grid-column: 1 / -1; }
+    .layout-wide .name { grid-column: 1; grid-row: 2; }
+    .layout-wide .facts { grid-column: 2; grid-row: 2; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+    .layout-wide .reduced-note { grid-column: 2; grid-row: 3; }
+    .layout-stage-first .stage { grid-row: 1; }
+    .layout-stage-first .label { grid-row: 2; }
+    .layout-split .label, .layout-split-rev .label { align-self: center; }
+    .sticky-label .label { position: sticky; top: 7rem; align-self: start; }
+  }
+  .tall { padding-block: var(--pad) calc(var(--pad) * 1.4); }
+</style>

@@ -1,0 +1,78 @@
+---
+const steps = [
+  { t: 'Book in two taps', d: 'Online or on WhatsApp. We call back within two hours.' },
+  { t: 'Ten minutes to settle', d: 'Tea in a quiet room, and a short form we can fill in with you.' },
+  { t: 'A chat, then a look', d: 'We agree your stop signal, then a gentle exam you can watch on screen.' },
+  { t: 'A written plan and price', d: 'Options with fixed prices. No treatment today unless you ask.' },
+];
+---
+
+<section class="fv" id="first-visit" aria-labelledby="fv-title">
+  <div class="wrap">
+    <header>
+      <h2 id="fv-title">Your first visit, step by step.</h2>
+      <p>About 45 minutes. Nothing happens without your yes.</p>
+    </header>
+    <ol class="steps">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="n" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .fv { padding: clamp(64px, 9vw, 120px) 20px; background: #fff; }
+  .wrap { max-width: 1160px; margin-inline: auto; }
+  header { max-width: 40rem; }
+  h2 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 750; }
+  header p { margin: 16px 0 0; font-size: 1.1rem; line-height: 1.55; color: var(--bs-ink-2); }
+  .steps { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 0; counter-reset: s; position: relative; }
+  .steps li { display: grid; grid-template-columns: 52px 1fr; gap: 18px; position: relative; padding-bottom: 28px; align-content: start; }
+  /* the thread connecting each step */
+  .steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 52px;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(var(--bs-mint) 0 6px, transparent 6px 12px);
+  }
+  .n {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 750;
+    font-size: 1.2rem;
+    background: var(--bs-mint-tint);
+    color: var(--bs-ink);
+    box-shadow: inset 0 0 0 2px var(--bs-mint);
+  }
+  h3 { margin: 12px 0 0; font-size: 1.18rem; font-weight: 700; }
+  .steps p { margin: 6px 0 0; line-height: 1.55; color: var(--bs-ink-2); max-width: 30rem; }
+  @media (min-width: 1000px) {
+    .steps { grid-template-columns: repeat(4, 1fr); column-gap: 40px; row-gap: 40px; }
+    .steps li { grid-template-columns: 1fr; gap: 10px; padding-bottom: 0; }
+    .steps li:not(:last-child)::before {
+      left: 64px;
+      right: -28px;
+      top: 25px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--bs-mint) 0 6px, transparent 6px 12px);
+    }
+    h3 { margin-top: 6px; }
+  }
+</style>

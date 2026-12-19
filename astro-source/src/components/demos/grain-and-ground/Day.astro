@@ -1,0 +1,92 @@
+---
+import Photo from './Photo.astro';
+import { pic } from './pics';
+// A day at the bakery. Photos are real (AI shoot when supplied, Unsplash otherwise); the handwritten margin notes are the
+// only hand-drawn touch. All lazy: the hero photo is the page's only eager image.
+type Stop = { t: string; h: string; p: string; note?: string; photo?: { ai?: string; name?: string; alt: string } };
+const stops: Stop[] = [
+  { t: '4:00', h: 'The oven goes on', p: 'Marta lights the stone deck oven. It takes ninety minutes to reach 250 degrees, so this is where the day has to start.', note: 'six days a week', photo: { ai: 'baker-oven', alt: 'Floury hands sliding loaves into a stone deck oven on a long wooden peel' } },
+  { t: '4:30', h: 'Dough, by hand', p: 'Yesterday’s dough is divided and shaped on the wooden bench. About three hundred loaves, each one shaped by hand.', photo: { name: 'hands-dough', alt: 'Floured hands holding a smooth ball of dough' } },
+  { t: '6:15', h: 'First loaves out', p: 'The country sourdough comes out first and cools on the racks by the window. You can smell it from the bus stop.', note: '250°, no less', photo: { name: 'bread-rack', alt: 'Round sourdough loaves cooling on a wire rack in low sunlight' } },
+  { t: '7:00', h: 'Doors open', p: 'Croissants go on the counter still warm. The first customers are usually the night-shift nurses from the hospital up the road.', note: 'kettle’s on' },
+  { t: '11:00', h: 'Pastries gone', p: 'Croissants, cardamom buns and baguettes usually sell out by now. Order the night before and we hold yours until your pickup time.' },
+  { t: '14:00', h: 'Tomorrow begins', p: 'The levain is fed and tomorrow’s dough is mixed, then left to ferment slowly in the cold overnight.', note: 'flour on everything', photo: { name: 'hands-flour', alt: 'A hand scattering flour over shaped baguettes resting on linen' } },
+  { t: '15:30', h: 'Flour from the farm', p: 'On Wednesdays and Saturdays the sacks of stoneground flour arrive from Halden Farm, thirty miles north.', note: 'thirty miles, not three hundred' },
+  { t: '18:00', h: 'Doors close', p: 'Whatever bread is left goes to the Mill Lane night shelter. Then we sweep up, and sleep.', note: 'nothing goes in the bin' },
+].map((s) => (s.photo && !pic(s.photo.ai, s.photo.name) ? { ...s, photo: undefined } : s));
+---
+
+<section class="day" id="day" aria-labelledby="day-title" tabindex="-1">
+  <div class="day-head">
+    <h2 id="day-title">A day at the bakery</h2>
+    <p>From the oven going on to the last loaf leaving. This is what happens before and after you come in.</p>
+  </div>
+  <div class="day-body">
+    <svg class="day-line" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path pathLength="1" d="M20 0 C28 60 12 120 20 180 C28 240 14 300 20 360 C26 420 12 480 20 540 C28 600 14 660 20 720 C26 780 12 840 20 900 C26 950 18 980 20 1000" />
+    </svg>
+    <ol class="stops">
+      {stops.map((s, i) => (
+        <li class:list={['stop', i % 2 ? 'right' : 'left', s.photo ? 'has-photo' : 'bare']}>
+          <span class="dot" aria-hidden="true"></span>
+          <div class="stop-text">
+            <p class="time"><time datetime={s.t.padStart(5, '0')}>{s.t}</time></p>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </div>
+          {(s.photo || s.note) && (
+            <div class="stop-art">
+              {s.photo && (
+                <figure class="snap">
+                  <Photo ai={s.photo.ai} name={s.photo.name} alt={s.photo.alt} sizes="(max-width: 760px) 78vw, 340px" />
+                </figure>
+              )}
+              {s.note && <p class="hand" aria-hidden="true">{s.note}</p>}
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .day { padding: clamp(4rem, 9vw, 8rem) var(--gut) clamp(4rem, 8vw, 7rem); }
+  .day:focus { outline: none; }
+  .day-head { max-width: 40rem; margin-inline: auto; text-align: center; }
+  .day-head h2 { margin: 0; font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 420; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.02em; }
+  .day-head p { margin: 1.2rem auto 0; max-width: 34ch; font-size: 1.15rem; color: var(--ink-soft); }
+  .day-body { position: relative; max-width: 1100px; margin: clamp(3rem, 6vw, 5rem) auto 0; }
+  .day-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 40px; height: 100%; transform: translateX(-50%); overflow: visible; }
+  .day-line path { fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; opacity: 0.55; }
+  .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .stop { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(3rem, 8vw, 7rem); align-items: center; }
+  .dot { position: absolute; left: 50%; top: 1.1rem; width: 14px; height: 14px; transform: translate(-50%, 0); border-radius: 50%; background: var(--paper); border: 2px solid var(--green); }
+  .stop.left .stop-text { grid-column: 1; text-align: right; justify-self: end; }
+  .stop.left .stop-art { grid-column: 2; grid-row: 1; }
+  .stop.right .stop-text { grid-column: 2; }
+  .stop.right .stop-art { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; }
+  .stop.bare .stop-text { padding-block: 0.5rem; }
+  .stop-text { max-width: 26rem; }
+  .time { margin: 0; font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1; color: var(--green); font-weight: 340; font-variant-numeric: lining-nums; letter-spacing: -0.02em; }
+  .stop h3 { margin: 0.35rem 0 0; font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-weight: 520; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.15; }
+  .stop-text > p:last-child { margin: 0.6rem 0 0; color: var(--ink-soft); }
+  .stop.left .stop-text > p:last-child { margin-left: auto; }
+  .stop-art { position: relative; width: min(100%, 340px); }
+  .snap { margin: 0; overflow: hidden; border-radius: 6px; background: var(--flour); box-shadow: 0 24px 40px -28px rgb(42 36 32 / 0.55); aspect-ratio: 4 / 5; }
+  .snap :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hand { margin: 0.7rem 0 0; font-family: var(--hand); font-weight: 600; font-size: 1.45rem; line-height: 1; color: var(--green); transform: rotate(-2deg); white-space: nowrap; }
+  .stop.bare .hand { margin: 0; opacity: 0.9; }
+
+  @media (max-width: 760px) {
+    .day-head { text-align: left; margin-inline: 0; }
+    .day-head p { margin-left: 0; }
+    .day-line { left: 8px; }
+    .stop { grid-template-columns: 1fr; padding-left: 2.4rem; row-gap: 1rem; }
+    .dot { left: 8px; }
+    .stop.left .stop-text, .stop.right .stop-text { grid-column: 1; grid-row: 1; text-align: left; justify-self: start; }
+    .stop.left .stop-art, .stop.right .stop-art { grid-column: 1; grid-row: 2; justify-self: start; text-align: left; width: min(100%, 300px); }
+    .stop.left .stop-text > p:last-child { margin-left: 0; }
+    .stop.bare .stop-art { display: none; }
+  }
+</style>

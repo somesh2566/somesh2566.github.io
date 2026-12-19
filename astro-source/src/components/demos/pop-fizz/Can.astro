@@ -1,0 +1,24 @@
+---
+// Fallback can: a flat packaging drawing (no fake chrome or 3D shading), shown only until the owner's can photos
+// (can-<flavour>) arrive. Same colours and cream label as the photographed cans, so the swap is seamless.
+import type { Flavour } from './data';
+interface Props { flavour: Flavour; class?: string }
+const { flavour: f, class: cls } = Astro.props;
+const words = f.name.toUpperCase().split(' ');
+const lines = words.length > 2 ? [words.slice(0, -1).join(' '), words.at(-1)!] : words;
+const size = Math.min(9, 64 / (Math.max(...lines.map((l) => l.length)) * 0.74));
+---
+<svg class:list={['can', cls]} viewBox="0 0 120 232" aria-hidden="true" focusable="false">
+  <rect x="18" y="4" width="84" height="14" rx="7" fill="#C9C4D3" />
+  <path d="M8 34 Q8 18 24 16 L96 16 Q112 18 112 34 Z" fill="#DAD6E2" />
+  <rect x="8" y="30" width="104" height="176" rx="8" fill={f.body} />
+  <rect x="22" y="58" width="76" height="120" rx="38" fill="#FFF7EA" />
+  <text x="60" y="104" text-anchor="middle" font-family="'Bagel Fat One', sans-serif" font-size="21" fill="#2A1740">pop</text>
+  <text x="60" y="124" text-anchor="middle" font-family="'Bagel Fat One', sans-serif" font-size="21" fill="#2A1740">fizz</text>
+  <text text-anchor="middle" font-family="'Unbounded Variable', sans-serif" font-weight="700" font-size={size.toFixed(1)} fill="#2A1740">{lines.map((l, i) => <tspan x="60" y={146 + i * (size + 3)}>{l}</tspan>)}</text>
+  <path d="M8 202 Q8 224 24 226 L96 226 Q112 224 112 202 Z" fill="#DAD6E2" />
+  <rect x="20" y="30" width="7" height="176" fill="#fff" opacity=".22" />
+</svg>
+<style>
+  .can { display: block; width: 100%; height: auto; overflow: visible; }
+</style>

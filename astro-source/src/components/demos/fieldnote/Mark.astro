@@ -1,0 +1,21 @@
+---
+// Fieldnote's mark: three lines of a transcript (words and gaps) with the middle line highlighted, which is
+// the one thing the product does: find the line worth keeping. Used in the header, footer, the demo workspace and the integrations tile.
+interface Props {
+  tone?: 'ink' | 'light' | 'on-indigo';
+  size?: number;
+  class?: string;
+}
+const { tone = 'ink', size = 24, class: cls = '' } = Astro.props;
+const c = {
+  ink: { line: '#121A33', hl: '#4F5BFF', hlLine: '#FFFFFF' },
+  light: { line: '#F4F6FB', hl: '#7C85FF', hlLine: '#121A33' },
+  'on-indigo': { line: '#FFFFFF', hl: '#FFFFFF', hlLine: '#4F5BFF' },
+}[tone];
+---
+<svg class={cls} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+  <path d="M3 4.6H8.6M11.8 4.6H17.4" stroke={c.line} stroke-width="2.2" stroke-linecap="round" />
+  <rect x="1.4" y="8.6" width="21.2" height="6.8" rx="3.4" fill={c.hl} />
+  <path d="M5.2 12H11.4M14.4 12H18.8" stroke={c.hlLine} stroke-width="2.2" stroke-linecap="round" />
+  <path d="M3 19.4H6.4M9.6 19.4H13.6" stroke={c.line} stroke-width="2.2" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,125 @@
+---
+// Stage for "living-fabric": a length of fabric on a brass rail that the visitor can grab, pull and let fall.
+// The poster is a real rendered frame of the settled linen, so the page reads the same with JS off, while the
+// simulation loads, and when WebGL is missing. cloth.ts fades the live canvas in on top of it.
+const fabrics = [
+  { key: 'linen', label: 'Linen', swatch: '#c9bba1', line: 'Atelier Vela washed linen in oat, 210 g per metre. Swatch posted free.' },
+  { key: 'silk', label: 'Silk', swatch: '#2d38a6', line: 'Atelier Vela silk charmeuse in ultramarine, 80 g per metre. Swatch posted free.' },
+  { key: 'wool', label: 'Wool', swatch: '#5a6150', line: 'Atelier Vela loden wool, 460 g per metre. Swatch posted free.' },
+];
+---
+<div class="cloth">
+  <div class="cloth-stage">
+    <picture class="cloth-poster">
+      <source media="(max-width: 520px)" srcset="/lab/cloth/poster-m.webp" width="800" height="1000" />
+      <img
+        src="/lab/cloth/poster.webp"
+        width="1200"
+        height="800"
+        alt="A length of oat linen hanging in soft pleats from a brass rail on rings, casting a faint shadow on the wall."
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+    <canvas class="cloth-canvas" aria-hidden="true"></canvas>
+    <p class="cloth-hint" aria-hidden="true">
+      <span class="hint-pointer">Pull the cloth</span>
+      <span class="hint-keys">Arrow keys tug it, Space flicks it</span>
+    </p>
+    <p class="cloth-note" hidden>Your browser cannot draw the live fabric, so this is a still frame.</p>
+  </div>
+
+  <div class="cloth-bar">
+    <div class="cloth-toggles" role="group" aria-label="Choose a fabric">
+      {fabrics.map((f, i) => (
+        <button type="button" class="cloth-btn" data-fabric={f.key} data-line={f.line} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span class="swatch" style={`--sw:${f.swatch}`} aria-hidden="true"></span>
+          {f.label}
+        </button>
+      ))}
+    </div>
+    <p class="cloth-line" aria-live="polite">{fabrics[0].line}</p>
+  </div>
+</div>
+
+<style>
+  .cloth { display: grid; gap: 1rem; }
+  .cloth-stage {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    /* A soft gallery light on the wall: brighter where the key light lands, paper at the edges */
+    background: radial-gradient(120% 95% at 38% 22%, #f9fafc 0%, #f1f3f7 42%, #e4e7ee 100%);
+    box-shadow: inset 0 0 0 1px rgb(16 19 74 / 0.06);
+    isolation: isolate;
+  }
+  .cloth-poster, .cloth-poster img, .cloth-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cloth-poster img { object-fit: cover; transition: opacity 0.7s var(--ease-out); }
+  .cloth-canvas {
+    opacity: 0;
+    transition: opacity 0.7s var(--ease-out);
+    touch-action: none; /* pulling the cloth must not scroll the page */
+  }
+  .cloth.live .cloth-canvas { opacity: 1; }
+  .cloth.live .cloth-poster img { opacity: 0; }
+
+  .cloth-stage:focus-visible { outline: 3px solid var(--klein); outline-offset: 5px; }
+
+  .cloth-hint {
+    position: absolute; left: clamp(0.9rem, 0.5rem + 1.5vw, 1.5rem); bottom: clamp(0.8rem, 0.5rem + 1.2vw, 1.3rem);
+    z-index: 1; pointer-events: none;
+    font-size: var(--step--1); font-weight: 560; letter-spacing: 0.01em;
+    color: var(--ink-soft);
+    opacity: 0; transition: opacity 0.6s var(--ease-out);
+  }
+  .cloth.live .cloth-hint { opacity: 0.85; }
+  .cloth.live.touched .cloth-hint { opacity: 0; }
+  .hint-pointer::before {
+    content: ''; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.55em; vertical-align: 0.08em;
+    border-radius: 50%; background: var(--klein);
+  }
+  .hint-keys { display: none; }
+  .cloth-stage:focus-visible .hint-pointer { display: none; }
+  .cloth-stage:focus-visible .hint-keys { display: inline; }
+  .cloth.live .cloth-stage:focus-visible .cloth-hint { opacity: 0.85; }
+
+  .cloth-note {
+    position: absolute; left: 0.75rem; bottom: 0.75rem; z-index: 1; max-width: calc(100% - 1.5rem);
+    padding: 0.4rem 0.75rem; border-radius: 0.375rem; background: rgb(238 240 244 / 0.92);
+    font-size: var(--step--1); color: var(--ink-soft);
+  }
+
+  .cloth-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .cloth-toggles {
+    display: inline-flex; gap: 0.25rem; padding: 0.25rem;
+    border-radius: 999px; background: rgb(16 19 74 / 0.06);
+  }
+  /* Without the live fabric the toggles have nothing to change, so they keep their space but stay hidden */
+  .cloth:not(.live) .cloth-toggles { visibility: hidden; }
+  :global(html:not(.lab-js)) .cloth-toggles, .cloth.no-gl .cloth-toggles { display: none; }
+  .cloth-btn {
+    display: inline-flex; align-items: center; gap: 0.5em;
+    min-height: 2.5rem; padding: 0.4rem 1rem 0.4rem 0.7rem;
+    border: 0; border-radius: 999px; background: transparent; color: var(--ink);
+    font-size: var(--step--1); font-weight: 620; cursor: pointer;
+    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+  .cloth-btn:hover { background: rgb(255 255 255 / 0.7); }
+  .cloth-btn[aria-pressed='true'] {
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(16 19 74 / 0.12), 0 4px 14px -6px rgb(16 19 74 / 0.25);
+  }
+  .cloth-btn:focus-visible { outline: 3px solid var(--klein); outline-offset: 2px; border-radius: 999px; }
+  .swatch {
+    width: 1.05em; height: 1.05em; border-radius: 50%; background: var(--sw);
+    box-shadow: inset 0 0 0 1px rgb(16 19 74 / 0.18), inset 0 -3px 5px rgb(0 0 0 / 0.18);
+  }
+  .cloth-line { flex: 1 1 18rem; font-size: var(--step--1); color: var(--ink-soft); max-width: 44ch; text-wrap: pretty; }
+
+  @media (max-width: 520px) {
+    .cloth-stage { aspect-ratio: 4 / 5; }
+    .cloth-toggles { width: 100%; justify-content: space-between; }
+    .cloth-btn { flex: 1; justify-content: center; }
+  }
+</style>

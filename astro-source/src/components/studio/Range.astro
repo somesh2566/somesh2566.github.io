@@ -1,0 +1,589 @@
+---
+// Act 2: the showroom as a deck of cards. Each card is a small copy of a sample site: its own colours, typeface and a
+// silent clip of the real page. On desktop, scrolling shuffles the top card to the back of the deck and the whole
+// section takes on the next brand's colours. On phones the deck is swiped sideways.
+// Without JS, with reduced motion, or after "Show all ten at once", it is a plain grid of the same cards.
+import { demos } from '../../config/site';
+// Brand fonts: @font-face only. They are applied once the section is near (class "fonts-on"), so they download late.
+import '@fontsource/italiana/400.css';
+import '@fontsource-variable/fraunces/standard.css';
+import '@fontsource-variable/onest/index.css';
+import '@fontsource-variable/familjen-grotesk/index.css';
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/figtree/index.css';
+import '@fontsource-variable/cormorant-garamond/index.css';
+import '@fontsource-variable/caveat/index.css';
+import '@fontsource/bagel-fat-one/latin-400.css';
+import '@fontsource-variable/newsreader/standard.css';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="range" id="range" aria-labelledby="range-title" data-deck-section>
+  <div class="deck-stage" data-deck-stage>
+    <div class="deck-copy">
+      <h2 id="range-title">Ten founders, ten different websites</h2>
+      <p class="deck-lede">
+        Ten sample sites for ten imagined businesses, from a cliff hotel to a dentist. None of them looks like the others,
+        and every card opens a live, working site.
+      </p>
+      <p class="deck-hint" data-deck-hint hidden></p>
+
+      <nav class="deck-index" aria-label="Bring a card to the front" data-deck-index hidden>
+        <ol>
+          {demos.map((d, i) => (
+            <li>
+              <button type="button" data-jump={i}>
+                <span class="ix-no" aria-hidden="true">{pad(i + 1)}</span>
+                <span>{d.name}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="deck-buttons">
+        <button type="button" class="deck-toggle" data-deck-toggle hidden>Show all ten at once</button>
+        <button type="button" class="deck-toggle clip-toggle" data-clip-toggle aria-pressed="false" hidden>Pause the clips</button>
+      </div>
+    </div>
+
+    <ol class="deck" data-deck>
+      {demos.map((d, i) => (
+        <li
+          class="card"
+          data-card
+          style={`--b-bg:${d.swatch.bg};--b-ink:${d.swatch.ink};--b-accent:${d.swatch.accent};--b-font:${d.previewFont};`}
+        >
+          <article class="card-face" aria-labelledby={`card-${d.slug}`}>
+            <header class="card-top">
+              <span class="card-no" aria-hidden="true">{pad(i + 1)}</span>
+              <span class="card-titles">
+                <h3 class="card-name" id={`card-${d.slug}`}>{d.name}</h3>
+                <span class="card-type">{d.industry}</span>
+              </span>
+            </header>
+            <div class="card-media">
+              <img
+                src={`/posters/${d.slug}-640.webp`}
+                srcset={`/posters/${d.slug}-640.webp 640w, /posters/${d.slug}-1280.webp 1280w`}
+                sizes="(max-width: 760px) calc(100vw - 3rem), 44rem"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                alt={`The home page of the ${d.name} sample site`}
+              />
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+                disablepictureinpicture
+                data-src={`/media/deck/${d.slug}.mp4`}
+              ></video>
+            </div>
+            <p class="card-quote">
+              <span class="visually-hidden">What the founder told us: </span>“{d.story.heard}”
+            </p>
+            <a class="card-cta" href={`/work/${d.slug}`}>Open the {d.name} site</a>
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    <div class="deck-controls" data-deck-controls>
+      <button type="button" data-step="-1">Previous</button>
+      <span class="deck-count" aria-live="polite" data-deck-count></span>
+      <button type="button" data-step="1">Next</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .range {
+    --sec-bg: var(--paper);
+    --sec-ink: var(--ink);
+    background: var(--sec-bg);
+    color: var(--sec-ink);
+    transition: background-color 0.7s var(--ease-out), color 0.7s var(--ease-out);
+    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+  }
+
+  /* ---------- The card (same in every mode) ---------- */
+  .card { list-style: none; container: card / inline-size; }
+  .card-face {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'top cta' 'media media' 'quote quote';
+    align-items: center;
+    gap: 0.9rem 1rem;
+    height: 100%;
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 1.15rem);
+    border-radius: 1.1rem;
+    background: var(--b-bg);
+    color: var(--b-ink);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--b-ink) 14%, transparent),
+      0 1px 2px rgb(10 12 40 / 0.12),
+      0 24px 60px -28px rgb(10 12 40 / 0.55);
+  }
+  .card-top { grid-area: top; display: flex; align-items: baseline; gap: 0.75rem; min-width: 0; }
+  .card-no { font-weight: 650; font-variant-numeric: tabular-nums; font-size: var(--step--1); color: color-mix(in oklab, var(--b-ink) 72%, var(--b-bg)); }
+  .card-titles { display: grid; gap: 0.1rem; min-width: 0; }
+  .card-name { font-size: var(--step-1); font-weight: 700; letter-spacing: -0.015em; line-height: 1.05; }
+  .card-type { font-size: var(--step--1); color: color-mix(in oklab, var(--b-ink) 80%, var(--b-bg)); }
+  .card-media {
+    grid-area: media;
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.6rem;
+    background: color-mix(in oklab, var(--b-bg) 85%, var(--b-ink));
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--b-ink) 12%, transparent);
+  }
+  .card-media img, .card-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .card-media video { opacity: 0; transition: opacity 0.5s ease; }
+  .card-media video.is-playing { opacity: 1; }
+  .card-quote {
+    grid-area: quote; align-self: start;
+    font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem);
+    line-height: 1.2; font-weight: 600; letter-spacing: -0.01em;
+    text-wrap: pretty; max-width: 40ch;
+  }
+  .fonts-on .card-name, .fonts-on .card-quote { font-family: var(--b-font); }
+  .card-cta {
+    grid-area: cta; justify-self: end;
+    display: inline-flex; align-items: center; gap: 0.55em; white-space: nowrap;
+    min-height: 2.75rem; padding: 0.55rem 1.05rem; border-radius: 999px;
+    background: var(--b-ink); color: var(--b-bg);
+    font-weight: 650; font-size: var(--step--1); text-decoration: none;
+  }
+  /* The whole card is the link's hit area; the visible button text is the link's name */
+  .card-cta::before { content: ''; position: absolute; inset: 0; border-radius: 1.1rem; }
+  .card-cta:focus-visible { outline: 3px solid var(--b-ink); outline-offset: 3px; }
+  .card-face:hover .card-cta { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  /* ---------- Copy column ---------- */
+  .deck-copy { display: grid; gap: 1.25rem; align-content: start; }
+  .deck-copy h2 { font-size: var(--step-3); font-stretch: 80%; letter-spacing: -0.025em; line-height: 0.92; max-width: 11ch; }
+  .deck-lede { max-width: 36ch; opacity: 0.88; }
+  .deck-hint { font-size: var(--step--1); opacity: 0.8; }
+  .deck-index ol { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid color-mix(in oklab, currentColor 20%, transparent); }
+  .deck-index button {
+    all: unset; box-sizing: border-box; cursor: pointer;
+    display: flex; gap: 0.8rem; align-items: baseline; width: 100%;
+    padding: 0.4rem 0; font-size: var(--step--1); line-height: 1.2;
+    border-bottom: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+    opacity: 0.75; transition: opacity 0.25s;
+  }
+  .deck-index button:hover { opacity: 1; }
+  .deck-index button[aria-current='true'] { opacity: 1; font-weight: 700; }
+  .deck-index button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+  .ix-no { font-variant-numeric: tabular-nums; min-width: 1.6em; }
+  .deck-toggle {
+    justify-self: start; cursor: pointer; font: inherit; font-weight: 650; font-size: var(--step--1);
+    min-height: 2.75rem; padding: 0.5rem 1.1rem; border-radius: 999px;
+    background: transparent; color: inherit; border: 1.5px solid currentColor;
+  }
+  .deck-toggle:hover { background: color-mix(in oklab, currentColor 10%, transparent); }
+  .deck-toggle:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .deck-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .deck-buttons:not(:has(button:not([hidden]))) { display: none; }
+  /* The icon shows whether the clips are paused; the button's name stays the same */
+  .clip-toggle { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .clip-toggle[hidden] { display: none; }
+  .clip-toggle::before { content: ''; width: 0.65rem; height: 0.7rem; flex: none; box-sizing: border-box; border-inline: 0.2rem solid currentColor; }
+  .clip-toggle[aria-pressed='true']::before { border: 0; background: currentColor; clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
+
+  /* ---------- Grid mode (no JS, reduced motion, "show all") ---------- */
+  .deck-stage {
+    max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter);
+    display: grid; gap: clamp(2rem, 5vw, 4rem);
+  }
+  .deck { margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  @media (min-width: 1100px) {
+    .range:not(.deck-on) .deck-stage { grid-template-columns: 4fr 8fr; align-items: start; }
+    .range:not(.deck-on) .deck-copy { position: sticky; top: 6rem; }
+  }
+
+  /* ---------- Deck mode, desktop: pinned, scroll shuffles ---------- */
+  .range.deck-on.deck-desktop { padding-block: 0; }
+  .deck-on.deck-desktop .deck-stage {
+    height: 100vh; height: 100svh;
+    grid-template-columns: minmax(15rem, 4fr) 8fr;
+    align-items: center;
+    padding-top: 5rem; /* clear the fixed header */
+    padding-bottom: 1.5rem;
+  }
+  .deck-on.deck-desktop .deck-copy h2 { font-size: min(var(--step-3), 8.2svh); }
+  .deck-on.deck-desktop .deck-copy { gap: 1rem; }
+  .deck-on.deck-desktop .deck-index ol { grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+  .deck-on.deck-desktop .deck {
+    --cw: min(44rem, 50vw, calc((100svh - 17.5rem) * 1.6));
+    width: var(--cw);
+    justify-self: center;
+    margin-top: 2.5rem; /* room for the cards peeking above the top card */
+  }
+  .deck-on .deck { position: relative; display: block; }
+  .deck-on .card { position: absolute; top: 0; left: 0; right: 0; transform-origin: 50% 0%; will-change: transform, opacity; backface-visibility: hidden; }
+  /* Shade on cards further back in the deck */
+  .deck-on .card-face::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: rgb(8 10 30); opacity: var(--shade, 0);
+  }
+  /* Only the front card shows its content; the ones behind show just their brand colour */
+  .deck-on .card-face > * { opacity: calc(1 - var(--veil, 0)); }
+  /* Grid of all ten: flat cards, headers lined up across a row */
+  .range:not(.deck-on) .card-face { box-shadow: 0 0 0 1px color-mix(in oklab, var(--b-ink) 14%, transparent); }
+  .range:not(.deck-on) .card-top { min-height: 3.6rem; align-items: flex-start; }
+
+  /* ---------- Deck mode, phones and tablets: drag the top card sideways ---------- */
+  .range.deck-touch { overflow-x: clip; }
+  .deck-on.deck-touch .deck-stage { gap: 1.5rem; }
+  .deck-on.deck-touch .deck { margin-top: 3.25rem; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .deck-on.deck-touch .deck.is-dragging { cursor: grabbing; }
+  .deck-controls { display: none; }
+  .deck-on.deck-touch .deck-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .deck-controls button {
+    cursor: pointer; font: inherit; font-weight: 650; font-size: var(--step--1);
+    min-height: 2.75rem; min-width: 2.75rem; padding: 0.5rem 1rem; border-radius: 999px;
+    background: transparent; color: inherit; border: 1.5px solid currentColor;
+  }
+  .deck-controls button:disabled { opacity: 0.35; cursor: default; }
+  .deck-controls button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .deck-count { font-variant-numeric: tabular-nums; font-weight: 600; }
+  /* Narrow cards (phones, the two-column grid): the button moves under the quote */
+  @container card (max-width: 34rem) {
+    .card-face { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'media' 'quote' 'cta'; }
+    .card-cta { justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .range, .card-media video { transition: none; }
+  }
+</style>
+
+<script>
+  import { ScrollTrigger, initSmoothScroll, prefersReducedMotion } from '../../scripts/smooth';
+
+  const section = document.querySelector<HTMLElement>('[data-deck-section]');
+  const stage = section?.querySelector<HTMLElement>('[data-deck-stage]');
+  const deck = section?.querySelector<HTMLElement>('[data-deck]');
+  const cards = section ? Array.from(section.querySelectorAll<HTMLElement>('[data-card]')) : [];
+  const toggle = section?.querySelector<HTMLButtonElement>('[data-deck-toggle]');
+  const clipToggle = section?.querySelector<HTMLButtonElement>('[data-clip-toggle]');
+  const indexNav = section?.querySelector<HTMLElement>('[data-deck-index]');
+  const jumps = section ? Array.from(section.querySelectorAll<HTMLButtonElement>('[data-jump]')) : [];
+  const hint = section?.querySelector<HTMLElement>('[data-deck-hint]');
+  const N = cards.length;
+
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const reduced = prefersReducedMotion();
+
+  type Mode = 'grid' | 'desktop' | 'touch';
+
+  if (section && stage && deck && N > 1) {
+    let mode: Mode = 'grid';
+    let front = -1;
+    let sectionVisible = false;
+    let clipsPaused = false;
+
+    // Brand fonts only once the section is near
+    const fontIO = new IntersectionObserver((e) => {
+      if (e.some((x) => x.isIntersecting)) { section.classList.add('fonts-on'); fontIO.disconnect(); }
+    }, { rootMargin: '150% 0px' });
+    fontIO.observe(section);
+
+    // ---- Video: only one card plays at a time, only while the section is on screen ----
+    const videoOf = (i: number) => cards[i]?.querySelector('video') ?? null;
+    const loadVideo = (i: number) => {
+      const v = videoOf(i);
+      if (!v || v.getAttribute('src') || saveData || reduced) return;
+      v.src = v.dataset.src!;
+      v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+    };
+    const playOnly = (i: number | null) => {
+      cards.forEach((_, k) => {
+        const v = videoOf(k);
+        if (!v) return;
+        if (k === i && sectionVisible && !clipsPaused && !reduced && !saveData) {
+          loadVideo(k);
+          v.play().catch(() => {});
+        } else if (!v.paused) v.pause();
+      });
+    };
+    new IntersectionObserver((e) => {
+      sectionVisible = e[0].isIntersecting;
+      playOnly(sectionVisible && mode !== 'grid' ? front : null);
+    }).observe(section);
+
+    // ---- Brand colours follow the front card ----
+    const setFront = (i: number) => {
+      if (i === front) return;
+      front = i;
+      const s = getComputedStyle(cards[i]);
+      const bg = s.getPropertyValue('--b-bg').trim();
+      const ink = s.getPropertyValue('--b-ink').trim();
+      section.style.setProperty('--sec-bg', `color-mix(in oklab, ${bg} 88%, ${ink})`);
+      section.style.setProperty('--sec-ink', ink);
+      jumps.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      updateCount(i);
+      playOnly(i);
+      loadVideo((i + 1) % N); // warm the next clip
+    };
+
+    // ---- The deck: a pure function of progress p (0 .. N-1) ----
+    // Each card keeps a small fixed tilt so the deck looks stacked by hand.
+    const tilt = cards.map((_, i) => (((i * 37) % 9) - 4) * 0.5);
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+    const VISIBLE = 3; // cards visible behind the front one
+    const PEEK = 17; // px each card behind peeks above the one in front
+
+    const render = (p: number) => {
+      const w = deck.clientWidth;
+      const h = cards[0].offsetHeight;
+      const fling = mode === 'touch';
+      cards.forEach((card, i) => {
+        const d = (((i - p) % N) + N) % N; // depth in the deck; (N-1, N) = being shuffled to the back
+        let x = 0, y = 0, r = 0, sc = 1, o = 1, z = 0, shade = 0, veil = 0;
+        const backY = -VISIBLE * PEEK, backSc = 1 - VISIBLE * 0.045;
+        if (d <= N - 1) {
+          y = -Math.min(d, VISIBLE + 1) * PEEK;
+          sc = 1 - Math.min(d, VISIBLE + 1) * 0.045;
+          r = tilt[i] * Math.min(d, 1);
+          o = d <= VISIBLE ? 1 : clamp01(VISIBLE + 1 - d);
+          shade = Math.min(d, VISIBLE) * 0.07;
+          veil = clamp01((d - 0.6) / 0.4); // the next card is clear once the front one is halfway gone
+          z = 100 - Math.round(d * 10);
+        } else {
+          const t = N - d; // 0 -> 1 while this card leaves the front
+          // Desktop: lifted up and to the right, then slipped in behind. Phones: flung left with the thumb.
+          const ox = fling ? -w * 0.98 : w * 0.17;
+          const oy = fling ? -10 : -h * 0.62;
+          const orot = fling ? -8 : 6;
+          const split = fling ? 0.55 : 0.5;
+          if (t < split) {
+            const a = fling ? t / split : ease(t / split);
+            x = ox * a; y = oy * a; r = orot * a; z = 200;
+          } else {
+            const b = ease((t - split) / (1 - split));
+            x = ox * (1 - b); y = oy + (backY - oy) * b; r = orot + (tilt[i] - orot) * b;
+            sc = 1 + (backSc - 1) * b; o = 1 - b; z = 1; shade = 0.21 * b; veil = b;
+          }
+        }
+        card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        card.style.opacity = o.toFixed(3);
+        card.style.zIndex = String(z);
+        card.style.setProperty('--shade', shade.toFixed(3));
+        card.style.setProperty('--veil', veil.toFixed(3));
+        // Cards deep in the deck are invisible but stay focusable, so Tab and Shift+Tab reach every card
+        card.style.pointerEvents = o < 0.01 ? 'none' : '';
+      });
+      setFront(((Math.round(p) % N) + N) % N);
+    };
+
+    // Desktop: cards are stacked absolutely, so give the deck the tallest card's height and make all cards match
+    const sizeDeck = () => {
+      cards.forEach((c) => (c.style.height = ''));
+      if (mode === 'grid') { deck.style.height = ''; return; }
+      const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+      cards.forEach((c) => (c.style.height = `${tallest}px`));
+      deck.style.height = `${tallest}px`;
+    };
+
+    const clearCards = () => cards.forEach((c) => {
+      c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.pointerEvents = ''; c.style.height = '';
+      c.style.removeProperty('--shade'); c.style.removeProperty('--veil');
+    });
+
+    // A short rest at each card: progress moves only in the middle 70% of each card's stretch of scroll
+    const rest = (raw: number) => {
+      const i = Math.min(Math.floor(raw), N - 2);
+      return i + ease(clamp01((raw - i - 0.15) / 0.7));
+    };
+
+    let st: ScrollTrigger | null = null;
+
+    // ---- Touch driver: the top card follows the finger, flicks with momentum, settles on a card ----
+    let tp = 0; // touch progress
+    let settleRaf = 0;
+    const settle = (target: number, ms = 460) => {
+      cancelAnimationFrame(settleRaf);
+      const from = tp, t0 = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / ms);
+        tp = from + (target - from) * (1 - Math.pow(1 - k, 3));
+        render(tp);
+        if (k < 1) settleRaf = requestAnimationFrame(step);
+      };
+      settleRaf = requestAnimationFrame(step);
+    };
+    const drag = { id: -1, x0: 0, y0: 0, p0: 0, horiz: null as boolean | null, moved: false, lastX: 0, lastT: 0, v: 0 };
+    let suppressClick = false;
+    const pPerPx = () => 1 / (deck.clientWidth * 1.78); // matches the fling path, so the card stays under the finger
+    const rubber = (p: number) => (p < 0 ? p * 0.3 : p > N - 1 ? N - 1 + (p - (N - 1)) * 0.3 : p);
+    const onDown = (e: PointerEvent) => {
+      if (mode !== 'touch' || e.button > 0) return;
+      cancelAnimationFrame(settleRaf);
+      Object.assign(drag, { id: e.pointerId, x0: e.clientX, y0: e.clientY, p0: tp, horiz: null, moved: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 });
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (drag.horiz === null && Math.hypot(dx, dy) > 7) {
+        drag.horiz = Math.abs(dx) > Math.abs(dy);
+        if (drag.horiz) { deck.setPointerCapture(e.pointerId); deck.classList.add('is-dragging'); }
+      }
+      if (!drag.horiz) return;
+      drag.moved = true;
+      const dt = Math.max(1, e.timeStamp - drag.lastT);
+      drag.v = 0.8 * ((drag.lastX - e.clientX) * pPerPx() / dt) + 0.2 * drag.v; // progress per ms
+      drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+      tp = rubber(drag.p0 - dx * pPerPx());
+      render(tp);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerId !== drag.id) return;
+      drag.id = -1;
+      deck.classList.remove('is-dragging');
+      if (!drag.moved) return;
+      suppressClick = e.type === 'pointerup';
+      const projected = tp + drag.v * 220;
+      let target = Math.round(projected);
+      if (target === Math.round(drag.p0) && Math.abs(tp - drag.p0) > 0.12) target += Math.sign(tp - drag.p0);
+      settle(Math.min(N - 1, Math.max(0, target)));
+    };
+    deck.addEventListener('pointerdown', onDown);
+    deck.addEventListener('pointermove', onMove);
+    deck.addEventListener('pointerup', onUp);
+    deck.addEventListener('pointercancel', onUp);
+    // A drag must not also open the card underneath
+    deck.addEventListener('click', (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; } }, true);
+    deck.addEventListener('dragstart', (e) => e.preventDefault());
+    const controls = section.querySelector<HTMLElement>('[data-deck-controls]');
+    const count = section.querySelector<HTMLElement>('[data-deck-count]');
+    const stepBtns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-step]'));
+    stepBtns.forEach((b) => b.addEventListener('click', () => {
+      settle(Math.min(N - 1, Math.max(0, Math.round(tp) + +b.dataset.step!)));
+    }));
+    const updateCount = (i: number) => {
+      if (count) count.textContent = `${i + 1} of ${N}`;
+      stepBtns.forEach((b) => (b.disabled = (+b.dataset.step! < 0 && i === 0) || (+b.dataset.step! > 0 && i === N - 1)));
+    };
+    void controls;
+
+    const teardown = () => {
+      st?.kill(true); st = null;
+      cancelAnimationFrame(settleRaf);
+      section.classList.remove('deck-on', 'deck-desktop', 'deck-touch');
+      deck.style.height = '';
+      clearCards();
+    };
+
+    const scrollToCard = (i: number, smooth = true) => {
+      if (mode === 'desktop' && st) {
+        const y = st.start + ((st.end - st.start) * i) / (N - 1);
+        const lenis = initSmoothScroll();
+        if (lenis) lenis.scrollTo(y, smooth ? { duration: 1.2 } : { immediate: true });
+        else window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'instant' });
+      } else if (mode === 'touch') {
+        if (smooth) settle(i); else { tp = i; render(tp); }
+      }
+    };
+
+    const setup = (next: Mode) => {
+      teardown();
+      mode = next;
+      front = -1;
+      if (next === 'grid') {
+        playOnly(null);
+        section.style.removeProperty('--sec-bg');
+        section.style.removeProperty('--sec-ink');
+        if (indexNav) indexNav.hidden = true;
+        if (hint) hint.hidden = true;
+        return;
+      }
+      section.classList.add('deck-on', next === 'desktop' ? 'deck-desktop' : 'deck-touch');
+      if (indexNav) indexNav.hidden = next !== 'desktop';
+      if (hint) {
+        hint.hidden = false;
+        hint.textContent = next === 'desktop' ? 'Scroll to shuffle the deck.' : 'Swipe the top card away to see the next one.';
+      }
+      sizeDeck();
+      if (next === 'desktop') {
+        st = ScrollTrigger.create({
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${Math.round(window.innerHeight * 0.6 * (N - 1))}`,
+          pin: stage,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => render(rest(self.progress * (N - 1))),
+          onRefreshInit: () => sizeDeck(),
+          onRefresh: (self) => render(rest(self.progress * (N - 1))),
+        });
+        render(rest(st.progress * (N - 1)));
+      } else {
+        tp = Math.min(N - 1, Math.max(0, Math.round(tp)));
+        render(tp);
+      }
+    };
+
+    const preferred = (): Mode => {
+      if (reduced) return 'grid';
+      return window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1100px)').matches ? 'touch' : 'desktop';
+    };
+    let wantGrid = false;
+    let current: Mode = 'grid';
+    const apply = () => { current = wantGrid ? 'grid' : preferred(); setup(current); };
+
+    // ---- Controls ----
+    if (toggle && !reduced) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        wantGrid = !wantGrid;
+        toggle.textContent = wantGrid ? 'Back to the deck' : 'Show all ten at once';
+        apply();
+        ScrollTrigger.refresh();
+        const top = section.getBoundingClientRect().top + window.scrollY;
+        const lenis = initSmoothScroll();
+        if (lenis) lenis.scrollTo(top, { immediate: true }); else window.scrollTo({ top, behavior: 'instant' });
+        toggle.focus({ preventScroll: true });
+      });
+    }
+    // Clips loop while the deck is on screen, so they can be paused (and started again)
+    if (clipToggle && !reduced && !saveData) {
+      clipToggle.hidden = false;
+      clipToggle.addEventListener('click', () => {
+        clipsPaused = !clipsPaused;
+        clipToggle.setAttribute('aria-pressed', String(clipsPaused));
+        playOnly(sectionVisible && current !== 'grid' ? front : null);
+      });
+    }
+    jumps.forEach((b) => b.addEventListener('click', () => scrollToCard(+b.dataset.jump!)));
+
+    // Keyboard: tabbing to a card's link brings that card to the front
+    cards.forEach((c, i) => c.addEventListener('focusin', () => {
+      if (mode !== 'grid' && front !== i) scrollToCard(i, false);
+    }));
+
+    // Grid mode: hovering or focusing a card plays its clip
+    cards.forEach((c, i) => {
+      const on = () => { if (mode === 'grid') playOnly(i); };
+      const off = () => { if (mode === 'grid') playOnly(null); };
+      c.addEventListener('pointerenter', on);
+      c.addEventListener('pointerleave', off);
+      c.addEventListener('focusin', on);
+      c.addEventListener('focusout', off);
+    });
+
+    apply();
+    window.addEventListener('resize', () => {
+      if (wantGrid) return;
+      const m = preferred();
+      if (m !== current) { apply(); ScrollTrigger.refresh(); }
+      else if (mode === 'touch') { sizeDeck(); render(tp); }
+    });
+  }
+</script>

@@ -1,0 +1,35 @@
+---
+const rowA = ['Hotels', 'Dental clinics', 'Bakeries', 'Fashion labels', 'Architects', 'Soda brands'];
+const rowB = ['Research labs', 'Agencies', 'Fragrance houses', 'Software teams', 'Restaurants', 'Bands'];
+const Sep = '<svg class="mq-sep" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 3 37 33H3Z" fill="currentColor"/></svg>';
+---
+<div class="mq" aria-label="Businesses we build for: hotels, dental clinics, bakeries, fashion labels, architects, soda brands, research labs, agencies, fragrance houses, software teams, restaurants and bands." role="img">
+  <div class="mq-row mq-a" data-dir="-1" aria-hidden="true">
+    <div class="mq-track">
+      {[0, 1].map(() => <span class="mq-copy">{rowA.map((w) => <span class="mq-item">{w}<Fragment set:html={Sep} /></span>)}</span>)}
+    </div>
+  </div>
+  <div class="mq-row mq-b" data-dir="1" aria-hidden="true">
+    <div class="mq-track">
+      {[0, 1].map(() => <span class="mq-copy">{rowB.map((w) => <span class="mq-item">{w}<Fragment set:html={Sep} /></span>)}</span>)}
+    </div>
+  </div>
+</div>
+<button type="button" class="mq-pause">Pause the motion</button>
+
+<style>
+  .mq { margin-inline: calc(var(--gutter) * -1); overflow: hidden; display: grid; gap: 0.25rem; padding-block: 0.5rem; }
+  .mq-row { white-space: nowrap; font-size: clamp(3rem, 1.5rem + 7vw, 9rem); font-weight: 780; font-stretch: 75%; line-height: 1; letter-spacing: -0.03em; }
+  .mq-track { display: inline-flex; will-change: transform; }
+  .mq-copy { display: inline-flex; }
+  .mq-item { display: inline-flex; align-items: center; gap: 0.3em; padding-right: 0.3em; }
+  .mq-b { color: transparent; -webkit-text-stroke: 2px var(--paper); font-stretch: 92%; font-weight: 650; }
+  .mq :global(.mq-sep) { width: 0.42em; height: auto; color: var(--signal); }
+  .mq-b :global(.mq-sep) { color: var(--paper); }
+  .mq-pause {
+    margin-top: 1.5rem; min-height: 2.75rem; padding: 0.5rem 1.2rem; border-radius: 999px; border: 2px solid currentColor;
+    background: transparent; font-weight: 600; cursor: pointer;
+  }
+  .mq-pause:hover { background: var(--paper); color: var(--deep); }
+  .mq-pause[hidden] { display: none; }
+</style>

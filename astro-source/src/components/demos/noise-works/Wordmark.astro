@@ -1,0 +1,29 @@
+---
+// "noise works" set in Archivo at full width and heavy weight; the o of noise is the record mark.
+// One component for the header, the hero (stacked, as the h1) and the footer, so the logo never drifts.
+import Record from './Record.astro';
+interface Props { stacked?: boolean; spin?: boolean; class?: string; id?: string; as?: 'span' | 'h1' | 'p' }
+const { stacked = false, spin = false, class: cls, id, as: Tag = 'span' } = Astro.props;
+---
+
+<Tag id={id} class:list={['nw-wm', stacked && 'stacked', cls]}>
+  <span class="sr">Noise Works</span>
+  <span class="w1" aria-hidden="true">n<span class:list={['o', spin && 'spin']}><Record /></span>ise</span>{stacked ? '' : ' '}<span class="w2" aria-hidden="true">works</span>
+</Tag>
+
+<style>
+  .nw-wm {
+    position: relative; display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.26em; margin: 0;
+    font-family: 'Archivo Variable', 'NW Wide', sans-serif; font-weight: 800; font-stretch: 125%;
+    letter-spacing: -0.045em; line-height: 0.86; text-transform: lowercase; white-space: nowrap; color: var(--ink, #1C2230);
+  }
+  .nw-wm.stacked { flex-direction: column; align-items: flex-start; }
+  .w1, .w2 { display: inline-block; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* the record sits on the baseline at the height of a lowercase o, with the same side bearings */
+  .o { display: inline-block; width: 0.66em; height: 0.66em; margin: 0 0.02em 0 0.015em; vertical-align: -0.03em; }
+  .o :global(svg) { width: 100%; height: 100%; }
+  .spin :global(svg) { animation: nw-spin 4.8s linear infinite; }
+  @keyframes nw-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin :global(svg) { animation: none; } }
+</style>

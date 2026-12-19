@@ -1,0 +1,78 @@
+---
+// Act 1: it starts with listening. Statement lights up word by word as it scrolls through (GSAP scrub; CSS scroll
+// timelines were dropped because the CSS minifier folds animation-timeline into the shorthand, which browsers reject).
+const statement =
+  'Before we design anything, we ask about the bakers who start at four, the patients who are nervous, the guests who come for the silence. The website is the last thing we make. The story is the first.';
+const words = statement.split(' ');
+const notes = [
+  { title: 'Founders tell the story best', body: 'Nobody explains why a business exists more clearly than the person who started it. So we talk to you first, record that conversation and build the site from your own words.' },
+  { title: 'We read what your customers already say', body: 'Reviews, support emails, sales calls and DMs. The words customers use become the words on the page.' },
+  { title: 'We find the one sentence only you can say', body: 'Every concept below starts from one line a founder might say. That line decides the typeface, the colour and the one interaction people remember.' },
+];
+---
+
+<section class="listen on-light section" id="listening" aria-labelledby="listen-title">
+  <div class="wrap">
+    <h2 id="listen-title" class="listen-kicker">It starts with listening</h2>
+    <p class="statement" data-statement>
+      {words.map((w) => <span class="w">{w} </span>)}
+    </p>
+    <ul class="notes">
+      {notes.map((n) => (
+        <li>
+          <h3>{n.title}</h3>
+          <p>{n.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .listen-kicker { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; margin-bottom: clamp(1.5rem, 4vw, 3rem); color: var(--klein); }
+  .statement {
+    font-size: var(--step-3);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-stretch: 85%;
+    max-width: 22ch;
+    text-wrap: pretty;
+  }
+  .w { color: var(--ink); }
+  /* Words ink in as the statement scrolls through (GSAP scrub below). Without JS or with reduced motion they are simply ink. */
+  .notes {
+    list-style: none; padding: 0; margin: clamp(3rem, 8vw, 7rem) 0 0;
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem 1.5rem;
+  }
+  .notes li { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  .notes li:nth-child(1) { grid-column: 1 / span 4; }
+  .notes li:nth-child(2) { grid-column: 6 / span 3; margin-top: 4rem; }
+  .notes li:nth-child(3) { grid-column: 10 / span 3; margin-top: 8rem; }
+  .notes h3 { font-size: var(--step-1); line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 0.75rem; }
+  .notes p { color: var(--ink-soft); max-width: 40ch; }
+  @media (max-width: 900px) {
+    .notes { grid-template-columns: 1fr; }
+    .notes li:nth-child(n) { grid-column: auto; margin-top: 0; }
+  }
+</style>
+
+<script>
+  import { gsap, prefersReducedMotion } from '../../scripts/smooth';
+
+  const statement = document.querySelector<HTMLElement>('[data-statement]');
+  if (statement && !prefersReducedMotion()) {
+    const words = statement.querySelectorAll<HTMLElement>('.w');
+    // 50% ink is 3.3:1 on paper: large bold text needs 3:1, so it stays readable before it inks in
+    gsap.fromTo(
+      words,
+      { color: 'rgb(16 19 74 / 0.5)' },
+      {
+        color: 'rgb(16 19 74 / 1)',
+        ease: 'none',
+        stagger: 0.12,
+        scrollTrigger: { trigger: statement, start: 'top 85%', end: 'bottom 50%', scrub: 0.4 },
+      }
+    );
+  }
+</script>

@@ -1,0 +1,134 @@
+{
+  "a cold walk by the sea": [
+    {
+      "id": "grey-tide",
+      "score": 0.5988010896165932,
+      "near": [
+        [
+          "cold fresh sea air",
+          0.625
+        ],
+        [
+          "an ocean breeze",
+          0.546
+        ]
+      ]
+    },
+    {
+      "id": "wet-stone",
+      "score": 0.46200042319516094,
+      "near": [
+        [
+          "a walk in the rain",
+          0.521
+        ],
+        [
+          "a grey city morning",
+          0.343
+        ]
+      ]
+    },
+    {
+      "id": "salt-fig",
+      "score": 0.4464243662844472,
+      "near": [
+        [
+          "lunch by the sea in July",
+          0.472
+        ],
+        [
+          "sunshine and salt",
+          0.396
+        ]
+      ]
+    }
+  ],
+  "candlelight and old books": [
+    {
+      "id": "ember-tea",
+      "score": 0.7139069876304508,
+      "near": [
+        [
+          "reading by candlelight",
+          0.772
+        ],
+        [
+          "old books in a quiet library",
+          0.598
+        ]
+      ]
+    },
+    {
+      "id": "rose-ash",
+      "score": 0.3877310579072836,
+      "near": [
+        [
+          "velvet and dark roses",
+          0.4
+        ],
+        [
+          "red wine and roses",
+          0.363
+        ]
+      ]
+    },
+    {
+      "id": "open-window",
+      "score": 0.3698568086307035,
+      "near": [
+        [
+          "new leaves and sunshine",
+          0.391
+        ],
+        [
+          "flowers on a bright morning",
+          0.327
+        ]
+      ]
+    }
+  ],
+  "first warm day of spring": [
+    {
+      "id": "open-window",
+      "score": 0.7321363772168032,
+      "near": [
+        [
+          "the first warm day of the year",
+          0.846
+        ],
+        [
+          "blossom in the spring sun",
+          0.505
+        ]
+      ]
+    },
+    {
+      "id": "salt-fig",
+      "score": 0.47263188022513836,
+      "near": [
+        [
+          "lazy summer days",
+          0.49
+        ],
+        [
+          "a summer holiday in Greece",
+          0.438
+        ]
+      ]
+    },
+    {
+      "id": "bitter-peel",
+      "score": 0.41249655669844687,
+      "near": [
+        [
+          "a cold spritz on a hot day",
+          0.454
+        ],
+        [
+          "a happy colourful day",
+          0.329
+        ]
+      ]
+    }
+  ]
+}

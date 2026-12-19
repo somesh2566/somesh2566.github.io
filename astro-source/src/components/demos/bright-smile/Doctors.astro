@@ -1,0 +1,44 @@
+---
+// The team, set as type: no drawn faces or stand-in portraits of people who do not exist.
+const team = [
+  { name: 'Dr. Amara Osei', role: 'Family dentist', note: 'Explains each step before she does it. Children ask for her by name.' },
+  { name: 'Dr. Lena Brandt', role: 'Cosmetic dentistry and aligners', note: 'Plans your smile with you on screen, and tells you when less is better.' },
+  { name: 'Dr. Ravi Menon', role: 'Implants and sedation', note: 'Trained in sedation for anxious patients. Calm, steady, never rushed.' },
+];
+---
+
+<section class="dr" id="team" aria-labelledby="dr-title">
+  <div class="wrap">
+    <header>
+      <h2 id="dr-title">The people you will meet.</h2>
+      <p>Three dentists, two hygienists, and Maya at the front desk.</p>
+    </header>
+    <ul class="team">
+      {
+        team.map((p) => (
+          <li>
+            <p class="role">{p.role}</p>
+            <h3>{p.name}</h3>
+            <p class="note">{p.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="fine">A fictional team, imagined for this concept.</p>
+  </div>
+</section>
+
+<style>
+  .dr { padding: clamp(64px, 9vw, 120px) 20px; background: var(--bs-mist); }
+  .wrap { max-width: 1160px; margin-inline: auto; }
+  header { max-width: 40rem; }
+  h2 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 750; }
+  header p { margin: 16px 0 0; font-size: 1.1rem; line-height: 1.55; color: var(--bs-ink-2); }
+  .team { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 28px; }
+  @media (min-width: 760px) { .team { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+  .team li { border-top: 2px solid var(--bs-ink); padding-top: 18px; }
+  .role { margin: 0; color: var(--bs-mint-deep); font-weight: 650; font-size: 0.95rem; }
+  h3 { margin: 8px 0 0; font-size: 1.4rem; font-weight: 740; letter-spacing: -0.015em; }
+  .note { margin: 10px 0 0; line-height: 1.55; color: var(--bs-ink-2); max-width: 24rem; }
+  .fine { margin: 28px 0 0; font-size: 0.9rem; color: var(--bs-ink-2); }
+</style>

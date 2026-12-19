@@ -1,0 +1,112 @@
+---
+import { money, PLAN_MIN } from './pricing';
+const hours = [
+  { d: 'Monday', day: 1, h: '8am to 8pm' },
+  { d: 'Tuesday', day: 2, h: '8am to 8pm' },
+  { d: 'Wednesday', day: 3, h: '8am to 8pm' },
+  { d: 'Thursday', day: 4, h: '8am to 8pm' },
+  { d: 'Friday', day: 5, h: '8am to 8pm' },
+  { d: 'Saturday', day: 6, h: '9am to 3pm' },
+  { d: 'Sunday', day: 0, h: 'Closed, emergency line open' },
+];
+const pay = [
+  { t: 'Insurance', d: 'Most plans accepted. We check your cover and send the claim.' },
+  { t: 'Fixed quotes', d: 'A written price before any treatment starts.' },
+  { t: 'Payment plans', d: `Anything over ${money(PLAN_MIN)} over 6 or 12 months at 0%.` },
+  { t: 'Ways to pay', d: 'Card, cash, transfer or phone. No deposit to book.' },
+];
+const reviews = [
+  { q: 'Eight years since my last visit, and nobody made me feel bad. The hand signal works.', n: 'Priya' },
+  { q: 'The price on paper before they touched anything. Exactly what I paid.', n: 'Tom' },
+  { q: 'My son now asks when he can go back.', n: 'Grace' },
+];
+---
+
+<section class="pr" id="visit-us" aria-labelledby="pr-title">
+  <div class="wrap">
+    <h2 id="pr-title">Hours, insurance and paying.</h2>
+    <div class="cols">
+      <div class="hours">
+        <h3>Opening hours</h3>
+        <table>
+          <caption class="sr-only">Opening hours by day</caption>
+          <tbody>
+            {
+              hours.map((r) => (
+                <tr data-day={r.day}>
+                  <th scope="row">{r.d}</th>
+                  <td>{r.h}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="addr">12 Harbour Lane, ground floor. Step-free, free parking behind.</p>
+        <p class="urgent">Tooth pain? Call before 10am for a same-day slot.</p>
+      </div>
+      <ul class="pay">
+        {
+          pay.map((p) => (
+            <li>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <figure class="reviews" aria-labelledby="rv-title">
+      <figcaption id="rv-title">
+        <strong>What patients tend to say</strong>
+        <span>Sample reviews written for this concept, not real patients.</span>
+      </figcaption>
+      <ul>
+        {
+          reviews.map((r) => (
+            <li>
+              <blockquote>
+                <p>{r.q}</p>
+              </blockquote>
+              <p class="who">{r.n}, sample review</p>
+            </li>
+          ))
+        }
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .pr { padding: clamp(64px, 9vw, 120px) 20px; background: #fff; }
+  .wrap { max-width: 1160px; margin-inline: auto; }
+  h2 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 750; max-width: 40rem; }
+  .cols { display: grid; gap: 40px; margin-top: 40px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  h3 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--bs-line); font-size: 1rem; }
+  th { font-weight: 600; }
+  td { text-align: right; color: var(--bs-ink-2); }
+  tr:global(.is-today) th,
+  tr:global(.is-today) td { background: var(--bs-mint-tint); color: var(--bs-ink); font-weight: 700; }
+  tr:global(.is-today) th::after { content: ' (today)'; font-weight: 500; }
+  .addr { margin: 18px 0 0; line-height: 1.55; }
+  .urgent { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: #fff4e5; line-height: 1.45; }
+  .pay { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; align-content: start; }
+  .pay li { padding: 18px 0; border-top: 1px solid var(--bs-line); }
+  .pay li:first-child { border-top: 0; padding-top: 0; }
+  .pay p { margin: 6px 0 0; line-height: 1.55; color: var(--bs-ink-2); }
+
+  .reviews { margin: 72px 0 0; }
+  .reviews figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .reviews figcaption strong { font-size: 1.12rem; }
+  .reviews figcaption span { font-size: 0.92rem; color: var(--bs-ink-2); padding: 4px 10px; border-radius: 10px; background: var(--bs-mist); }
+  .reviews ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 16px; }
+  @media (min-width: 820px) { .reviews ul { grid-template-columns: repeat(3, 1fr); } }
+  .reviews li { padding: 24px; border-radius: 22px; background: var(--bs-mist); display: flex; flex-direction: column; justify-content: space-between; }
+  blockquote { margin: 0; }
+  blockquote p { margin: 0; font-size: 1.12rem; line-height: 1.5; font-weight: 520; }
+  .who { margin: 16px 0 0; font-size: 0.92rem; color: var(--bs-ink-2); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

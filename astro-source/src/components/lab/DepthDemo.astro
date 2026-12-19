@@ -1,0 +1,171 @@
+---
+// Stage for "A photo with real depth" (key: depth). Three real Maison Lumen photographs, each with a depth map made
+// offline by scripts/depth-build.mjs (Depth Anything V2 Small). depth.ts renders them in WebGL2 with a per-pixel
+// parallax shader. Without JS (or WebGL) the poster photograph and caption stay.
+import { photo } from '../../config/credits';
+
+const shots = [
+  {
+    name: 'terrace-lanterns',
+    caption: 'The terrace at Maison Lumen, an hour before dinner',
+    alt: 'A white hotel terrace high above a deep blue bay, with woven lanterns strung over the tables.',
+    thumb: 'The lantern terrace',
+  },
+  {
+    name: 'room-wine-view',
+    caption: 'A sea-view room at Maison Lumen, with a bottle waiting by the window',
+    alt: 'A hotel room with a small table holding a bottle of red wine and two glasses, a balcony and the sea beyond.',
+    thumb: 'The sea-view room',
+  },
+  {
+    name: 'terrace-sea-tables',
+    caption: 'The sea terrace at Maison Lumen, laid for a long lunch',
+    alt: 'Cream parasols over rattan chairs and round tables on a terrace that ends at the sea.',
+    thumb: 'The sea terrace',
+  },
+].map((s) => ({ ...s, author: photo('maison-lumen', s.name).author }));
+const first = shots[0];
+const sizes = '(min-width: 1100px) calc(100vw - 20rem), 100vw';
+---
+<figure class="dp" data-shots={JSON.stringify(shots.map(({ name, caption, alt, author }) => ({ name, caption, alt, author })))}>
+  <div class="dp-stage">
+    <img
+      class="dp-poster"
+      src={`/lab/depth/${first.name}-1800.webp`}
+      srcset={`/lab/depth/${first.name}-900.webp 900w, /lab/depth/${first.name}-1800.webp 1800w`}
+      sizes={sizes}
+      width="1800"
+      height="1200"
+      alt={first.alt}
+      loading="lazy"
+      decoding="async"
+    />
+    <canvas
+      class="dp-canvas"
+      tabindex="-1"
+      role="application"
+      aria-roledescription="3D photo"
+      aria-label={`${first.caption}, shown in 3D. Move the pointer over it, drag it, or use the arrow keys to look around.`}
+    ></canvas>
+    <p class="dp-note" hidden>Your browser cannot show the 3D view, so this is the flat photograph.</p>
+  </div>
+
+  <div class="dp-bar">
+    <figcaption class="dp-cap">
+      <span class="dp-title">{first.caption}.</span>
+      <span class="dp-credit">Photo: <span class="dp-author">{first.author}</span>, Unsplash.</span>
+      <span class="dp-hint" aria-live="polite"></span>
+    </figcaption>
+    <div class="dp-controls">
+      <div class="dp-thumbs" role="group" aria-label="Choose a photograph">
+        {shots.map((s, i) => (
+          <button type="button" class="dp-thumb" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <img src={`/lab/depth/${s.name}-thumb.webp`} alt="" width="96" height="64" loading="lazy" decoding="async" />
+            <span class="visually-hidden">{s.thumb}</span>
+          </button>
+        ))}
+      </div>
+      <button type="button" class="btn btn-ghost dp-btn dp-toggle" aria-pressed="false">Show the depth map</button>
+      <button type="button" class="btn btn-primary dp-btn dp-tilt" hidden>Use phone tilt</button>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .dp { margin: 0; display: grid; gap: 1rem; }
+  .dp-stage {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: var(--deep);
+    box-shadow: 0 1.6rem 3.5rem -1.4rem rgb(6 11 64 / 0.55);
+  }
+  .dp-poster,
+  .dp-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .dp-poster { object-fit: cover; transition: opacity 0.35s; }
+  .dp-canvas {
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-out);
+    touch-action: pan-y;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dp-canvas.is-live { opacity: 1; }
+  .dp-canvas.is-drag { cursor: grab; }
+  .dp-canvas.is-drag:active { cursor: grabbing; }
+  /* The focus ring sits inside the rounded stage so it is never clipped */
+  .dp-stage:has(.dp-canvas:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 3px var(--signal);
+    pointer-events: none;
+  }
+  .dp-note {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    margin: 0;
+    padding: 0.45rem 0.8rem;
+    border-radius: 0.375rem;
+    background: rgb(11 19 102 / 0.86);
+    color: var(--paper);
+    font-size: var(--step--1);
+  }
+
+  .dp-bar { display: grid; gap: 1rem; align-items: start; }
+  .dp-cap { display: grid; gap: 0.15rem; font-size: var(--step--1); max-width: 62ch; }
+  .dp-title { font-size: var(--step-0); font-weight: 600; text-wrap: balance; }
+  .dp-credit { opacity: 0.8; }
+  .dp-hint:empty { display: none; }
+
+  /* Controls only make sense once the script is running */
+  .dp-controls { display: none; }
+  :global(.lab-js) .dp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  :global(.lab-js) .dp.is-flat .dp-controls { display: none; }
+  .dp-thumbs { display: flex; gap: 0.5rem; }
+  .dp-thumb {
+    position: relative;
+    width: 4.5rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.375rem;
+    background: var(--deep);
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0.7;
+    transition: opacity 0.25s;
+  }
+  .dp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .dp-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(238 240 244 / 0.35);
+    transition: box-shadow 0.25s;
+  }
+  .dp-thumb:hover,
+  .dp-thumb[aria-pressed='true'] { opacity: 1; }
+  .dp-thumb[aria-pressed='true']::after { box-shadow: inset 0 0 0 3px var(--paper); }
+  .dp-btn { min-height: 3rem; padding: 0.6rem 1.15rem; font-size: var(--step--1); }
+  .dp-btn[hidden] { display: none; }
+  .dp-toggle[aria-pressed='true'] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+  @media (min-width: 900px) {
+    .dp-bar { grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; }
+    :global(.lab-js) .dp-controls { justify-content: flex-end; }
+  }
+  @media (max-width: 520px) {
+    .dp-stage { aspect-ratio: 4 / 5; }
+    .dp-thumb { width: 4rem; height: 2.75rem; }
+  }
+</style>

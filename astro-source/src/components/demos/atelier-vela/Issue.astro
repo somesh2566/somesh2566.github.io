@@ -1,0 +1,375 @@
+---
+// The editorial pages of the issue: contents + editor's letter (front), the cloth, back issues + signup (back).
+interface Props { part: 'front' | 'cloth' | 'back' }
+const { part } = Astro.props;
+import { img, ai, hasLookPhotos } from './photos';
+
+const realLooks = hasLookPhotos();
+const ikat = ai('cloth-ikat', '(max-width: 860px) 100vw, 56vw');
+const hands = ai('atelier-hands', '(max-width: 860px) 92vw, 58vw');
+
+const contents = [
+  { p: '04', t: "Editor's letter", d: 'Noor Vela on the colour of wet rope', href: '#letter' },
+  { p: '12', t: 'The lookbook', d: 'Six looks, forty of each', href: '#lookbook' },
+  { p: '38', t: 'The cloth', d: 'Why Issue 07 is undyed', href: '#cloth' },
+  { p: '46', t: 'Shop the issue', d: 'Every piece, in runs of forty', href: '#shop' },
+  { p: '52', t: 'Earlier issues', d: 'Issues 01 to 06', href: '#archive' },
+  { p: '60', t: 'The next issue', d: 'Issue 08 comes out in March', href: '#next' },
+];
+const archive = [
+  { n: '06', t: 'Orchard Hours', s: 'Autumn 2026', status: 'Sold out', sw: ['#C8553D', '#E9B872', '#5B3A29'] },
+  { n: '05', t: 'The Long Lunch', s: 'Summer 2026', status: 'Sold out', sw: ['#F2E3C6', '#7FA8C9', '#E07A5F'] },
+  { n: '04', t: 'Field Notes', s: 'Spring 2026', status: '3 pieces left', sw: ['#A3B18A', '#DAD7CD', '#588157'] },
+  { n: '03', t: 'Night Swimming', s: 'Winter 2025', status: 'Sold out', sw: ['#0F1B3D', '#3D5A80', '#98C1D9'] },
+  { n: '02', t: 'Paper Houses', s: 'Autumn 2025', status: 'Sold out', sw: ['#EDE6DB', '#B8A99A', '#6B5E55'] },
+  { n: '01', t: 'First Light', s: 'Spring 2025', status: 'In the archive', sw: ['#FBE7C6', '#F4B6A6', '#A0C4B8'] },
+];
+---
+
+{part === 'front' && (
+  <>
+    <section class="contents" id="contents" aria-labelledby="contents-title" tabindex="-1">
+      <h2 id="contents-title" class="h2 av-breathe">In this issue</h2>
+      <p class="contents-note"><strong>Issue 07, The Salt Year.</strong> Winter 2026. Six looks, cut and sewn at our studio on the harbour, forty of each.</p>
+      <ol class="toc">
+        {contents.map((c) => (
+          <li>
+            <a href={c.href}>
+              <span class="toc-p">p. {c.p}</span>
+              <span class="toc-t">{c.t}</span>
+              <span class="toc-d">{c.d}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <article class="letter" id="letter" aria-labelledby="letter-title" tabindex="-1">
+      <p class="folio-top" aria-hidden="true"><span>p. 04</span> Editor's letter</p>
+      <h2 id="letter-title" class="h2 letter-h av-breathe">We started with the colour of wet rope.</h2>
+      <div class="letter-body">
+        <p class="drop">Every issue starts with one thing we can't stop looking at. For Issue 07 it was the rope coiled on the harbour wall at Porto Vela after a December storm: grey where it had dried, oat where the salt had bleached it, almost black where the sea still held it.</p>
+        <p>So we left the wool undyed and let the cut do the talking. The Harbour Coat is one piece of boiled wool, patterned over 41 hours so that no seam sits where the wind hits. The Salt Cape falls straight on one side and opens like a sail on the other.</p>
+        <p>There are six looks and forty of each. When they are gone, the issue closes, and we start writing the next one.</p>
+        <p class="sign">Noor Vela<span>Founder and creative director</span></p>
+      </div>
+      <div class="letter-side">
+      <figure class="pull">
+        <blockquote><p class="sr-only">A coat should remember the weather it was made for.</p><p class="av-breathe" aria-hidden="true">A coat should remember the weather it was made for.</p></blockquote>
+        <figcaption>Noor Vela, on the Harbour Coat</figcaption>
+      </figure>
+      </div>
+    </article>
+
+    <figure class="spread" data-drift aria-labelledby="spread-cap">
+      <div class="ph-frame"><img {...img('coast-black-sand', '100vw')} alt="Waves running up a black sand beach in sea mist." loading="lazy" decoding="async" /></div>
+      <figcaption id="spread-cap"><span class="spread-k">p. 10</span><span class="spread-l">Black sand, grey water, wet rope.</span></figcaption>
+    </figure>
+  </>
+)}
+
+{part === 'cloth' && (
+  <section class="cloth" id="cloth" aria-labelledby="cloth-title" tabindex="-1">
+    <figure class="cloth-fig ph" data-drift>
+      {ikat ? (
+        <div class="ph-frame"><img {...ikat} alt="Hand-woven undyed oat wool with a thin coral ikat stripe, close up." loading="lazy" decoding="async" /></div>
+      ) : (
+        <div class="ph-frame"><img {...img('linen-grey', '(max-width: 860px) 100vw, 56vw')} alt="Grey cloth in deep folds, every thread visible." loading="lazy" decoding="async" /></div>
+      )}
+      <figcaption>{ikat ? 'The coral ikat that lines every coat in Issue 07, woven by hand.' : 'Slate wool for the Salt Cape: washed in cold water, never dyed.'}</figcaption>
+    </figure>
+    <div class="cloth-copy">
+      <p class="folio-top" aria-hidden="true"><span>p. 38</span> The cloth</p>
+      <h2 id="cloth-title" class="h2 av-breathe">Why Issue 07 is undyed</h2>
+      <p>The wool comes from a family mill two valleys inland. It is washed in cold water and left the colour of the sheep. The only colour we add is coral, woven into the lining as a thin ikat, so you see it when the coat opens.</p>
+      <dl class="facts">
+        <div><dt>Fibre</dt><dd>Merino and boiled wool, traceable to the farm</dd></div>
+        <div><dt>Dye</dt><dd>None, apart from the coral lining thread</dd></div>
+        <div><dt>Runs</dt><dd>Forty pieces per look, numbered by hand</dd></div>
+      </dl>
+    </div>
+    {realLooks && <ul class="swatches" aria-label="Cloth swatches">
+      <li class="sw sw-1">
+        <figure>
+          <div class="ph-frame"><img {...img('linen-swirl', '(max-width: 860px) 92vw, 44vw')} alt="Oat-coloured woven cloth folded into a loose swirl." loading="lazy" decoding="async" /></div>
+          <figcaption><span>01</span> Oat, the colour the fibre grows</figcaption>
+        </figure>
+      </li>
+      <li class="sw sw-2">
+        <figure>
+          <div class="ph-frame"><img {...img('linen-white', '(max-width: 860px) 60vw, 22vw')} alt="Black and white close-up of soft white cloth falling in folds." loading="lazy" decoding="async" /></div>
+          <figcaption><span>02</span> Chalk, washed in cold water</figcaption>
+        </figure>
+      </li>
+      <li class="sw sw-3">
+        <figure>
+          <div class="ph-frame"><img {...img('linen-grey', '(max-width: 860px) 92vw, 26vw')} alt="Close weave of grey cloth, every thread visible." loading="lazy" decoding="async" /></div>
+          <figcaption><span>03</span> Slate, for the Salt Cape</figcaption>
+        </figure>
+      </li>
+    </ul>}
+  </section>
+)}
+
+{part === 'back' && (
+  <>
+    <section class="archive" id="archive" aria-labelledby="archive-title" tabindex="-1">
+      <div class="archive-head">
+        <p class="folio-top" aria-hidden="true"><span>p. 52</span> Earlier issues</p>
+        <h2 id="archive-title" class="h2 av-breathe">Issues 01 to 06</h2>
+        <p>Issue 07 is our seventh. Each issue closes when its pieces sell out, and a few from Issue 04 are still in the studio.</p>
+      </div>
+      <ol class="issues" reversed>
+        {archive.map((a) => (
+          <li>
+            <span class="iss-n" aria-hidden="true">{a.n}</span>
+            <span class="iss-t"><span class="sr-only">Issue {Number(a.n)}: </span>{a.t}</span>
+            <span class="iss-s">{a.s}</span>
+            <span class="iss-sw" aria-hidden="true" style={`--a:${a.sw[0]};--b:${a.sw[1]};--c:${a.sw[2]}`}></span>
+            <span class={`iss-st${a.status === '3 pieces left' ? ' live' : ''}`}>{a.status}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="studio">
+        <figure class="studio-a" data-drift>
+          {hands ? (
+            <div class="ph-frame"><img {...hands} alt="A tailor's hands pinning oat wool on a cutting table, with chalk lines, shears and pins." loading="lazy" decoding="async" /></div>
+          ) : (
+            <div class="ph-frame"><img {...img('atelier-mannequins', '(max-width: 860px) 92vw, 58vw')} alt="Dressmaker's mannequins in a sewing workshop, with patterns and tools on the table." loading="lazy" decoding="async" /></div>
+          )}
+        </figure>
+        <figure class="studio-b">
+          <div class="ph-frame"><img {...img('atelier-spools', '(max-width: 860px) 60vw, 28vw')} alt="Three spools of thread on small wooden stools in a shop window." loading="lazy" decoding="async" /></div>
+        </figure>
+        <p class="studio-cap"><strong>The studio, 12 Harbour Steps.</strong> What is left of Issue 04 hangs here, Thursday to Saturday, 11:00 to 18:00. Come and try it on.</p>
+      </div>
+    </section>
+
+    <section class="next" id="next" aria-labelledby="next-title" tabindex="-1">
+      <span class="next-n" aria-hidden="true" data-n="08"></span>
+      <p class="folio-top" aria-hidden="true"><span>p. 60</span> The next issue</p>
+      <h2 id="next-title" class="next-h av-breathe">Get the next issue</h2>
+      <div class="next-body">
+        <p>Issue 08 comes out in March. We send one letter per issue, four a year, with a first look at the pieces before they go on sale. Nothing in between.</p>
+        <form class="signup" data-signup novalidate>
+          <label for="av-email">Email address</label>
+          <div class="signup-row">
+            <input id="av-email" name="email" type="email" autocomplete="email" required aria-describedby="av-email-msg" placeholder="you@example.com" />
+            <button type="submit">Get the next issue</button>
+          </div>
+          <p id="av-email-msg" class="signup-msg">One click unsubscribes you from any letter.</p>
+        </form>
+        <p class="signup-done" data-signup-done tabindex="-1" hidden>You're on the list. Issue 08 will be in your inbox in March.</p>
+      </div>
+    </section>
+  </>
+)}
+
+<style>
+  .h2 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(2.8rem, 6.2vw, 6.8rem);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .folio-top { margin: 0 0 1.2rem; font-size: 0.9rem; color: var(--mist); }
+  .folio-top span { color: var(--coral); margin-right: 0.8rem; }
+  [tabindex='-1']:focus { outline: none; }
+
+  /* Photographs: printed plates, never decoration. Frames crop; images drift slightly on scroll (drift.ts). */
+  .ph { margin: 0; }
+  .ph-frame { position: relative; overflow: hidden; background: var(--dusk); }
+  .ph-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ph-frame::after { content: ''; position: absolute; inset: 0; background: #2E2A6B; mix-blend-mode: soft-light; opacity: 0.55; pointer-events: none; }
+  figure figcaption { font-size: 0.9rem; }
+
+  /* Contents */
+  .contents {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem);
+    padding: clamp(4rem, 9vw, 8rem) var(--gut) clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid rgb(245 239 230 / 0.16);
+  }
+  .contents .h2 { grid-column: 1 / span 4; grid-row: 1; }
+  .contents-note { grid-column: 1 / span 4; grid-row: 2; align-self: start; margin: 2rem 0 0; max-width: 26ch; font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; color: var(--mist); }
+  .contents-note strong { display: block; color: var(--ivory); font-weight: 500; font-style: italic; }
+  .studio-cap { margin-top: 0.8rem; font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.35; color: var(--mist); max-width: 34ch; }
+  .toc { grid-column: 6 / span 7; grid-row: 1 / span 2; list-style: none; margin: 0; padding: 0; }
+  .toc li { border-bottom: 1px solid rgb(245 239 230 / 0.14); }
+  .toc a { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.1rem 1rem; padding: 1.1rem 0; text-decoration: none; }
+  .toc-p { grid-row: span 2; font-size: 0.9rem; color: var(--coral); padding-top: 0.55rem; }
+  .toc-t { font-family: var(--serif); font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1.05; font-weight: 400; transition: font-weight 0.25s; }
+  .toc-d { color: var(--mist); font-size: 0.95rem; }
+  .toc a:hover .toc-t, .toc a:focus-visible .toc-t { font-style: italic; font-weight: 500; }
+  @media (max-width: 860px) {
+    .contents .h2, .toc { grid-column: 1 / -1; grid-row: auto; }
+    .contents-note { grid-column: 1 / -1; grid-row: auto; margin-top: 1.2rem; }
+    .toc { margin-top: 2rem; }
+  }
+
+  /* Letter spread */
+  .letter {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem);
+    padding: clamp(4rem, 9vw, 8rem) var(--gut) clamp(5rem, 10vw, 9rem);
+    background: var(--ivory); color: var(--indigo);
+  }
+  .letter .folio-top { grid-column: 1 / -1; color: #5A5690; }
+  .letter .folio-top span { color: #9A3F2E; }
+  .letter-h { grid-column: 1 / span 10; max-width: 13ch; font-size: clamp(3rem, 7.4vw, 8rem); }
+  .letter-body { grid-column: 2 / span 6; margin-top: clamp(2.5rem, 5vw, 4.5rem); font-size: 1.1rem; line-height: 1.7; }
+  .letter-body p { margin: 0 0 1.2em; max-width: 60ch; }
+  .drop::first-letter {
+    font-family: var(--serif); font-weight: 500; font-size: 5.1em; line-height: 0.82;
+    float: left; margin: 0.06em 0.1em 0 0; color: #B5523F;
+  }
+  .sign { font-family: var(--serif); font-style: italic; font-size: 2rem; line-height: 1; margin-top: 2rem !important; }
+  .sign span { display: block; font-family: var(--sans); font-style: normal; font-size: 0.9rem; margin-top: 0.5rem; color: #5A5690; }
+  .letter-side { grid-column: 9 / span 4; align-self: start; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .pull { margin: 0; }
+  .pull blockquote { margin: 0; }
+  .pull p {
+    margin: 0; font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-size: clamp(2rem, 3.2vw, 3.3rem); line-height: 1.02; color: var(--indigo);
+    padding-top: 1.2rem; border-top: 3px solid var(--coral);
+  }
+  .pull figcaption { margin-top: 1rem; font-size: 0.9rem; color: #5A5690; }
+  @media (max-width: 860px) {
+    .letter-h, .letter-body, .letter-side { grid-column: 1 / -1; }
+    .letter-side { order: 3; margin-top: 2rem; }
+    .pull { margin-top: 2rem; }
+    .letter-body { order: 4; }
+  }
+
+  /* Spread: one full-bleed photograph between the letter and the lookbook, the line set in the issue's italic */
+  .spread { position: relative; margin: 0; height: min(92vh, 62vw); min-height: 420px; color: var(--ivory); }
+  .spread .ph-frame { position: absolute; inset: 0; }
+  .spread img { object-position: 50% 55%; }
+  .spread .ph-frame::after { mix-blend-mode: normal; opacity: 1; background: linear-gradient(180deg, rgb(30 27 75 / 0) 40%, rgb(30 27 75 / 0.55) 68%, rgb(21 18 58 / 0.9) 100%); }
+  .spread figcaption { position: absolute; left: var(--gut); right: var(--gut); bottom: clamp(2rem, 5vw, 4rem); display: grid; gap: 0.8rem; }
+  .spread-k { font-size: 0.9rem; color: #FBC4B4; }
+  .spread-l { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(2.4rem, 6vw, 6.5rem); line-height: 0.95; letter-spacing: -0.025em; max-width: 14ch; text-shadow: 0 1px 30px rgb(21 18 58 / 0.5); }
+
+  /* Cloth */
+  .cloth {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem);
+    align-items: center;
+    padding: clamp(4rem, 9vw, 8rem) var(--gut) clamp(4rem, 9vw, 8rem) 0;
+  }
+  .cloth-fig { grid-column: 1 / span 7; margin: 0; }
+  .cloth-fig .ph-frame { aspect-ratio: 4 / 3; }
+  .cloth-fig .ph-frame::after { display: none; }
+  .cloth-fig figcaption { margin: 0.8rem 0 0 var(--gut); font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--mist); }
+  .cloth-copy { grid-column: 9 / span 4; }
+  .cloth-copy > p { max-width: 42ch; margin: 1.6rem 0 0; }
+  .cloth-copy .h2 { font-size: clamp(2.6rem, 4.8vw, 5.2rem); }
+  .facts { margin: 2rem 0 0; display: grid; gap: 0; }
+  .facts div { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid rgb(245 239 230 / 0.16); }
+  .facts dt { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--coral); }
+  .facts dd { margin: 0; font-size: 0.98rem; }
+  .swatches { grid-column: 1 / -1; list-style: none; margin: clamp(4rem, 8vw, 7rem) 0 0; padding: 0 0 0 var(--gut); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); align-items: start; }
+  .sw figure { margin: 0; }
+  .sw figcaption { margin-top: 0.7rem; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--mist); }
+  .sw figcaption span { font-family: var(--sans); font-style: normal; font-size: 0.8rem; color: var(--coral); margin-right: 0.5rem; }
+  .sw .ph-frame::after { display: none; }
+  .sw-1 { grid-column: 1 / span 6; }
+  .sw-1 .ph-frame { aspect-ratio: 3 / 2; }
+  .sw-2 { grid-column: 7 / span 3; margin-top: clamp(4rem, 9vw, 9rem); }
+  .sw-2 .ph-frame { aspect-ratio: 3 / 4; }
+  .sw-3 { grid-column: 10 / span 3; margin-top: clamp(1rem, 3vw, 2.5rem); }
+  .sw-3 .ph-frame { aspect-ratio: 4 / 5; }
+  @media (max-width: 860px) {
+    .cloth { padding-left: 0; padding-right: 0; }
+    .cloth-fig { grid-column: 1 / -1; }
+    .cloth-copy { grid-column: 1 / -1; padding: 3rem var(--gut) 0; }
+    .swatches { padding: 0 var(--gut); grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 2rem; margin-top: 3.5rem; }
+    .sw-1 { grid-column: 1 / -1; }
+    .sw-2 { grid-column: 1 / span 3; margin-top: 0; }
+    .sw-3 { grid-column: 4 / span 3; margin-top: 3rem; }
+    .sw figcaption { font-size: 1rem; }
+  }
+
+  /* Archive */
+  .archive { padding: clamp(4rem, 9vw, 8rem) var(--gut); background: var(--deep); }
+  .archive-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); align-items: end; }
+  .archive-head .folio-top { grid-column: 1 / -1; }
+  .archive-head .h2 { grid-column: 1 / span 7; max-width: 12ch; }
+  .archive-head > p:last-child { grid-column: 9 / span 4; margin: 0; color: var(--mist); max-width: 36ch; }
+  .issues { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; }
+  .issues li {
+    display: grid; grid-template-columns: minmax(5rem, 1.2fr) 5fr 2fr 3fr 2fr; align-items: center; gap: 1rem;
+    padding: 0.9rem 0; border-top: 1px solid rgb(245 239 230 / 0.14);
+  }
+  .issues li:last-child { border-bottom: 1px solid rgb(245 239 230 / 0.14); }
+  .iss-n { font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 4.4vw, 4.4rem); line-height: 1; color: var(--mist); font-variant-numeric: lining-nums; }
+  .iss-t { font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1.05; }
+  .iss-s { color: var(--mist); font-size: 0.95rem; }
+  .iss-sw { height: 14px; background: linear-gradient(90deg, var(--a) 0 40%, var(--b) 40% 75%, var(--c) 75%); }
+  .iss-st { font-size: 0.9rem; text-align: right; color: var(--mist); }
+  .iss-st.live { color: var(--coral); }
+  .studio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); margin-top: clamp(4rem, 8vw, 7rem); align-items: end; }
+  .studio figure { margin: 0; }
+  .studio-a { grid-column: 1 / span 7; }
+  .studio-a .ph-frame { aspect-ratio: 3 / 2; }
+  .studio-a img { object-position: 30% 70%; }
+  .studio-b { grid-column: 9 / span 4; grid-row: 1; align-self: start; }
+  .studio-b .ph-frame { aspect-ratio: 4 / 3; }
+  .studio-b img { object-position: 40% 60%; }
+  .studio-cap { grid-column: 9 / span 4; grid-row: 1; align-self: end; margin: 0 !important; font-size: 1.15rem !important; }
+  .studio-cap strong { display: block; font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 0.95rem; color: var(--ivory); margin-bottom: 0.3rem; }
+  @media (max-width: 860px) {
+    .archive-head .h2, .archive-head > p:last-child { grid-column: 1 / -1; }
+    .archive-head > p:last-child { margin-top: 1.2rem; }
+    .issues li { grid-template-columns: 3.6rem 1fr auto; row-gap: 0.25rem; }
+    .iss-n { grid-row: span 2; }
+    .iss-sw { display: none; }
+    .iss-s { grid-column: 2; }
+    .iss-st { grid-column: 3; grid-row: 1 / span 2; }
+    .studio { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 1.2rem; }
+    .studio-a { grid-column: 1 / -1; }
+    .studio-b { grid-column: 3 / -1; grid-row: auto; }
+    .studio-b .ph-frame { aspect-ratio: 4 / 3; }
+    .studio-cap { grid-column: 1 / -1; grid-row: auto; }
+  }
+
+  /* Next issue */
+  .next-n::before { content: attr(data-n); }
+  .next-n {
+    position: absolute; right: var(--gut); top: clamp(2rem, 5vw, 4rem); margin: 0;
+    font-family: var(--serif); font-style: italic; font-weight: 300; line-height: 0.8;
+    display: block; font-size: clamp(9rem, 30vw, 30rem); color: transparent; -webkit-text-stroke: 1.5px rgb(30 27 75 / 0.55);
+    pointer-events: none; user-select: none;
+  }
+  .next { position: relative; overflow: hidden; padding: clamp(5rem, 11vw, 10rem) var(--gut) clamp(5rem, 9vw, 8rem); background: var(--coral); color: var(--indigo); }
+  .next .folio-top { color: var(--indigo); }
+  .next .folio-top span { color: var(--indigo); font-weight: 600; }
+  .next-h {
+    margin: 0; font-family: var(--serif); font-weight: 300; font-style: italic;
+    font-size: clamp(3.4rem, 11.5vw, 13rem); line-height: 0.84; letter-spacing: -0.035em; max-width: 9ch;
+  }
+  .next-body { position: relative; display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem clamp(2rem, 6vw, 6rem); margin-top: clamp(2.5rem, 5vw, 4rem); max-width: 1200px; align-items: start; }
+  .next-body > p { margin: 0; max-width: 40ch; font-size: 1.1rem; }
+  .signup label { display: block; font-weight: 500; margin-bottom: 0.5rem; }
+  .signup-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .signup input {
+    flex: 1 1 16rem; min-height: 52px; padding: 0 1rem; font: inherit; font-size: 1.1rem;
+    background: rgb(255 255 255 / 0.35); color: var(--indigo);
+    border: 0; border-bottom: 2px solid var(--indigo); border-radius: 0;
+  }
+  .signup input::placeholder { color: #4A4680; }
+  .signup input:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+  .signup input[aria-invalid='true'] { border-bottom-color: #7A1F12; }
+  .signup button {
+    min-height: 52px; padding: 0 1.5rem; font: inherit; font-weight: 500; cursor: pointer;
+    background: transparent; color: var(--indigo); border: 1.5px solid var(--indigo); border-radius: 2px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .signup button:hover { background: var(--indigo); color: var(--ivory); }
+  .signup button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+  .signup-msg { margin: 0.7rem 0 0; font-size: 0.92rem; }
+  .signup-msg.err { color: #6E1A0E; font-weight: 500; }
+  .signup-done { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.15; }
+  .signup-done:focus { outline: none; }
+  @media (max-width: 760px) { .next-body { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,222 @@
+---
+// Feature bento: each tile is a small working piece of the product. Behaviour in bento.ts.
+import { captions, themes, waveDuration } from './data';
+import Mark from './Mark.astro';
+const first = themes[0];
+const max = 30;
+const orbit = [
+  { name: 'Video calls', d: 'M3 7h10v10H3zM13 10l6-3v10l-6-3' },
+  { name: 'Phone dialer', d: 'M6 3h4l1 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 1v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z' },
+  { name: 'Calendar', d: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5' },
+  { name: 'Team chat', d: 'M4 5h16v11H9l-5 4z' },
+  { name: 'Issue tracker', d: 'M5 5h14v14H5zM9 12l2 2 4-4' },
+  { name: 'Docs', d: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6' },
+];
+const keys = [
+  { k: '/', label: 'Search every call' },
+  { k: 't', label: 'Tag the selected line' },
+  { k: 'j', label: 'Next quote' },
+  { k: 'k', label: 'Previous quote' },
+];
+---
+
+<div class="bento" data-bento>
+  <!-- A: waveform -->
+  <article class="tile t-wave" aria-labelledby="wave-h">
+    <div class="tile-copy">
+      <h3 id="wave-h">Every call transcribed, speaker by speaker.</h3>
+      <p>Fieldnote joins the call, records it and writes the transcript while you talk. Click anywhere on the waveform to jump to that moment.</p>
+    </div>
+    <div class="wave" data-wave data-captions={JSON.stringify(captions)} data-duration={waveDuration}>
+      <canvas tabindex="0" role="slider" aria-label="Position in the sample call" aria-valuemin="0" aria-valuemax={waveDuration} aria-valuenow="0" aria-valuetext="0 seconds" data-wave-canvas></canvas>
+      <div class="wave-ctrl">
+        <button type="button" class="play" data-play aria-label="Play sample call">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor" /><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" fill="currentColor" /></svg>
+        </button>
+        <span class="time" data-time>0:00 / 0:{waveDuration}</span>
+      </div>
+      <p class="caption" data-caption><span class="cap-who">{captions[0].who}</span> {captions[0].text}</p>
+    </div>
+  </article>
+
+  <!-- B: chart -->
+  <article class="tile t-chart" aria-labelledby="chart-h">
+    <h3 id="chart-h">Watch a theme grow before it costs you a customer.</h3>
+    <div class="seg" role="group" aria-label="Theme">
+      {themes.map((t, i) => <button type="button" data-theme={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
+    </div>
+    <p class="readout" data-readout aria-live="polite">This week: <strong>{first.weeks[11]}</strong> calls mentioned {first.label.toLowerCase()}</p>
+    <div class="bars" data-bars data-themes={JSON.stringify(themes)} data-max={max}>
+      {first.weeks.map((v, i) => (
+        <button type="button" class="bar" style={`--h:${v / max}`} data-i={i} aria-label={`Week ${i + 1}: ${v} calls`}><span></span></button>
+      ))}
+    </div>
+    <p class="axis" aria-hidden="true"><span>12 weeks ago</span><span>This week</span></p>
+  </article>
+
+  <!-- C: orbit -->
+  <article class="tile t-orbit" aria-labelledby="orbit-h">
+    <div class="orbit-copy">
+      <h3 id="orbit-h">Connects to where your calls already happen.</h3>
+      <p>Video calls, phone dialers and calendars in. Quotes out to chat, trackers and docs.</p>
+      <button type="button" class="orbit-toggle" data-orbit-toggle>Pause animation</button>
+    </div>
+    <div class="orbit" data-orbit>
+      <div class="ring" aria-hidden="true">
+        {orbit.map((o, i) => (
+          <span class="sat" style={`--a:${(360 / orbit.length) * i}deg`}>
+            <span class="sat-in"><svg viewBox="0 0 24 24" width="20" height="20"><path d={o.d} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /></svg></span>
+          </span>
+        ))}
+      </div>
+      <span class="core" aria-hidden="true">
+        <Mark tone="on-indigo" size={28} />
+      </span>
+      <ul class="sr">{orbit.map((o) => <li>{o.name}</li>)}</ul>
+    </div>
+  </article>
+
+  <!-- D: keyboard -->
+  <article class="tile t-keys" aria-labelledby="keys-h">
+    <h3 id="keys-h">Made for people who never touch the mouse.</h3>
+    <div class="keys" tabindex="0" role="group" aria-label="Keyboard shortcuts. Focus here and press slash, T, J or K." aria-describedby="keys-out" data-keys>
+      <div class="caps">
+        {keys.map((k) => (
+          <button type="button" class="cap" data-key={k.k} aria-label={`${k.k.toUpperCase()}: ${k.label}`}><span>{k.k === '/' ? '/' : k.k.toUpperCase()}</span></button>
+        ))}
+      </div>
+      <p class="keys-out" id="keys-out" data-keys-out aria-live="polite">Click here, then press a key.</p>
+    </div>
+  </article>
+
+  <!-- E: privacy -->
+  <article class="tile t-privacy" aria-labelledby="priv-h" data-privacy>
+    <div class="priv-top">
+      <h3 id="priv-h">Personal details hidden before anyone listens.</h3>
+      <button type="button" class="switch" role="switch" aria-checked="false" data-switch>
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        <span>Auto-redact</span>
+      </button>
+    </div>
+    <p class="sample">
+      <span class="sample-who">Maya</span>
+      “Sure, I’m <span class="pii"><span class="raw">Maya Okafor</span><span class="red">name</span></span>. Call me on <span class="pii"><span class="raw">07700 900 412</span><span class="red">phone</span></span> or write to <span class="pii"><span class="raw">maya@harborpine.example</span><span class="red">email</span></span> and I’ll send the contract.”
+    </p>
+    <p class="priv-note" data-priv-note>Off: everyone with access hears and reads everything.</p>
+  </article>
+</div>
+
+<style>
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+  .tile { position: relative; padding: clamp(1.2rem, 2vw, 1.8rem); min-width: 0; }
+  .tile h3 { margin: 0; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; max-width: 22ch; }
+  .tile p { margin: 0; }
+
+  /* A: dark, the largest and loudest tile */
+  .t-wave { grid-column: 1 / 8; grid-row: 1 / 3; background: var(--fn-ink); color: #e9ecf8; border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .t-wave .tile-copy p { margin-top: 0.8rem; max-width: 46ch; color: #b8bfd8; line-height: 1.55; }
+  .wave canvas { display: block; width: 100%; height: 170px; cursor: pointer; border-radius: 6px; }
+  .wave canvas:focus-visible { outline: 2px solid #9aa2ff; outline-offset: 4px; }
+  .wave-ctrl { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.9rem; }
+  .play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fn-indigo); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .play:hover { background: #6670ff; }
+  .play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .play .i-pause { display: none; }
+  .play[aria-pressed='true'] .i-pause { display: inline; }
+  .play[aria-pressed='true'] .i-play { display: none; }
+  .time { font-variant-numeric: tabular-nums; font-size: 0.85rem; color: #b8bfd8; }
+  .caption { margin-top: 1rem !important; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem); line-height: 1.4; color: #fff; min-height: 2.8em; }
+  .caption :global(.cap-who) { display: inline-block; font-size: 0.75em; font-weight: 650; color: #aab1ff; margin-right: 0.4em; }
+
+  /* B: hairline white, small radius */
+  .t-chart { grid-column: 8 / 13; background: var(--fn-surface); border: 1px solid var(--fn-line); border-radius: 4px; display: grid; gap: 0.9rem; align-content: start; }
+  .seg { display: inline-flex; border: 1px solid var(--fn-line); border-radius: 6px; padding: 2px; justify-self: start; }
+  .seg button { font: inherit; font-size: 0.85rem; border: 0; background: none; color: var(--fn-muted); min-height: 32px; padding: 0 0.8rem; border-radius: 4px; cursor: pointer; }
+  .seg button[aria-pressed='true'] { background: var(--fn-ink); color: #fff; }
+  .seg button:focus-visible, .bar:focus-visible { outline: 2px solid var(--fn-indigo); outline-offset: 2px; }
+  .readout { font-size: 0.9rem; color: var(--fn-muted); min-height: 1.4em; }
+  .readout :global(strong) { color: var(--fn-ink); font-variant-numeric: tabular-nums; }
+  .bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; height: 110px; align-items: end; border-bottom: 1px solid var(--fn-ink); }
+  .bar { height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: flex-end; min-width: 0; }
+  .bar span { display: block; width: 100%; height: 100%; background: #c9cdf5; transform-origin: bottom; transform: scaleY(var(--h)); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s; border-radius: 2px 2px 0 0; }
+  .bar:last-child span { background: var(--fn-indigo); }
+  .bar:hover span, .bar:focus-visible span, .bar.on span { background: var(--fn-ink); }
+  .axis { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--fn-muted); margin-top: -0.4rem !important; }
+
+  /* C: indigo tint, round */
+  .t-orbit { grid-column: 8 / 13; background: var(--fn-tint); border-radius: 18px; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; overflow: hidden; }
+  .orbit-copy p { margin-top: 0.6rem; color: #3a4466; font-size: 0.92rem; line-height: 1.5; max-width: 30ch; }
+  .orbit { position: relative; width: 168px; height: 168px; }
+  .ring { position: absolute; inset: 0; border: 1px dashed #8d95e8; border-radius: 50%; animation: spin 40s linear infinite; }
+  .sat { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateY(-84px); }
+  .sat-in { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 10px; background: #fff; color: var(--fn-ink); display: grid; place-items: center; border: 1px solid #c7ccf4; transform: rotate(calc(-1 * var(--a))); animation: counter 40s linear infinite; }
+  .core { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 14px; background: var(--fn-indigo); display: grid; place-items: center; }
+  .t-orbit:hover .ring, .t-orbit:hover .sat-in, .t-orbit.paused .ring, .t-orbit.paused .sat-in, .t-orbit.offscreen .ring, .t-orbit.offscreen .sat-in { animation-play-state: paused; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes counter { from { transform: rotate(calc(-1 * var(--a))); } to { transform: rotate(calc(-1 * var(--a) - 360deg)); } }
+  .orbit-toggle { margin-top: 0.7rem; margin-left: -4px; font: inherit; font-size: 0.75rem; background: none; border: 0; color: var(--fn-indigo-ink); text-decoration: underline; cursor: pointer; min-height: 24px; padding: 0 4px; }
+  .orbit-toggle:focus-visible { outline: 2px solid var(--fn-indigo); }
+
+  /* D: keycaps on paper */
+  .t-keys { grid-column: 1 / 6; background: #e9edf6; border-radius: 4px; display: grid; gap: 1.2rem; align-content: space-between; }
+  .keys { border-radius: 10px; padding: 0.6rem; margin: -0.6rem; }
+  .keys:focus-visible { outline: 2px dashed var(--fn-indigo); outline-offset: 2px; }
+  .caps { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cap { width: 64px; height: 60px; border-radius: 10px; border: 1px solid #b9c0d6; background: linear-gradient(#fff, #f3f5fb); box-shadow: 0 4px 0 #b9c0d6; font: 600 1.25rem/1 var(--fn-sans); color: var(--fn-ink); cursor: pointer; transition: transform 0.08s, box-shadow 0.08s, background-color 0.15s; }
+  .cap.down { transform: translateY(3px); box-shadow: 0 1px 0 #b9c0d6; background: var(--fn-indigo); color: #fff; border-color: var(--fn-indigo); }
+  .cap:focus-visible { outline: 2px solid var(--fn-indigo); outline-offset: 3px; }
+  .keys-out { margin-top: 1rem !important; font-size: 0.95rem; color: var(--fn-muted); min-height: 1.5em; }
+  .keys-out :global(b) { color: var(--fn-ink); }
+
+  /* E: outlined in ink */
+  .t-privacy { grid-column: 6 / 13; border: 1.5px solid var(--fn-ink); border-radius: 4px; background: var(--fn-surface); display: grid; gap: 1.1rem; align-content: start; }
+  .priv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .switch { display: inline-flex; align-items: center; gap: 0.6rem; font: inherit; font-weight: 600; background: none; border: 0; color: var(--fn-ink); cursor: pointer; min-height: 44px; padding: 0; }
+  .switch:focus-visible { outline: 2px solid var(--fn-indigo); outline-offset: 3px; border-radius: 6px; }
+  .track { width: 46px; height: 26px; border-radius: 13px; background: #b9c0d6; position: relative; transition: background-color 0.2s; }
+  .knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .switch[aria-checked='true'] .track { background: var(--fn-indigo); }
+  .switch[aria-checked='true'] .knob { transform: translateX(20px); }
+  .sample { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; max-width: 60ch; }
+  .sample-who { display: block; font-size: 0.78rem; font-weight: 650; color: var(--fn-muted); margin-bottom: 0.2rem; }
+  .pii .red { display: none; }
+  .redacted .pii .raw { display: none; }
+  .redacted .pii .red { display: inline-block; background: var(--fn-ink); color: #fff; border-radius: 3px; padding: 0 0.45em; font-size: 0.8em; font-weight: 600; line-height: 1.6; }
+  .priv-note { font-size: 0.85rem; color: var(--fn-muted); }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 1000px) {
+    .t-wave { grid-column: 1 / -1; grid-row: auto; }
+    .t-chart, .t-orbit { grid-column: span 6; }
+    .t-keys { grid-column: 1 / 6; }
+    .t-privacy { grid-column: 6 / -1; }
+  }
+  @media (max-width: 720px) {
+    .bento { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .bento > .tile { grid-column: auto; }
+    .t-orbit { grid-template-columns: 1fr; justify-items: start; }
+    .orbit { justify-self: center; margin-bottom: 0.8rem; }
+    .cap { width: 58px; height: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ring, .sat-in { animation: none; }
+    .bar span, .knob, .track, .cap { transition: none; }
+    .orbit-toggle { display: none; }
+  }
+</style>
+
+<script>
+  // Tile scripts load and run only when the bento nears the viewport: nothing here competes with first paint.
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        import('./bento').then(({ initBento }) => initBento(en.target as HTMLElement));
+      });
+    },
+    { rootMargin: '300px 0px' },
+  );
+  document.querySelectorAll<HTMLElement>('[data-bento]').forEach((el) => io.observe(el));
+</script>

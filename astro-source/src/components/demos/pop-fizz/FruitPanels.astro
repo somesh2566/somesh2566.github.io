@@ -1,0 +1,89 @@
+---
+// "Real fruit" band: one panel per flavour (six), each a die-cut photo sticker of the fruit that goes in the can.
+// AI photo fruit-<id> when supplied, else the closest real photo (citrus or berry ice) cropped to that fruit.
+import Photo from './Photo.astro';
+import { flavours } from './data';
+import { pick } from './images';
+
+// crop: a square cut from the berry ice photo (same photographer, credited), so no two fallback panels look alike
+const panels: Record<string, { photo: string; pos: string; alt: string; fbAlt: string; crop?: string }> = {
+  cherry: { photo: 'ice-fruit', pos: '50% 50%', crop: '/media/pop-fizz/panel-raspberry-800.webp', alt: 'Dark cherries with their stems and halved limes', fbAlt: 'Raspberries frozen into a clear ice cube' },
+  yuzu: { photo: 'citrus-spread', pos: '50% 38%', alt: 'Yuzu fruits, one cut in half, and sliced white peach', fbAlt: 'Halved oranges, lemons and limes' },
+  lime: { photo: 'citrus-wheels', pos: '40% 66%', alt: 'Whole and sliced limes with fresh mint and sea salt flakes', fbAlt: 'Slices of lime and grapefruit' },
+  orange: { photo: 'citrus-pink', pos: '50% 30%', alt: 'Halved blood oranges and pink grapefruit', fbAlt: 'Halved blood oranges and pink grapefruit' },
+  grape: { photo: 'ice-fruit', pos: '50% 50%', crop: '/media/pop-fizz/panel-blackberry-800.webp', alt: 'Bunches of dark grapes and blackcurrants', fbAlt: 'Blackberries frozen into a clear ice cube' },
+  berry: { photo: 'glass-cubes', pos: '30% 50%', alt: 'Raspberries and blueberries on crushed ice', fbAlt: 'Pale blue, pink and green glass cubes like ice' },
+};
+const tilt = [-2.5, 2, -1.5, 2.5, -2, 1.5];
+---
+<section class="fruit" aria-labelledby="fruit-title">
+  <div class="head">
+    <h2 id="fruit-title">six flavours, six real fruits.</h2>
+    <p>Every can is 10% pressed juice. The colour comes from the fruit, and so does most of the sugar.</p>
+  </div>
+  <ul class="panels" role="list">
+    {flavours.map((f, i) => {
+      const p = panels[f.id];
+      const ai = !!pick([`fruit-${f.id}`], '1px');
+      return (
+        <li class="panel" style={`--t:${tilt[i]}deg;--c:${f.body}`}>
+          <figure>
+            <div class="die">
+              <div class="frame">
+                {!ai && p.crop
+                  ? <img class="pic" src={p.crop} width="800" height="800" alt={p.fbAlt} loading="lazy" decoding="async" />
+                  : <Photo ai={[`fruit-${f.id}`]} name={p.photo} alt={ai ? p.alt : p.fbAlt} sizes="(max-width: 700px) 44vw, (max-width: 1100px) 30vw, 380px" style={ai ? undefined : `object-position:${p.pos}`} class="pic" />}
+              </div>
+            </div>
+            <figcaption>
+              <span class="label">{f.name}</span>
+              <span class="note">{f.note}</span>
+            </figcaption>
+          </figure>
+          {i === 0 && <span class="juice" aria-hidden="true">10%<small>real juice</small></span>}
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .fruit { max-width: 1440px; margin: clamp(4rem, 7vw, 6.5rem) auto 0; padding: 0 var(--gutter); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 1.8rem + 3.6vw, 5.2rem); line-height: 0.9; letter-spacing: -0.02em; margin: 0; max-width: 12ch; }
+  .head p { margin: 0; max-width: 34ch; line-height: 1.6; font-size: 0.95rem; }
+
+  .panels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.25rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 3rem); }
+  .panel { position: relative; rotate: var(--t); transition: rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .panel:hover { rotate: 0deg; }
+  figure { margin: 0; }
+  /* die-cut sticker: white edge, square photo, hard sticker shadow */
+  .die { padding: 8px; background: #fff; border-radius: 30px; box-shadow: 0 5px 0 rgb(42 23 64 / 0.14); }
+  .frame { overflow: hidden; border-radius: 23px; aspect-ratio: 1; }
+  .die :global(.pic) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; margin-top: -1.4rem; padding-left: 1rem; z-index: 1; }
+  .label {
+    font-family: var(--display); font-size: clamp(1.2rem, 1rem + 0.8vw, 1.8rem); line-height: 1;
+    background: var(--c); color: var(--ink); padding: 0.45rem 0.9rem 0.55rem; border-radius: 999px;
+    box-shadow: 0 0 0 4px #fff; rotate: -2deg;
+  }
+  .note { font-size: 0.8rem; font-weight: 600; padding-left: 0.25rem; }
+  .juice {
+    position: absolute; left: -0.9rem; top: -1rem; width: 88px; height: 88px; display: grid; place-content: center; text-align: center;
+    font-family: var(--display); font-size: 1.7rem; line-height: 0.85; color: var(--ink); background: #F2CF5B;
+    border-radius: 50%; box-shadow: 0 0 0 4px #fff; rotate: -12deg;
+  }
+  .juice small { display: block; font-size: 0.66rem; margin-top: 0.15rem; }
+
+  @media (max-width: 700px) {
+    .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.9rem; }
+    .die { padding: 5px; border-radius: 20px; }
+    .frame { border-radius: 16px; }
+    figcaption { margin-top: -1rem; padding-left: 0.5rem; }
+    .label { font-size: 1rem; padding: 0.4rem 0.7rem 0.45rem; box-shadow: 0 0 0 3px #fff; }
+    .note { font-size: 0.72rem; line-height: 1.35; }
+    .juice { width: 64px; height: 64px; font-size: 1.2rem; left: -0.4rem; top: -0.7rem; }
+    .juice small { font-size: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
+</style>

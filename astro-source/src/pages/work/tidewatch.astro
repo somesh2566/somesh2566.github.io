@@ -1,0 +1,182 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/instrument-sans/standard.css';
+import '../../components/demos/tidewatch/chart.css';
+import Hero from '../../components/demos/tidewatch/Hero.astro';
+import Logo from '../../components/demos/tidewatch/Logo.astro';
+import Shore from '../../components/demos/tidewatch/Shore.astro';
+import Scrolly from '../../components/demos/tidewatch/Scrolly.astro';
+import Heatwaves from '../../components/demos/tidewatch/Heatwaves.astro';
+import Scenario from '../../components/demos/tidewatch/Scenario.astro';
+import { img, photographers } from '../../components/demos/tidewatch/photos';
+import { videos } from '../../config/credits';
+const shoreVideo = videos.find((v) => v.name === 'shore-scrub')!;
+---
+<DemoLayout slug="tidewatch" title="Tidewatch - Read the ocean record yourself" description="An interactive data story about sea surface temperature: scroll the record, guess the warmest decade and explore emissions scenarios. Illustrative data, fictional research group." themeColor="#04263A">
+  <script is:inline slot="head">
+    // Scroll-scrubbed video only with motion allowed and without Save-Data; set before first paint so the pin never shifts layout.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('tw-scrub');
+  </script>
+  <div class="tw-root">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="mark" href="#main" aria-label="Tidewatch, back to top"><Logo /></a>
+      <nav aria-label="Sections">
+        <ul role="list">
+          <li><a href="#record">The record</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#briefing">Briefings</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <Hero />
+      <Shore />
+      <Scrolly />
+      <Heatwaves />
+      <Scenario />
+
+      <section class="take" aria-labelledby="take-title">
+        <span class="anchor" id="summary-pdf"></span>
+        <div class="take-ph" aria-hidden="true"><img {...img('ocean-teal', '100vw')} alt="" loading="lazy" decoding="async" /></div>
+        <div class="take-in">
+          <div class="sum">
+            <h2 id="take-title">Take the finding with you.</h2>
+            <p>The summary puts the three charts on this page onto four printable pages, with our methods and a plain-language glossary. Free to share with a class, a council or a newsroom.</p>
+            <a class="btn" href="#summary-pdf" data-summary>Download the summary</a>
+            <p class="note" data-summary-note aria-live="polite">PDF, 4 pages. In this concept the file is a placeholder.</p>
+          </div>
+          <div class="brief">
+            <span class="anchor" id="briefing"></span>
+            <h3>Join the briefing list</h3>
+            <p>One email on the first Monday of each month: a new chart, what changed, and what we are still unsure about. No more than that.</p>
+            <form data-briefing>
+              <label for="tw-email">Email address</label>
+              <div class="row">
+                <input id="tw-email" name="email" type="email" autocomplete="email" required aria-describedby="tw-email-err" placeholder="name@example.org" />
+                <button type="submit">Join the briefing list</button>
+              </div>
+              <p class="err" id="tw-email-err" data-err aria-live="polite"></p>
+            </form>
+            <p class="done" data-done hidden tabindex="-1">You are on the list. The next briefing arrives on the first Monday of next month.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-in">
+        <p class="word"><Logo size="lg" /></p>
+        <div class="foot-copy">
+          <p>Tidewatch is a fictional ocean research group, made for a studio concept. Every figure on this page is illustrative and is not real science. For real ocean data, look to national meteorological and oceanographic agencies.</p>
+          <p class="credit">Photos: {photographers()} / Unsplash · Video: {shoreVideo.author} / Pexels · <a href="/credits">Credits</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="#record">The record</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#briefing">Briefing list</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+</DemoLayout>
+
+<style is:global>
+  body:has(.tw-root) { background: #04263A; margin: 0; }
+  .tw-root .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+</style>
+
+<style>
+  .tw-root {
+    --abyss: #04263A; --trench: #0B3550; --foam: #E6F4F1; --teal: #4FD1C5; --coral: #FF8A70; --sand: #E9C46A;
+    --serif: 'Newsreader Variable', Georgia, serif;
+    --label: 'Instrument Sans Variable', system-ui, sans-serif;
+    --gutter: clamp(1.1rem, 4vw, 3.5rem);
+    background: var(--abyss); color: var(--foam); font-family: var(--serif); overflow-x: clip;
+  }
+  .tw-root :global(a:focus-visible), .tw-root :global(button:focus-visible), .tw-root :global(summary:focus-visible), .tw-root :global(input:focus-visible), .tw-root :global([tabindex]:focus-visible) { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--foam); color: var(--abyss); padding: 0.7rem 1rem; font: 600 0.9rem/1 var(--label); }
+  .skip:focus { top: 1rem; }
+  main { outline: none; }
+  .mast { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; gap: 2rem; padding: 1.25rem var(--gutter); font-family: var(--label); }
+  .mark { display: inline-flex; align-items: center; color: var(--foam); text-decoration: none; padding-block: 0.35rem; }
+  nav { margin-left: auto; }
+  nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--foam); text-decoration: none; font-size: 0.92rem; padding: 0.6rem 0.8rem; display: inline-block; }
+  nav a:hover { color: var(--teal); }
+
+  .take { position: relative; isolation: isolate; overflow: hidden; padding: clamp(4rem, 8vw, 7rem) var(--gutter); background: var(--abyss); }
+  /* open water behind the closing call to action, held well under the text by the scrim */
+  .take-ph { position: absolute; inset: 0; z-index: -1; }
+  .take-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; filter: saturate(0.85); }
+  .take-ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--abyss) 0%, rgb(4 38 58 / 0.78) 30%, rgb(4 38 58 / 0.84) 100%), linear-gradient(90deg, rgb(4 38 58 / 0.3), rgb(4 38 58 / 0) 60%); }
+  .anchor { position: absolute; top: 0; }
+  .take-in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+  .sum h2 { font-weight: 360; font-size: clamp(2.2rem, 1.5rem + 2.8vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
+  .sum p { font-size: 1.2rem; line-height: 1.6; max-width: 44ch; margin: 0 0 2rem; color: rgb(230 244 241 / 0.88); }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.5rem; border-radius: 4px; background: var(--teal); color: var(--abyss); font: 600 1rem/1 var(--label); text-decoration: none; }
+  .btn:hover { background: #7FE3D9; }
+  .sum .note { font: 400 0.85rem/1.5 var(--label); margin: 0.9rem 0 0; color: rgb(230 244 241 / 0.7); }
+  .brief { position: relative; padding: 1.75rem; border: 1px solid rgb(230 244 241 / 0.22); border-radius: 4px; background: var(--trench); }
+  .brief h3 { font-weight: 450; font-size: 1.8rem; margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+  .brief > p { font-size: 1.08rem; line-height: 1.55; margin: 0 0 1.5rem; color: rgb(230 244 241 / 0.88); }
+  form { font-family: var(--label); }
+  label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  input { flex: 1 1 14rem; min-height: 48px; padding: 0 0.9rem; border-radius: 4px; border: 1px solid rgb(230 244 241 / 0.5); background: var(--abyss); color: var(--foam); font: 400 1rem/1 var(--label); }
+  input::placeholder { color: rgb(230 244 241 / 0.5); }
+  input[aria-invalid='true'] { border-color: var(--coral); }
+  button { min-height: 48px; padding: 0 1.1rem; border-radius: 4px; border: 1px solid var(--foam); background: transparent; color: var(--foam); font: 600 0.95rem/1 var(--label); cursor: pointer; }
+  button:hover { background: var(--foam); color: var(--abyss); }
+  .err { margin: 0.6rem 0 0; min-height: 1.2em; font-size: 0.88rem; color: var(--coral); }
+  .done { margin: 0; font-size: 1.15rem; line-height: 1.5; color: var(--teal); }
+
+  .foot { background: var(--trench); padding: clamp(3rem, 6vw, 5rem) var(--gutter) 6.5rem; font-family: var(--label); border-top: 1px solid rgb(230 244 241 / 0.1); }
+  .foot-in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 2rem; align-items: start; }
+  .word { margin: 0; color: var(--foam); }
+  .foot-copy p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: rgb(230 244 241 / 0.8); max-width: 56ch; }
+  /* photo credit: one small line, muted (rgb .72 foam on trench is about 8:1) */
+  .foot-copy .credit { margin-top: 0.75rem; font-size: 0.6875rem; font-weight: 400; line-height: 24px; color: rgb(230 244 241 / 0.72); }
+  .foot-copy .credit a { font-size: inherit; display: inline-block; padding: 0.25rem 0; line-height: 16px; min-height: 24px; box-sizing: border-box; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .foot a { color: var(--foam); font-size: 0.9rem; display: inline-block; padding: 0.35rem 0; text-underline-offset: 0.25em; }
+  .foot a:hover { color: var(--teal); }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .take-in, .foot-in { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import { initWaves } from '../../components/demos/tidewatch/waves';
+  import { initScrolly } from '../../components/demos/tidewatch/scrolly';
+  import { initShore } from '../../components/demos/tidewatch/shore';
+  import { initBars } from '../../components/demos/tidewatch/bars';
+  import { initScenario } from '../../components/demos/tidewatch/scenario';
+  import { initBriefing } from '../../components/demos/tidewatch/briefing';
+  import { prefersReducedMotion } from '../../scripts/smooth';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-waves]');
+  if (canvas) {
+    initWaves(canvas, prefersReducedMotion());
+    document.querySelector<SVGElement>('[data-waves-static]')?.setAttribute('display', 'none');
+  }
+  const rec = document.querySelector<HTMLElement>('.record');
+  if (rec) initScrolly(rec);
+  const shore = document.querySelector<HTMLElement>('[data-shore]');
+  if (shore) initShore(shore);
+  const bars = document.querySelector<HTMLElement>('[data-bars]');
+  if (bars) initBars(bars);
+  const scn = document.querySelector<HTMLElement>('[data-scenario]');
+  if (scn) initScenario(scn);
+  const form = document.querySelector<HTMLFormElement>('[data-briefing]');
+  if (form) initBriefing(form);
+  document.querySelectorAll<HTMLAnchorElement>('[data-summary]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const note = document.querySelector<HTMLElement>('[data-summary-note]');
+    if (note) note.textContent = 'The summary PDF is a placeholder in this concept, so nothing downloads.';
+  }));
+</script>

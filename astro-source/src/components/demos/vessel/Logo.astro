@@ -1,0 +1,37 @@
+---
+// Vessel's mark and wordmark. The mark is the house bottle seen flat: a tall cap over a round, fluted body,
+// filled to the shoulder. The fill follows the scent the visitor has chosen (--liquid, set by ui.ts).
+interface Props {
+  id: string; // unique per instance, for the clip path
+  word?: boolean;
+  class?: string;
+}
+const { id, word = true, class: cls = '' } = Astro.props;
+const clip = `vs-mark-${id}`;
+---
+<span class:list={['vs-logo', cls]}>
+  <svg class="vs-mark" viewBox="0 0 22 32" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id={clip}><path d="M11 9.6C4.6 9.6 1.4 14.6 1.4 20.2 1.4 26.6 5.2 30.8 11 30.8S20.6 26.6 20.6 20.2C20.6 14.6 17.4 9.6 11 9.6Z" /></clipPath>
+    </defs>
+    <rect x="7.4" y="0.8" width="7.2" height="8" rx="0.8" class="vs-mark-cap" />
+    <rect x="0" y="16.4" width="22" height="16" clip-path={`url(#${clip})`} class="vs-mark-fill" />
+    <path d="M11 9.6C4.6 9.6 1.4 14.6 1.4 20.2 1.4 26.6 5.2 30.8 11 30.8S20.6 26.6 20.6 20.2C20.6 14.6 17.4 9.6 11 9.6Z" class="vs-mark-glass" />
+    <path d="M7.2 11.2C5.6 14 5.2 17 5.2 20.2S5.8 26.8 7.4 29.4M14.8 11.2C16.4 14 16.8 17 16.8 20.2S16.2 26.8 14.6 29.4M11 9.6V30.8" class="vs-mark-rib" />
+  </svg>
+  {word && <span class="vs-word">Vessel</span>}
+</span>
+
+<style>
+  .vs-logo { display: inline-flex; align-items: center; gap: 0.42em; line-height: 1; color: currentColor; }
+  .vs-mark { height: 1.05em; width: auto; flex: none; overflow: visible; transform: translateY(-0.04em); }
+  .vs-mark-cap { fill: currentColor; }
+  .vs-mark-glass { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .vs-mark-rib { fill: none; stroke: currentColor; stroke-width: 0.7; stroke-opacity: 0.45; }
+  .vs-mark-fill { fill: var(--liquid, #8da562); transition: fill 0.5s; }
+  .vs-word {
+    font-family: 'Fraunces Variable', Georgia, serif; font-weight: 420; font-optical-sizing: auto;
+    letter-spacing: 0.01em; font-variation-settings: 'opsz' 72;
+  }
+  @media (prefers-reduced-motion: reduce) { .vs-mark-fill { transition: none; } }
+</style>

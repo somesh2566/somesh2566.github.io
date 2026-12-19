@@ -1,0 +1,83 @@
+---
+import { money, treatments } from './pricing';
+const clean = treatments.find((t) => t.id === 'clean')!;
+const faqs = [
+  {
+    q: 'Will it hurt?',
+    a: 'Most check-ups do not hurt at all. For anything that might, we numb first and wait until it works. Raise your hand and we stop.',
+  },
+  {
+    q: 'I have not been in years. Is that a problem?',
+    a: 'Not at all, and there is no lecture. Your first visit is mostly a conversation.',
+  },
+  {
+    q: 'How soon can I be seen?',
+    a: 'Usually this week, often tomorrow. Call before 10am with pain and we see you today.',
+  },
+  {
+    q: 'Is the price on this page what I will pay?',
+    a: `The estimator shows the range we charge. After your exam you get one fixed, written price. A check-up and clean is ${money(clean.min)} to ${money(clean.max)}.`,
+  },
+  {
+    q: 'Do you take my insurance?',
+    a: 'Most plans, yes. Tell us yours when you book and we check your cover first.',
+  },
+  {
+    q: 'Can I bring my children?',
+    a: 'Yes, from their first tooth. Book back-to-back family slots.',
+  },
+  {
+    q: 'What if I need to cancel?',
+    a: 'Move or cancel any time by text, WhatsApp or phone. No fee.',
+  },
+];
+---
+
+<section class="fq" id="faq" aria-labelledby="fq-title">
+  <div class="wrap">
+    <h2 id="fq-title">Questions people ask us at 11pm.</h2>
+    <div class="list">
+      {
+        faqs.map((f) => (
+          <details>
+            <summary>
+              <span>{f.q}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .fq { padding: clamp(64px, 9vw, 120px) 20px; background: var(--bs-mist); }
+  .wrap { max-width: 1160px; margin-inline: auto; display: grid; gap: 32px; }
+  @media (min-width: 900px) { .wrap { grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; } }
+  h2 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 750; }
+  .list { display: grid; gap: 10px; }
+  details { background: #fff; border-radius: 18px; }
+  summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    padding: 16px 20px;
+    font-weight: 650;
+    font-size: 1.08rem;
+    cursor: pointer;
+    border-radius: 18px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 3px solid var(--bs-mint-deep); outline-offset: 2px; }
+  summary svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--bs-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.2s; }
+  details[open] summary svg { rotate: 180deg; }
+  details p { margin: 0; padding: 0 20px 20px; line-height: 1.6; color: var(--bs-ink-2); max-width: 40rem; }
+  @media (prefers-reduced-motion: reduce) { summary svg { transition: none; } }
+</style>

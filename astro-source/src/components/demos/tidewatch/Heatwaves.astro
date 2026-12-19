@@ -1,0 +1,62 @@
+---
+import { barsChart } from './charts';
+import { heatwaveDays } from './data';
+import { img } from './photos';
+const W = 720, H = 420;
+---
+<section class="heat" aria-labelledby="heat-title">
+  <div class="text">
+    <h2 id="heat-title">Warm water does not arrive evenly. It comes in heatwaves.</h2>
+    <p>A marine heatwave is a stretch of at least five days when the water is unusually warm for that place and time of year. Coral bleaches, kelp thins out, fish move.</p>
+    <p>Count the heatwave days in an average year, decade by decade, and watch the last two columns.</p>
+    <figure class="plate">
+      <img {...img('ocean-foam', '(max-width: 860px) 92vw, 30vw')} alt="White foam drifting in lines across dark green sea water." loading="lazy" decoding="async" />
+      <figcaption>Calm, warm water holds foam in long lines.</figcaption>
+    </figure>
+  </div>
+  <figure class="chart bars" data-bars aria-labelledby="bars-cap">
+    <div class="plot">
+      <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Column chart of heatwave days a year by decade. Tab to each column to read it." set:html={barsChart(W, H)} />
+    </div>
+    <p class="read" aria-live="polite" data-bar-read>Hover or tab to a column to read it.</p>
+    <figcaption id="bars-cap">Days a year in marine heatwave conditions, decade averages, 1960s to 2020s (2020s: 2020–2025). The last two decades are drawn in coral. <strong>Illustrative data for this concept.</strong></figcaption>
+    <details class="table">
+      <summary>Show data table</summary>
+      <table>
+        <caption>Heatwave days a year, decade average. Illustrative data for this concept.</caption>
+        <thead><tr><th scope="col">Decade</th><th scope="col">Days a year</th></tr></thead>
+        <tbody>{heatwaveDays.map((d) => <tr><th scope="row">{d.label}</th><td>{d.value}</td></tr>)}</tbody>
+      </table>
+    </details>
+  </figure>
+</section>
+
+<style>
+  .heat {
+    max-width: 1240px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+    display: grid; grid-template-columns: 4fr 8fr; gap: clamp(2rem, 5vw, 5rem); align-items: start;
+  }
+  h2 { font-family: var(--serif); font-weight: 360; font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 1.5rem; text-wrap: balance; }
+  .text p { font-family: var(--serif); font-size: 1.15rem; line-height: 1.6; margin: 0 0 1rem; max-width: 40ch; color: rgb(230 244 241 / 0.88); }
+  .plate { margin: 2.5rem 0 0; }
+  .plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 38% 50%; border-radius: 4px; filter: saturate(0.8) brightness(0.92); }
+  .plate figcaption { margin-top: 0.75rem; font: italic 400 1rem/1.45 var(--serif); color: rgb(230 244 241 / 0.75); }
+  .bars { margin: 0; }
+  .plot { height: clamp(300px, 34vw, 440px); }
+  .read { font: 600 0.95rem/1.4 var(--label); margin: 0.75rem 0 0; min-height: 1.4em; color: var(--foam); }
+  figcaption { margin-top: 0.5rem; font: 400 0.85rem/1.5 var(--label); color: rgb(230 244 241 / 0.75); max-width: 60ch; }
+  figcaption strong { color: var(--sand); font-weight: 600; }
+  .table { margin-top: 1.5rem; font-family: var(--label); }
+  summary { cursor: pointer; display: inline-flex; min-height: 44px; align-items: center; padding: 0 1rem; border: 1px solid rgb(230 244 241 / 0.35); border-radius: 4px; font-weight: 500; }
+  summary:hover { border-color: var(--teal); }
+  table { margin-top: 1rem; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+  th, td { text-align: left; padding: 0.35rem 1.5rem 0.35rem 0; border-bottom: 1px solid rgb(230 244 241 / 0.1); }
+  thead th { color: var(--sand); font-weight: 600; }
+  tbody th { font-weight: 400; }
+  @media (max-width: 860px) {
+    .heat { grid-template-columns: 1fr; } .plot { height: 300px; }
+    .plate { margin-top: 2rem; }
+    .plate img { aspect-ratio: 16 / 9; }
+  }
+</style>

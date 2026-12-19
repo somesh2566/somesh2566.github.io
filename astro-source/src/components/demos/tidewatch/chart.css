@@ -1,0 +1,77 @@
+/* Shared chart styles for Tidewatch. SVG internals are injected as markup, so these are global, scoped by .tw-root. */
+.tw-root .chart svg { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--label); }
+.tw-root .chart .gl { stroke: rgb(230 244 241 / 0.12); stroke-width: 1; }
+.tw-root .chart .tk { stroke: rgb(230 244 241 / 0.35); stroke-width: 1; }
+.tw-root .chart .zero { stroke: rgb(230 244 241 / 0.55); stroke-width: 1; }
+.tw-root .chart .tick { fill: rgb(230 244 241 / 0.72); font-size: 12px; font-variant-numeric: tabular-nums; }
+.tw-root .chart .axis-title { fill: rgb(230 244 241 / 0.8); font-size: 12px; font-weight: 500; }
+.tw-root .chart .illus { fill: var(--sand); font-size: 12px; font-weight: 600; }
+.tw-root .chart .lbl, .tw-root .chart .val { paint-order: stroke; stroke: var(--abyss); stroke-width: 4px; stroke-linejoin: round; }
+.tw-root .chart .lbl { fill: var(--foam); font-size: 13px; font-weight: 500; }
+.tw-root .chart .lbl.dim { fill: rgb(230 244 241 / 0.7); font-weight: 400; }
+.tw-root .chart .lbl.strong { font-weight: 650; }
+
+/* (a) SST */
+.tw-root .sst .base-band { fill: rgb(79 209 197 / 0.07); }
+.tw-root .sst .s-line { fill: none; stroke: var(--foam); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.tw-root .sst .thresh { stroke: var(--coral); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.7; }
+.tw-root .sst .warm-lbl { fill: var(--coral); font-weight: 600; }
+.tw-root .sst .wdot { fill: var(--coral); stroke: var(--abyss); stroke-width: 2; }
+.tw-root .sst .dec line { stroke: var(--sand); stroke-width: 3; stroke-linecap: round; }
+.tw-root .sst .dec-val { fill: var(--sand); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tw-root .sst .dec-key { fill: rgb(230 244 241 / 0.7); font-size: 11px; font-weight: 500; }
+.tw-root .sst .dec.picked line { stroke: var(--foam); stroke-width: 5; }
+.tw-root .sst .dec.picked .dec-val { fill: var(--foam); }
+.tw-root .sst .dec.top line { stroke: var(--coral); stroke-width: 5; }
+.tw-root .sst .dec.top .dec-val { fill: var(--coral); font-weight: 700; }
+.tw-root .sst .leader { stroke: var(--sand); stroke-width: 1; }
+.tw-root .sst .rdot { fill: var(--sand); stroke: var(--abyss); stroke-width: 2; }
+.tw-root .sst .note-lbl { fill: var(--sand); font-weight: 600; stroke: none; }
+.tw-root .sst .cursor { opacity: 0; }
+.tw-root .sst.reading .cursor { opacity: 1; }
+.tw-root .sst .cx { stroke: rgb(230 244 241 / 0.5); stroke-width: 1; }
+.tw-root .sst .cdot { fill: var(--teal); stroke: var(--abyss); stroke-width: 2; }
+@media (max-width: 560px) { .tw-root .sst .dec-val { font-size: 12px; } }
+
+/* step states (only when JS has set data-step; without JS everything shows).
+   One idea on screen at a time: the warm years and the decade averages never show together. */
+.tw-root .sst[data-step] .s-base, .tw-root .sst[data-step] .s-line, .tw-root .sst[data-step] .s-warm,
+.tw-root .sst[data-step] .s-dec, .tw-root .sst[data-step] .s-note, .tw-root .sst[data-step] .dec-val, .tw-root .sst[data-step] .dec-key {
+  transition: opacity 0.6s ease, stroke-dashoffset 2.4s cubic-bezier(0.45, 0, 0.2, 1), stroke 0.6s;
+}
+.tw-root .sst[data-step='0'] .s-line { stroke-dashoffset: 1; }
+.tw-root .sst[data-step] .s-warm { opacity: 0; }
+.tw-root .sst[data-step='2'] .s-warm { opacity: 1; }
+.tw-root .sst[data-step] .s-dec, .tw-root .sst[data-step] .s-note { opacity: 0; }
+.tw-root .sst[data-step='3'] .s-dec, .tw-root .sst[data-step='4'] .s-dec { opacity: 1; }
+.tw-root .sst[data-step='3']:not([data-guessed]) .dec-val, .tw-root .sst[data-step='3']:not([data-guessed]) .dec-key { opacity: 0; }
+.tw-root .sst[data-step='4'] .s-note { opacity: 1; }
+.tw-root .sst[data-step]:not([data-step='0']) .s-base { opacity: 0.5; }
+.tw-root .sst[data-step='2'] .s-line, .tw-root .sst[data-step='3'] .s-line, .tw-root .sst[data-step='4'] .s-line { stroke: rgb(230 244 241 / 0.4); }
+
+/* (b) bars */
+.tw-root .bars .col { fill: var(--teal); }
+.tw-root .bars .col.warm { fill: var(--coral); }
+.tw-root .bars .hit { fill: transparent; }
+.tw-root .bars .val { fill: var(--foam); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tw-root .bars .bar { outline: none; cursor: default; }
+.tw-root .bars .bar.on .hit, .tw-root .bars .bar:focus-visible .hit { fill: rgb(230 244 241 / 0.06); }
+.tw-root .bars .bar:focus-visible .hit { stroke: var(--teal); stroke-width: 2; }
+.tw-root .bars .bar.on .col { fill: #8FE6DD; }
+.tw-root .bars .bar.on .col.warm { fill: #FFB4A3; }
+
+/* (c) scenarios */
+.tw-root .scn { --s: var(--sand); }
+.tw-root .scn[data-scn='low'] { --s: var(--teal); }
+.tw-root .scn[data-scn='high'] { --s: var(--coral); }
+.tw-root .scn .future { fill: rgb(230 244 241 / 0.04); }
+.tw-root .scn .hist { fill: none; stroke: var(--foam); stroke-width: 2; stroke-linejoin: round; }
+.tw-root .scn .band { fill: var(--s); fill-opacity: 0.2; transition: fill 0.5s; }
+.tw-root .scn .mid { fill: none; stroke: var(--s); stroke-width: 2.5; stroke-linejoin: round; transition: stroke 0.5s; }
+.tw-root .scn .mx { stroke: rgb(230 244 241 / 0.45); stroke-width: 1; }
+.tw-root .scn .range { stroke: var(--foam); stroke-width: 3; stroke-linecap: round; }
+.tw-root .scn .mdot { fill: var(--s); stroke: var(--abyss); stroke-width: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-root .sst * , .tw-root .scn * { transition: none !important; }
+}

@@ -1,0 +1,23 @@
+---
+// The only hand-drawn line work left on the page: Marta's signature under her note (decoration, not a picture of anything).
+// Every stroke has pathLength="1" so draw.ts can ink it with stroke-dashoffset; #gg-wobble (defined on the page) roughens it.
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label, class: cls } = Astro.props;
+---
+
+<svg viewBox="0 0 260 96" class:list={['sk', 'sk-signature', cls]} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false">
+  <g class="sk-ink" filter="url(#gg-wobble)">
+    <path pathLength="1" d="M12 64 C16 44 20 26 26 20 C30 32 31 48 33 58 C37 42 43 24 48 20 C52 34 52 50 54 62 C58 52 64 44 71 46 C62 44 57 58 64 62 C69 63 72 55 74 47 C74 56 76 62 81 61 C85 56 87 50 89 46 C91 51 93 49 98 46 C100 51 100 57 104 61 C108 59 110 50 113 30 C113 48 114 60 120 61 C124 56 128 48 134 46 C126 45 122 58 128 62 C133 63 136 55 138 47 C138 56 140 62 146 60" />
+    <path pathLength="1" d="M104 40 L124 37" />
+    <path pathLength="1" d="M160 60 C164 46 168 36 172 26 C172 40 172 52 174 60 C178 52 184 46 190 46 C184 50 178 54 176 56 C184 58 190 62 196 60 C200 58 202 52 204 46 C206 52 206 58 212 60 C216 56 218 50 222 46 C222 54 224 60 230 58" />
+    <path pathLength="1" d="M8 80 C70 74 150 76 248 66" />
+  </g>
+</svg>
+
+<style>
+  .sk { display: block; width: 100%; height: auto; overflow: visible; }
+  .sk-ink { fill: none; stroke: var(--ink, #2A2420); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+</style>

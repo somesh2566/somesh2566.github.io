@@ -1,0 +1,128 @@
+---
+import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
+import '../styles/studio.css';
+import { studio } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = studio.description } = Astro.props;
+const fullTitle = title ? `${title} | ${studio.name}` : `${studio.name}: ${studio.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? studio.url).href;
+const nav = [
+  { href: '/#range', label: 'Work' },
+  { href: '/lab', label: 'Lab' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#packages', label: 'Packages' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: studio.name,
+  description: studio.description,
+  url: studio.url,
+  ...(studio.email ? { email: studio.email } : {}),
+  areaServed: 'Worldwide',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1b2bd6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="logo" href="/" aria-label={`${studio.name} home`}>
+          <svg viewBox="0 0 40 36" width="30" height="27" aria-hidden="true">
+            <path d="M20 2 38 34H2Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+            <path d="M24 20 40 14M24 20 40 20M24 20 40 26" stroke="var(--signal)" stroke-width="2" />
+          </svg>
+          <span>{studio.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <a class="btn btn-primary header-cta" href="/#contact">Book a call</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer on-deep">
+      <div class="wrap footer-grid">
+        <p class="footer-big">{studio.name}</p>
+        <div>
+          <p>{studio.tagline}.</p>
+          <p class="footer-muted">{studio.city}</p>
+        </div>
+        <ul class="footer-links">
+          {studio.email && <li><a href={`mailto:${studio.email}`}>{studio.email}</a></li>}
+          <li><a href="/lab">Interaction lab</a></li>
+          <li><a href="/#packages">Packages</a></li>
+          <li><a href="/credits">Photo and 3D credits</a></li>
+        </ul>
+        <p class="footer-cta"><a class="btn btn-primary" href="/#contact">Book a discovery call</a></p>
+        <p class="footer-muted footer-note">
+          The ten projects in the showroom are concept sites made to demonstrate range. Brands, people and figures in them are fictional.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      import { initSmoothScroll } from '../scripts/smooth';
+      initSmoothScroll();
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    color: var(--paper);
+    mix-blend-mode: normal;
+    transition: background-color 0.3s, transform 0.4s var(--ease-out);
+  }
+  :global(body.header-solid) .site-header { background: rgb(17 27 140 / 0.985); backdrop-filter: blur(16px) saturate(1.2); }
+  .header-row { display: flex; align-items: center; gap: 1.5rem; min-height: 4.5rem; }
+  .logo { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 750; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.02em; }
+  nav { margin-left: auto; }
+  nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-weight: 550; padding-block: 0.5rem; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.35s var(--ease-out); }
+  nav a:hover { background-size: 100% 2px; }
+  .header-cta { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: var(--step--1); }
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .header-cta { margin-left: auto; }
+  }
+  .site-footer { padding-block: 5rem 2.5rem; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; align-items: end; }
+  .footer-big { grid-column: 1 / -1; font-size: clamp(4rem, 18vw, 17rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.05em; font-stretch: 75%; color: #5c69ff; /* 3.8:1 on deep */ }
+  .footer-cta { justify-self: end; margin: 0; }
+  .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  .footer-links a { text-underline-offset: 0.25em; }
+  .footer-muted { opacity: 0.72; }
+  .footer-note { grid-column: 1 / -1; font-size: var(--step--1); max-width: 70ch; border-top: 1px solid var(--line-on-dark); padding-top: 1.5rem; margin-top: 1rem; }
+  @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } .footer-cta { justify-self: start; } }
+</style>

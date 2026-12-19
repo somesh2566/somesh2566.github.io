@@ -1,0 +1,96 @@
+---
+// "The practice": real photos of calm rooms, so a nervous patient can see where they are going before they book.
+// skip: the photo the landing already shows (until the before/after photos arrive), so no photo appears twice.
+import { photo } from '../../../config/credits';
+interface Props { skip?: string }
+const { skip } = Astro.props;
+
+const shots = [
+  {
+    p: photo('bright-smile', 'clinic-room'),
+    alt: 'A bright treatment room with a dental chair, a wall screen and wooden floor.',
+    title: 'Treatment rooms',
+    text: 'Daylight, a screen to watch, instruments out of sight.',
+    sizes: '(min-width: 900px) min(760px, 64vw), calc(100vw - 40px)',
+  },
+  {
+    p: photo('bright-smile', 'waiting-tree'),
+    alt: 'A white waiting area with a small tree growing in the middle and low seating along the walls.',
+    title: 'The quiet room',
+    text: 'For anyone who would rather wait alone.',
+    sizes: '(min-width: 900px) min(370px, 31vw), calc(100vw - 40px)',
+  },
+  {
+    p: photo('bright-smile', 'waiting-lounge'),
+    alt: 'A waiting lounge with white chairs, a round rug, plants and a wall-mounted TV.',
+    title: 'The lounge',
+    text: 'Water, chargers, a TV on mute.',
+    sizes: '(min-width: 900px) min(370px, 31vw), calc(100vw - 40px)',
+  },
+].filter((s) => s.p.name !== skip);
+const single = shots.length === 2;
+---
+
+<section class="pc" id="practice" aria-labelledby="pc-title">
+  <div class="wrap">
+    <header>
+      <h2 id="pc-title">See where you are going before you come in.</h2>
+      <p>Ground floor, step-free, and nothing like the dentist you remember.</p>
+    </header>
+    <div class:list={['grid', { pair: single }]}>
+      {
+        shots.map((s, i) => (
+          <figure class={i === 0 ? 'main' : undefined}>
+            <img
+              src={s.p.src800}
+              srcset={`${s.p.src800} 800w, ${s.p.src1600} 1600w`}
+              sizes={s.sizes}
+              width={s.p.width}
+              height={s.p.height}
+              alt={s.alt}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <strong>{s.title}.</strong> {s.text}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <p class="fine">Stock photos from Unsplash, standing in for a fictional clinic.</p>
+  </div>
+</section>
+
+<style>
+  .pc { padding: clamp(64px, 9vw, 120px) 20px; background: var(--bs-ink); color: #fff; }
+  .wrap { max-width: 1160px; margin-inline: auto; }
+  header { max-width: 40rem; }
+  h2 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 750; }
+  header p:last-child { margin: 16px 0 0; font-size: 1.1rem; line-height: 1.55; color: #cfe3e6; }
+
+  .grid { display: grid; gap: 28px; margin-top: 40px; }
+  figure { margin: 0; display: flex; flex-direction: column; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+    background: #164b5b;
+  }
+  .main img { border-radius: 120px 22px 22px 22px; }
+  figcaption { margin-top: 12px; line-height: 1.5; color: #cfe3e6; max-width: 34rem; }
+  figcaption strong { color: #fff; font-weight: 700; }
+
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 2fr 1fr; gap: 24px 28px; }
+    .main { grid-row: span 2; }
+    /* the big room fills the height of the two smaller photos beside it */
+    .main img { flex: 1 1 0; min-height: 0; object-fit: cover; border-radius: 160px 22px 22px 22px; }
+    /* two photos: side by side at the same height */
+    .pair { grid-template-columns: 1fr 1fr; }
+    .pair .main { grid-row: auto; }
+    .pair img, .pair .main img { flex: none; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  }
+  .fine { margin: 28px 0 0; font-size: 0.9rem; color: #cfe3e6; }
+</style>

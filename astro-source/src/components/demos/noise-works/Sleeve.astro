@@ -1,0 +1,68 @@
+---
+// A release sleeve: the owner's AI sleeve art when supplied, otherwise a typographic sleeve set in code (type and flat
+// colour only, like a label's house-style series). Always square; real width/height so nothing shifts.
+import { nwImg } from './ai';
+import type { Release } from './data';
+interface Props { r: Release; sizes: string; eager?: boolean; class?: string }
+const { r, sizes, eager = false, class: cls } = Astro.props;
+const img = nwImg(r.sleeve, sizes);
+const words = r.title.split(' ');
+---
+
+<div class:list={['sleeve', !img && `t-${r.look}`, cls]}>
+  {img ? (
+    <img {...img} alt={r.alt} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : undefined} />
+  ) : (
+    <div class="type" role="img" aria-label={`Sleeve of ${r.title} by ${r.artist}`}>
+      {r.look === 'stack' && (<>{words.map((w) => <span class="big">{w}</span>)}<span class="by">{r.artist}</span></>)}
+      {r.look === 'lamp' && (<><span class="lamp" aria-hidden="true"></span><span class="by">{r.artist}</span><span class="ttl">{r.title}</span></>)}
+      {r.look === 'tape' && (<><span class="by">{r.artist}</span><span class="big">Tape &amp;</span><span class="big">Tide</span><span class="strip" aria-hidden="true"></span></>)}
+      {r.look === 'line' && (<><span class="ttl">{r.title}</span><span class="rule" aria-hidden="true"></span><span class="by">{r.artist}</span></>)}
+      {r.look === 'lido' && (<><span class="big">{r.title}</span><span class="by">{r.artist}</span></>)}
+      {r.look === 'cut' && (<><span class="big">cut</span><span class="big">outs</span><span class="by">{r.artist}</span></>)}
+      <span class="cat">{r.cat}</span>
+    </div>
+  )}
+</div>
+
+<style>
+  .sleeve { position: relative; container-type: inline-size; aspect-ratio: 1; overflow: hidden; background: #ddd8cc; box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 18px 34px -22px rgb(28 34 48 / 0.55); }
+  .sleeve img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* container units keep every typographic sleeve in proportion from a 150px tile to a 600px hero */
+  .type { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 7cqi; font-family: 'Archivo Variable', sans-serif; }
+  .type .cat { position: absolute; right: 7cqi; top: 7cqi; font-size: 3.4cqi; font-weight: 600; font-stretch: 100%; letter-spacing: 0.02em; opacity: 0.8; }
+  .type .by { font-size: 4.2cqi; font-weight: 600; font-stretch: 100%; letter-spacing: 0; }
+  .big { display: block; line-height: 0.82; }
+
+  .t-stack .type { background: #33427A; color: #F2D257; justify-content: flex-end; }
+  .t-stack .big { font-size: 27cqi; font-weight: 850; font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.01em; }
+  .t-stack .by { margin-top: 5cqi; color: #F1EEE6; }
+  .t-stack .cat { color: #F1EEE6; }
+
+  .t-lamp .type { background: #1B1F27; color: #E9E6DD; justify-content: flex-end; }
+  .t-lamp .lamp { position: absolute; left: 58%; top: 20%; width: 9cqi; height: 9cqi; border-radius: 50%; background: #F2D257; box-shadow: 0 0 22cqi 7cqi rgb(242 210 87 / 0.22); }
+  .t-lamp .ttl { margin-top: 1.5cqi; font-size: 10cqi; font-weight: 300; font-stretch: 125%; letter-spacing: -0.03em; line-height: 1; }
+  .t-lamp .by { opacity: 0.75; }
+
+  .t-tape .type { background: #A9CBD0; color: #1C2230; }
+  .t-tape .big { font-size: 20cqi; font-weight: 800; font-stretch: 125%; letter-spacing: -0.05em; }
+  .t-tape .by { margin-bottom: auto; }
+  .t-tape .big:first-of-type { margin-top: auto; }
+  .t-tape .strip { position: absolute; left: -6%; top: 38%; width: 70%; height: 9cqi; background: #EC8FB4; transform: rotate(-8deg); opacity: 0.92; }
+
+  .t-line .type { background: #1F2A26; color: #DDE8DF; justify-content: center; }
+  .t-line .ttl { font-size: 7cqi; font-weight: 500; font-stretch: 125%; letter-spacing: 0.01em; }
+  .t-line .rule { display: block; height: 1.6cqi; margin: 4cqi -7cqi 4cqi 0; background: #8BD99A; border-radius: 2cqi 0 0 2cqi; box-shadow: 0 0 6cqi rgb(139 217 154 / 0.55); }
+  .t-line .by { opacity: 0.8; }
+
+  .t-lido .type { background: #8EC1DD; color: #fff; justify-content: space-between; }
+  .t-lido .big { order: 2; font-size: 36cqi; font-weight: 850; font-stretch: 125%; letter-spacing: -0.07em; margin-left: -1.5cqi; color: #FBFAF6; }
+  .t-lido .by { order: 1; color: #1C2230; }
+  .t-lido .cat { color: #1C2230; }
+
+  .t-cut .type { background: #4B2E5E; color: #F39A84; justify-content: flex-end; }
+  .t-cut .big { font-size: 30cqi; font-weight: 800; font-stretch: 85%; letter-spacing: -0.05em; text-transform: lowercase; }
+  .t-cut .big + .big { padding-left: 14cqi; }
+  .t-cut .by { margin-top: 5cqi; color: #E9DDEE; }
+  .t-cut .cat { color: #E9DDEE; }
+</style>

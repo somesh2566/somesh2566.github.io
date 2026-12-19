@@ -1,0 +1,101 @@
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+/* Metric-matched fallbacks so text does not re-wrap when Bricolage arrives (measured against Arial).
+   The browser picks the face by font-stretch: body text at 100%, condensed display type at 75-90%. */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
+  font-stretch: 91% 125%;
+  size-adjust: 103%;
+}
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
+  font-stretch: 50% 90%;
+  size-adjust: 88%;
+}
+
+
+:root {
+  /* Refract tokens */
+  --klein: #1b2bd6;
+  --deep: #0b1366;
+  --paper: #eef0f4;
+  --ink: #10134a;
+  --ink-soft: #3d4170;
+  --signal: #ffd23f;
+  --line-on-dark: rgb(238 240 244 / 0.22);
+  --line-on-light: rgb(16 19 74 / 0.16);
+
+  --font: 'Bricolage Grotesque Variable', 'Bricolage Fallback', system-ui, sans-serif;
+  --step--1: clamp(0.88rem, 0.85rem + 0.15vw, 0.95rem);
+  --step-0: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  --step-1: clamp(1.3rem, 1.15rem + 0.7vw, 1.75rem);
+  --step-2: clamp(1.8rem, 1.4rem + 1.8vw, 3rem);
+  --step-3: clamp(2.6rem, 1.8rem + 4vw, 5.5rem);
+  --step-4: clamp(3.4rem, 1.6rem + 9vw, 11rem);
+
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --max: 1440px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-variation-settings: 'opsz' 14;
+  color: var(--ink);
+  background: var(--paper);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, canvas, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4 { margin: 0; line-height: 0.95; font-weight: 700; letter-spacing: -0.02em; font-variation-settings: 'opsz' 96; }
+p { margin: 0; }
+
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+.on-light :focus-visible { outline-color: var(--klein); }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--signal); color: var(--ink); padding: 0.75rem 1rem; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Surfaces */
+.on-klein { background: var(--klein); color: var(--paper); }
+.on-deep { background: var(--deep); color: var(--paper); }
+.on-light { background: var(--paper); color: var(--ink); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6em; min-height: 3.25rem;
+  padding: 0.85rem 1.5rem; border-radius: 999px; border: 2px solid transparent;
+  font-weight: 650; font-size: var(--step-0); text-decoration: none; cursor: pointer;
+  transition: transform 0.35s var(--ease-out), background-color 0.25s, color 0.25s;
+  will-change: transform;
+}
+.btn-primary { background: var(--signal); color: var(--ink); }
+.btn-primary:hover { background: #fff; }
+.btn-ghost { border-color: currentColor; background: transparent; }
+.btn-ghost:hover { background: var(--paper); color: var(--ink); }
+.on-light .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* Section rhythm: deliberately uneven */
+.section { padding-block: clamp(4rem, 3rem + 6vw, 9rem); }
+.section-tight { padding-block: clamp(3rem, 2rem + 3vw, 5rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+html { scroll-padding-top: 5.5rem; scroll-padding-bottom: 2rem; }

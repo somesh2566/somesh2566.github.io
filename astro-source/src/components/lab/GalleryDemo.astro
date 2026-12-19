@@ -1,0 +1,74 @@
+---
+// Stage for "Endless gallery": a fictional linen label's collection rail. The owner's Atelier Vela look photos
+// are used first when supplied; real cloth, studio and coast photos fill the rail until then (and after).
+import { aiImg } from '../../config/ai-images';
+import { photo } from '../../config/credits';
+const sizes = '(min-width: 900px) 21rem, 60vw';
+const looks = [
+  { name: 'look-harbour-coat', title: 'Harbour coat', kind: 'Boiled wool' },
+  { name: 'look-low-tide', title: 'Low tide slip', kind: 'Washed silk' },
+  { name: 'look-rope-knit', title: 'Rope knit', kind: 'Merino' },
+  { name: 'look-salt-cape', title: 'Salt cape', kind: 'Waxed cotton' },
+  { name: 'look-net-pleats', title: 'Net pleats', kind: 'Pressed wool' },
+  { name: 'look-lantern-gown', title: 'Lantern gown', kind: 'Silk faille' },
+]
+  .map((l) => ({ ...l, img: aiImg('atelier-vela', l.name, sizes) }))
+  .filter((l) => l.img);
+const real = [
+  { name: 'linen-swirl', title: 'Washed linen', kind: 'Oat' },
+  { name: 'atelier-spools', title: 'The thread room', kind: 'Studio' },
+  { name: 'linen-grey', title: 'Heavy linen', kind: 'Slate' },
+  { name: 'coast-cliff', title: 'North coast', kind: 'Reference' },
+  { name: 'linen-white', title: 'Linen voile', kind: 'Chalk' },
+  { name: 'atelier-mannequins', title: 'Fitting room', kind: 'Studio' },
+  { name: 'coast-driftwood', title: 'Driftwood', kind: 'Reference' },
+  { name: 'coast-black-sand', title: 'Black sand', kind: 'Reference' },
+].map((r) => {
+  const p = photo('atelier-vela', r.name);
+  return { ...r, img: { src: p.src800, srcset: `${p.src800} 800w, ${p.src1600} 1600w`, sizes, width: p.width, height: p.height } };
+});
+const pieces = [...looks, ...real].slice(0, 8);
+---
+<div class="gal" data-count={pieces.length}>
+  <div class="gal-view" tabindex="0" role="region" aria-roledescription="carousel" aria-label="A linen label's collection. Drag it, or use the left and right arrow keys.">
+    <ul class="gal-track">
+      {pieces.map((p, i) => (
+        <li class="gal-item" aria-label={`${i + 1} of ${pieces.length}: ${p.title}, ${p.kind}`}>
+          <div class="gal-art">
+            <img {...p.img!} alt="" loading="lazy" decoding="async" draggable="false" />
+          </div>
+          <p class="gal-cap"><span>{p.title}</span><span>{p.kind}</span></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="gal-ctl">
+    <button type="button" class="gal-btn" data-dir="-1" aria-label="Previous piece">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <button type="button" class="gal-btn" data-dir="1" aria-label="Next piece">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <p class="gal-status" aria-live="polite">Drag the rail. It never runs out.</p>
+  </div>
+</div>
+
+<style>
+  .gal { margin-inline: calc(var(--gutter) * -1); display: grid; gap: 1.25rem; }
+  .gal-view { overflow: hidden; cursor: grab; touch-action: pan-y; padding-block: 0.5rem; user-select: none; }
+  .gal-view:active { cursor: grabbing; }
+  .gal-view:focus-visible { outline-offset: -4px; }
+  .gal-track { list-style: none; margin: 0; padding: 0 var(--gutter); display: flex; gap: var(--gap, 1.25rem); }
+  .gal-item { flex: 0 0 clamp(13rem, 26vw, 21rem); will-change: transform; }
+  .gal-art { position: relative; aspect-ratio: 4 / 5; background: #d9deea; overflow: hidden; border-radius: 0.25rem; }
+  .gal-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+  .gal-cap { display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.65rem; font-weight: 600; }
+  .gal-cap span:last-child { font-weight: 400; color: var(--ink-soft); }
+  .gal-ctl { display: flex; align-items: center; gap: 0.75rem; padding-inline: var(--gutter); }
+  .gal-btn {
+    width: 3rem; height: 3rem; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent;
+    display: grid; place-items: center; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+  }
+  .gal-btn:hover { background: var(--ink); color: var(--paper); }
+  .gal-status { margin-left: 0.75rem; font-size: var(--step--1); color: var(--ink-soft); }
+</style>

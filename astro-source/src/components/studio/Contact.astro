@@ -1,0 +1,154 @@
+---
+import { studio } from '../../config/site';
+---
+
+<section class="contact on-klein section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <h2 id="contact-title">Tell us your story.</h2>
+      <p>
+        Thirty minutes, no slides. Tell us what you sell, who it's for and what you want people to feel. We reply within one working day
+        with a time and two questions to think about before we talk.
+      </p>
+      {(studio.email || studio.whatsapp) && <ul class="contact-alt" role="list">
+        {studio.email && <li><a href={`mailto:${studio.email}`}>{studio.email}</a></li>}
+        {studio.whatsapp && <li><a href={`https://wa.me/${studio.whatsapp}`} rel="noopener">Message us on WhatsApp</a></li>}
+      </ul>}
+    </div>
+
+    <form class="form" name="discovery" method="POST" data-netlify="true" netlify-honeypot="company-site" novalidate data-form data-email={studio.email} data-live={studio.formLive ? 'true' : 'false'}>
+      {!studio.formLive && <p class="form-preview-note">Preview: this form does not send yet. Contact details are coming soon.</p>}
+      <input type="hidden" name="form-name" value="discovery" />
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off" /></label></p>
+
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" autocomplete="name" required />
+        <p class="err" id="e-name" hidden>Add your name so we know who to reply to.</p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required />
+        <p class="err" id="e-email" hidden>Add an email address like name@company.com.</p>
+      </div>
+      <div class="field">
+        <label for="f-type">What are you building?</label>
+        <select id="f-type" name="type">
+          <option>A new website</option>
+          <option>A redesign</option>
+          <option>A landing page for a launch or ads</option>
+          <option>A 3D or immersive experience</option>
+          <option>An online shop</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-budget">Rough budget <span class="opt">(optional)</span></label>
+        <select id="f-budget" name="budget">
+          <option value="">Not sure yet</option>
+          <option>Under $5k</option>
+          <option>$5k to $15k</option>
+          <option>$15k to $40k</option>
+          <option>$40k or more</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-feel">What should people feel when they land on it?</label>
+        <textarea id="f-feel" name="feel" rows="3" placeholder="Calm and looked after. Like the best table in the restaurant."></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Book my discovery call</button>
+      <p class="form-status" role="status" aria-live="polite" data-status></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem 1.5rem; align-items: start; }
+  .contact-copy { grid-column: 1 / span 5; }
+  .contact-copy h2 { font-size: var(--step-4); font-stretch: 75%; letter-spacing: -0.02em; line-height: 0.85; margin-bottom: 1.5rem; }
+  .contact-copy p { max-width: 40ch; font-size: var(--step-1); line-height: 1.35; }
+  .contact-alt { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.5rem; font-weight: 600; }
+  .form { grid-column: 7 / span 6; display: grid; gap: 1.25rem; background: var(--paper); color: var(--ink); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 2rem 2rem 2rem 0.5rem; }
+  .form :focus-visible { outline-color: var(--klein); }
+  .field { display: grid; gap: 0.4rem; }
+  .field label { font-weight: 650; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 0.85rem 1rem; border: 2px solid var(--line-on-light); border-radius: 0.75rem; background: #fff; min-height: 3rem;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--klein); outline: none; box-shadow: 0 0 0 3px rgb(27 43 214 / 0.25); }
+  .field [aria-invalid='true'] { border-color: #b42318; }
+  .opt { font-weight: 400; opacity: 0.7; }
+  .err { color: #b42318; font-size: var(--step--1); font-weight: 600; }
+  .hp { position: absolute; left: -9999px; }
+  .form .btn-primary { justify-self: start; box-shadow: inset 0 0 0 2px var(--ink); }
+  .form-status { font-weight: 650; }
+  .form-preview-note { margin: 0; padding: 0.7rem 0.9rem; border-radius: 0.75rem; background: #fff3c4; color: var(--ink); font-size: var(--step--1); font-weight: 500; }
+  @media (max-width: 900px) { .contact-copy, .form { grid-column: 1 / -1; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  const check = (id: string, ok: boolean) => {
+    const input = document.getElementById(`f-${id}`) as HTMLInputElement;
+    const err = document.getElementById(`e-${id}`)!;
+    input.setAttribute('aria-invalid', String(!ok));
+    ok ? input.removeAttribute('aria-describedby') : input.setAttribute('aria-describedby', `e-${id}`);
+    err.hidden = ok;
+    return ok;
+  };
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = (document.getElementById('f-name') as HTMLInputElement).value.trim();
+    const email = (document.getElementById('f-email') as HTMLInputElement).value.trim();
+    const okName = check('name', name.length > 1);
+    const okEmail = check('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    if (!okName || !okEmail) {
+      (document.querySelector('[aria-invalid="true"]') as HTMLElement)?.focus();
+      return;
+    }
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true;
+    const first = name.split(' ')[0];
+    if (form.dataset.live !== 'true') {
+      btn.disabled = false;
+      if (status) status.textContent = `Thanks, ${first}. This showcase is not taking messages yet, so nothing was sent and what you typed is still here. Contact details are coming soon.`;
+      return;
+    }
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    let ok = false;
+    try {
+      // Netlify Forms handles this POST once deployed.
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form) as any).toString() });
+      ok = res.ok;
+    } catch {
+      ok = false;
+    }
+    btn.disabled = false;
+    if (ok || local) {
+      form.reset();
+      if (status) status.textContent = ok
+        ? `Thanks, ${first}. Your story is with us; expect a reply within one working day.`
+        : `Thanks, ${first}. This is a local preview, so nothing was sent; on the live site this goes straight to us.`;
+    } else if (status) {
+      status.textContent = form.dataset.email
+        ? `That didn't send, and what you typed is still here. Try again, or email us at ${form.dataset.email}.`
+        : `That didn't send, and what you typed is still here. Please try again.`;
+    }
+  });
+
+  // Pre-fill from a package card or a concept page (?package= / ?from=)
+  const params = new URLSearchParams(location.search);
+  const pkg = params.get('package');
+  const from = params.get('from');
+  const feel = document.getElementById('f-feel') as HTMLTextAreaElement | null;
+  const type = document.getElementById('f-type') as HTMLSelectElement | null;
+  if (pkg && feel && !feel.value) feel.value = `I'm interested in the ${pkg}. `;
+  if (from && feel && !feel.value) {
+    const label = document.querySelector<HTMLElement>(`[data-row-slug="${from}"]`)?.dataset.rowName ?? from.replace(/-/g, ' ');
+    feel.value = `Something with the feel of the ${label} concept. `;
+  }
+  if (pkg && type && /3D/i.test(pkg)) type.value = 'A 3D or immersive experience';
+  if (pkg && type && /audit/i.test(pkg)) type.value = 'A redesign';
+  if (pkg && type && /launch/i.test(pkg)) type.value = 'A landing page for a launch or ads';
+</script>

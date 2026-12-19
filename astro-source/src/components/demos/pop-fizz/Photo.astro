@@ -1,0 +1,32 @@
+---
+// One photo: an AI image if the owner has supplied one of `ai`, else the Unsplash photo `name` from credits.ts.
+// 800w/1600w srcset, real width/height (no layout shift), lazy unless it is the LCP image.
+import { pick } from './images';
+interface Props {
+  name?: string;
+  ai?: string[];
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+  style?: string;
+}
+const { name, ai = [], alt, sizes, eager = false, class: cls, style } = Astro.props;
+const p = pick(ai, sizes, name);
+---
+{p && (
+  <img
+    class={cls}
+    style={style}
+    src={p.src}
+    srcset={p.srcset}
+    sizes={p.sizes}
+    width={p.width}
+    height={p.height}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : undefined}
+    draggable="false"
+  />
+)}

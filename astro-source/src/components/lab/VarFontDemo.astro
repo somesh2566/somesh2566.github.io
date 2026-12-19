@@ -1,0 +1,40 @@
+<div class="vf">
+  <p class="vf-word" aria-hidden="true">Marlow</p>
+  <p class="vf-sub">A fictional knitwear label. Its name is the whole campaign.</p>
+  <div class="vf-controls">
+    <label class="vf-ctl">
+      <span>Width <span class="vf-out-w" aria-hidden="true">88</span></span>
+      <input class="vf-w" aria-label="Width" type="range" min="75" max="100" step="1" value="88" />
+    </label>
+    <label class="vf-ctl">
+      <span>Weight <span class="vf-out-g" aria-hidden="true">560</span></span>
+      <input class="vf-g" aria-label="Weight" type="range" min="200" max="800" step="10" value="560" />
+    </label>
+  </div>
+  <p class="vf-hint">Scroll past it or move your pointer across it. The sliders set it by hand.</p>
+</div>
+
+<style>
+  .vf { container-type: inline-size; display: grid; gap: 1.5rem; }
+  .vf-word {
+    --w: 88; --g: 560;
+    font-size: 28cqi;
+    line-height: 0.82;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'wdth' var(--w), 'wght' var(--g), 'opsz' 96;
+    color: var(--klein);
+    white-space: nowrap;
+    padding-block: 0.06em 0.1em;
+    border-block: 2px solid var(--ink);
+    cursor: ew-resize;
+    user-select: none;
+    touch-action: pan-y;
+  }
+  .vf-sub { font-size: var(--step--1); color: var(--ink-soft); margin-top: -0.75rem; }
+  .vf-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; max-width: 44rem; }
+  .vf-ctl { display: grid; gap: 0.35rem; font-weight: 600; font-size: var(--step--1); }
+  .vf-ctl output { font-variant-numeric: tabular-nums; font-weight: 400; margin-left: 0.3em; }
+  .vf-ctl input { accent-color: var(--klein); width: 100%; min-height: 24px; }
+  .vf-hint { font-size: var(--step--1); color: var(--ink-soft); }
+  @media (max-width: 520px) { .vf-controls { grid-template-columns: 1fr; } }
+</style>

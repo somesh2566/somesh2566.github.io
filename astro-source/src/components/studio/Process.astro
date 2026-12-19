@@ -1,0 +1,48 @@
+---
+// Act 4: how we work. A real sequence, so it is numbered.
+const steps = [
+  { name: 'Listen', time: 'Week 1', body: 'A founder call, a look at your reviews, sales calls and analytics, and an audit of your current site. We leave with the one sentence your site must say.' },
+  { name: 'Find the voice', time: 'Week 1–2', body: 'Two or three live design directions on real preview links, not mood boards. You click through them on your own phone and pick one.' },
+  { name: 'Build', time: 'Weeks 2–6', body: 'Section by section with real copy, a new preview link every Friday and a short video of what changed. Motion and 3D come last, on top of a fast base.' },
+  { name: 'Prove', time: 'Before launch', body: 'Speed, accessibility, SEO and conversion checks, with the scores in writing. If a check fails, we fix it before you see a launch date.' },
+  { name: 'Stay', time: 'Every month', body: 'One experiment, one content update and one report a month. Your site keeps learning from the people who visit it.' },
+];
+---
+
+<section class="process on-light section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 id="process-title">How a story becomes a site</h2>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="step-n" aria-hidden="true">{i + 1}</span>
+          <div class="step-body">
+            <h3>{s.name}</h3>
+            <p class="step-time">{s.time}</p>
+            <p>{s.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process h2 { font-size: var(--step-3); font-stretch: 80%; letter-spacing: -0.025em; max-width: 14ch; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+  .step {
+    display: grid; grid-template-columns: minmax(5rem, 0.6fr) 2fr; gap: 1.5rem;
+    border-top: 2px solid var(--ink); padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .step:last-child { border-bottom: 2px solid var(--ink); }
+  .step-n { font-size: clamp(3.5rem, 2rem + 6vw, 8rem); font-weight: 800; line-height: 0.8; font-stretch: 75%; color: var(--klein); letter-spacing: -0.04em; }
+  .step-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.25rem 2rem; align-items: start; }
+  .step h3 { font-size: var(--step-2); font-stretch: 85%; letter-spacing: -0.03em; }
+  .step-time { color: var(--klein); font-weight: 600; grid-row: 2; }
+  .step-body p:last-child { grid-column: 2; grid-row: 1 / span 2; color: var(--ink-soft); max-width: 48ch; }
+  @media (max-width: 760px) {
+    .step { grid-template-columns: 3.5rem 1fr; }
+    .step-body { grid-template-columns: 1fr; }
+    .step-body p:last-child { grid-column: 1; grid-row: auto; }
+  }
+</style>

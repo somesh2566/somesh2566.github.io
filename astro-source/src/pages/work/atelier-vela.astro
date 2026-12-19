@@ -1,0 +1,129 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import '@fontsource-variable/cormorant-garamond/index.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/jost/index.css';
+import Cover from '../../components/demos/atelier-vela/Cover.astro';
+import Lookbook from '../../components/demos/atelier-vela/Lookbook.astro';
+import Shop from '../../components/demos/atelier-vela/Shop.astro';
+import Issue from '../../components/demos/atelier-vela/Issue.astro';
+import Logo from '../../components/demos/atelier-vela/Logo.astro';
+import { photographers, coverImg, coverSizes } from '../../components/demos/atelier-vela/photos';
+const { cover } = coverImg();
+---
+
+<DemoLayout
+  slug="atelier-vela"
+  title="Atelier Vela - Small runs of coastal clothing"
+  description="Atelier Vela makes small runs of coastal clothing by hand and publishes each collection as an issue of its own magazine. Out now: Issue 07, The Salt Year, six looks, forty of each."
+  themeColor="#1E1B4B"
+>
+  <link slot="head" rel="preload" as="image" imagesrcset={cover.srcset} imagesizes={coverSizes} fetchpriority="high" />
+  <script is:inline slot="head">
+    // Hide the small cover lines only when JS runs and motion is allowed; a failsafe reveals them if the intro never starts.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('av-intro');
+      setTimeout(function () { document.documentElement.classList.remove('av-intro'); }, 2500);
+    }
+  </script>
+  <div class="av">
+    <a class="av-skip" href="#main">Skip to the issue</a>
+    <header class="av-bar">
+      <Logo tag="a" href="#top" label="Atelier Vela, back to the top" class="av-word" />
+      <p class="av-bar-issue">Issue 07 out now</p>
+      <nav aria-label="In this issue">
+        <ul>
+          <li><a href="#contents">Contents</a></li>
+          <li><a href="#lookbook">Lookbook</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#shop" class="av-bag-link">Bag <span data-bag-count>0</span></a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <Cover />
+      <Issue part="front" />
+      <Lookbook />
+      <Issue part="cloth" />
+      <Shop />
+      <Issue part="back" />
+    </main>
+    <footer class="av-foot">
+      <Logo class="av-foot-mast" />
+      <p class="av-foot-line">Small runs of coastal clothing, published as a magazine.</p>
+      <div class="av-foot-cols">
+        <p><strong>Colophon.</strong> Issue 07 was cut and sewn in our studio on the harbour, forty pieces of each look. Set in Cormorant Garamond and Jost. The photographs are credited below.</p>
+        <p>Atelier Vela, 12 Harbour Steps, Porto Vela.<br />Studio open Thursday to Saturday, 11:00 to 18:00.</p>
+        <p>Atelier Vela is a fictional label, made as a concept by Refract.</p>
+      </div>
+      <p class="av-credit">Photos: {photographers()} on Unsplash. <a href="/credits">Full credits</a></p>
+    </footer>
+  </div>
+</DemoLayout>
+
+<style>
+  :global(html:has(.av)) { background: #1E1B4B; }
+  :global(body:has(.av)) { margin: 0; }
+  /* only the cover art and small lines start hidden; the masthead, title and CTA (LCP text) are always visible */
+  /* only the small lines start hidden; the logo, line, CTA and cover photograph (LCP) are painted at once */
+  :global(html.av-intro .av-cover [data-intro]) { opacity: 0; }
+  .av {
+    --indigo: #1E1B4B;
+    --dusk: #2E2A6B;
+    --deep: #15123A;
+    --ivory: #F5EFE6;
+    --coral: #F59E8B;
+    --mist: #B8B2E0;
+    --paper: #EFE7DA;
+    --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost Variable', 'Jost', 'Century Gothic', sans-serif;
+    --gut: clamp(1.1rem, 4vw, 3.5rem);
+    background: var(--indigo);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-weight: 380;
+    overflow-x: clip;
+  }
+  :global(:where(.av a)) { color: inherit; }
+  .av :global(:focus-visible) { outline: 2px solid var(--coral); outline-offset: 3px; }
+  .av :global(.sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .av-skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--coral); color: var(--indigo); padding: 0.6rem 1rem; }
+  .av-skip:focus { top: 1rem; }
+  main:focus { outline: none; }
+
+  .av-bar {
+    display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap;
+    padding: 0.9rem var(--gut);
+    border-bottom: 1px solid rgb(245 239 230 / 0.16);
+    font-size: 0.9rem;
+  }
+  .av-bar :global(.av-word) { font-size: 1.5rem; min-height: 44px; align-items: center; }
+  .av-bar-issue { margin: 0; color: var(--mist); }
+  .av-bar nav { margin-left: auto; }
+  .av-bar ul { display: flex; gap: 0.25rem 1.4rem; list-style: none; margin: 0; padding: 0; }
+  .av-bar a:not(.av-word) { text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; gap: 0.35rem; }
+  .av-bar a:not(.av-word):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .av-bag-link span { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--coral); color: var(--indigo); font-size: 0.8rem; font-weight: 600; }
+  @media (max-width: 720px) {
+    .av-bar { gap: 0.4rem 1rem; padding-block: 0.7rem; }
+    .av-bar-issue { display: none; }
+    .av-bar ul li:nth-child(-n + 2) { display: none; }
+  }
+
+  .av-foot { padding: clamp(4rem, 10vw, 8rem) var(--gut) 3rem; background: var(--deep); }
+  .av-foot :global(.av-foot-mast) { margin: 0; font-weight: 400; font-size: clamp(3.2rem, 11vw, 11rem); letter-spacing: -0.02em; color: var(--ivory); }
+  .av-foot-line { margin: 1.2rem 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2vw, 1.8rem); color: var(--mist); }
+  .av-foot-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(245 239 230 / 0.2); color: var(--mist); font-size: 0.95rem; max-width: 1400px; }
+  .av-foot-cols p { margin: 0; max-width: 42ch; }
+  .av-foot-cols strong { color: var(--ivory); font-weight: 500; }
+  /* photo credit: one small line; mist on deep is about 9:1 */
+  .av-credit { margin: 1.5rem 0 0; font-size: 0.6875rem; font-weight: 400; line-height: 24px; color: var(--mist); }
+  .av-credit a { display: inline-block; padding: 0.25rem 0; line-height: 16px; min-height: 24px; box-sizing: border-box; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .av-foot-cols { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import '../../components/demos/atelier-vela/main';
+</script>

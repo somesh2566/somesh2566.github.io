@@ -1,0 +1,68 @@
+# Stack decisions and scaffolding (verified Dec 2026)
+
+## Decision table
+
+| Situation | Framework | Why |
+| --- | --- | --- |
+| Marketing site, portfolio, landing page, blog, docs | **Astro 6** | Zero JS by default, islands only where needed, best Core Web Vitals |
+| E-commerce (custom), logged-in areas, dashboards, apps | **Next.js 16** (App Router, RSC, Cache Components) | Server components, caching, ecosystem |
+| Shopify store | Shopify theme (Liquid, Online Store 2.0) or **Hydrogen** for headless | Merchant can self-manage; use shopify-ai-toolkit skills |
+| Client must edit visually themselves, no dev retainer | Webflow / Framer (design there) | Hand-coded is wrong when the client needs no-code editing |
+| Single quick prototype / artifact / one-pager demo | Plain HTML + CSS + a little JS, or `web-artifacts-builder` | Fastest to share |
+| Existing repo | **Keep its stack** | Never migrate frameworks unasked |
+
+Styling: Tailwind CSS v4 + CSS custom properties as tokens (default), or CSS modules for heavy art direction.
+Components: shadcn/ui (copy-in, owned) on React; native HTML + small islands on Astro.
+Motion: GSAP + ScrollTrigger + Lenis (see motion.md). React UI micro-interactions: Motion (`motion/react`).
+3D: Three.js r18x; React Three Fiber v9 + drei inside React; plain Three.js inside Astro islands (see 3d-webgl.md).
+CMS: Sanity (structured, great DX) or Payload (self-hosted, Next-native); Shopify for commerce; markdown/MDX content collections for small sites.
+Forms: Netlify Forms, Formspree, or a server action -> email (Resend) / Supabase table. Always spam protection (honeypot or Cloudflare Turnstile).
+Hosting: Vercel (Next), Netlify or Cloudflare Pages/Workers (Astro, static). Cloudflare owns Astro since Jan 2026.
+Analytics: Plausible or GA4 + Microsoft Clarity (free heatmaps/recordings); PostHog or GrowthBook for A/B tests.
+
+## Scaffolding commands (pnpm is installed globally; npm also fine)
+
+```bash
+# Astro + Tailwind
+pnpm create astro@latest my-site -- --template minimal --install --git
+cd my-site && pnpm astro add tailwind sitemap
+# add React islands only if needed (for R3F / Motion):
+pnpm astro add react
+
+# Next.js
+pnpm create next-app@latest my-app --ts --tailwind --eslint --app --src-dir --import-alias "@/*"
+cd my-app && pnpm dlx shadcn@latest init
+
+# Motion & scroll
+pnpm add gsap lenis            # GSAP incl. SplitText, ScrollTrigger etc. is free
+pnpm add motion                # React only, import from "motion/react"
+
+# 3D
+pnpm add three @react-three/fiber @react-three/drei @react-three/postprocessing   # React
+pnpm add three                                                                    # vanilla / Astro
+pnpm add @react-three/rapier                                                       # physics, optional
+pnpm add @sparkjsdev/spark                                                         # Gaussian splats, optional
+
+# Fonts (self-hosted)
+pnpm add @fontsource-variable/<font-name>   # or download WOFF2 from Fontshare / Google Fonts into /public/fonts
+
+# Sanity
+pnpm create sanity@latest -- --template clean --create-project "Site" --dataset production
+```
+
+Global CLIs available on this machine: `pnpm`, `vercel`, `lighthouse`, `gltf-transform`, `serve`.
+Use `npx netlify-cli` for Netlify, `npx gltfjsx` for R3F model components.
+
+## Project skeleton
+
+```text
+CLAUDE.md          design direction + rules (from templates/PROJECT-CLAUDE.md)
+BRIEF.md           goals, KPI, audience, sitemap
+AUDIT.md           baseline of the old site (redesigns)
+DESIGN.md          tokens, type scale, components, motion rules (extract once direction is approved)
+src/components/    sections/, ui/, three/ (3D isolated + lazy-loaded)
+src/styles/        tokens.css, global.css
+public/models/     optimised .glb only
+public/fonts/      woff2 only
+tests/visual/      Playwright screenshot specs
+```

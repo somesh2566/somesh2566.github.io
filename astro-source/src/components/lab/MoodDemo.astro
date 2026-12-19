@@ -1,0 +1,434 @@
+---
+// Stage for the "mood-match" exhibit: a miniature Vessel shop page that restyles itself around the scent that fits
+// what the visitor types. The sentence model loads only on a click; see mood.ts and mood/worker.ts.
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/dm-serif-display/latin-400.css';
+import '@fontsource/dm-serif-display/latin-400-italic.css';
+import '@fontsource/italiana/latin-400.css';
+import '@fontsource-variable/jost/wght.css';
+import '@fontsource-variable/syne/wght.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/archivo/wght.css';
+import { MOOD_SCENTS, MOOD_CHIPS } from './mood/scents';
+import { photo } from '../../config/credits';
+import sizes from './mood/sizes.json';
+
+const s = MOOD_SCENTS[0];
+const p = photo(s.photo.concept, s.photo.name);
+const vars = [
+  `--mood-bg:${s.palette.bg}`,
+  `--mood-surface:${s.palette.surface}`,
+  `--mood-ink:${s.palette.ink}`,
+  `--mood-accent:${s.palette.accent}`,
+  `--mood-liquid:${s.palette.liquid}`,
+  `--mood-display:${s.fonts.display}`,
+  `--mood-body:${s.fonts.body}`,
+  `--mood-dw:${s.fonts.displayWeight}`,
+  `--mood-ds:${s.fonts.displayStyle}`,
+  `--mood-track:${s.fonts.tracking}em`,
+  `--mood-scale:${s.fonts.scale}`,
+  `--mood-line:${s.fonts.line}`,
+  `--mood-ls:${s.fonts.lineStyle}`,
+  `--mood-lw:${s.fonts.lineWeight}`,
+  `--mood-pos:${s.photo.position}`,
+].join(';');
+// What the click downloads (model + runtime, uncompressed). mood.ts picks the figure for the runtime the device gets.
+const mb = (n: number) => Math.round(n / 1e6);
+const sizeWasm = mb(sizes.model.raw + sizes.runtime.wasm.raw);
+const sizeGpu = mb(sizes.model.raw + sizes.runtime.webgpu.raw);
+---
+
+<div class="mood" data-mood data-scent={s.id} data-size-wasm={sizeWasm} data-size-gpu={sizeGpu} style={vars}>
+  <div class="shop">
+    <header class="bar" aria-hidden="true">
+      <span class="logo">Vessel</span>
+      <span class="nav"><span>Scents</span><span>Bottles</span><span>Studio</span></span>
+      <span class="bag-count">Bag <span data-bag-count>0</span></span>
+    </header>
+
+    <form class="ask" role="search" aria-label="Find a scent by describing it" data-ask novalidate>
+      <div class="ask-top">
+        <label class="ask-label" for="mood-q">Describe what you are after</label>
+        <p class="fine" id="mood-privacy">Runs on your device. Nothing you type is sent anywhere.</p>
+      </div>
+      <div class="ask-row">
+        <input
+          id="mood-q"
+          class="ask-input"
+          name="q"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          maxlength="140"
+          enterkeyhint="search"
+          placeholder="Something for a rainy Sunday with a book"
+          aria-describedby="mood-privacy mood-status"
+          data-q
+        />
+        <button type="submit" class="go" data-go>
+          <span data-go-label>Find my scent</span>{' '}
+          <span class="go-size" data-go-size>(loads {sizeWasm} MB once)</span>
+        </button>
+      </div>
+      <div class="ask-foot">
+        <div class="chips" role="group" aria-label="Try one of these">
+          {MOOD_CHIPS.map((c) => <button type="button" class="chip" aria-pressed="false" data-chip={c}>{c}</button>)}
+        </div>
+        <p class="fine status" id="mood-status" data-status></p>
+      </div>
+      <div class="progress" data-progress hidden>
+        <div class="progress-track" role="progressbar" aria-label="Loading the model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar>
+          <span class="progress-fill" data-progress-fill></span>
+        </div>
+      </div>
+    </form>
+
+    <div class="body">
+      <figure class="pic">
+        <img
+          class="pic-img is-front"
+          data-pic
+          src={p.src800}
+          srcset={`${p.src800} 800w, ${p.src1600} 1600w`}
+          sizes="(min-width: 900px) 42vw, 100vw"
+          width={p.width}
+          height={p.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img class="pic-img" data-pic alt="" width="1600" height="1067" decoding="async" hidden />
+        <figcaption class="credit" data-credit>Photo: {p.author}, Unsplash</figcaption>
+      </figure>
+
+      <article class="product" aria-labelledby="mood-name">
+        <p class="eyebrow" data-swap>
+          <span data-no>No. {s.no}</span><span aria-hidden="true"> · </span><span data-family>{s.family}</span><span aria-hidden="true"> · </span><span>Eau de parfum</span>
+        </p>
+        <h3 class="pname" id="mood-name">
+          <span class="visually-hidden" data-name-sr>{s.name}</span>
+          <span class="pname-split" aria-hidden="true" data-name>{s.name}</span>
+        </h3>
+        <p class="pline" data-swap data-line>{s.line}</p>
+
+        <div class="pgrid">
+          <div class="plinth" aria-hidden="true">
+            <svg class="bottle" viewBox="0 0 200 300" focusable="false">
+              <defs>
+                <clipPath id="mood-body-clip">
+                  <path d="M72 92 C44 112 30 160 34 208 C38 256 66 288 100 288 C134 288 162 256 166 208 C170 160 156 112 128 92 Z" />
+                </clipPath>
+                <linearGradient id="mood-brass" x1="0" x2="1">
+                  <stop offset="0" stop-color="#7a5a1c" />
+                  <stop offset="0.35" stop-color="#e7c46a" />
+                  <stop offset="0.6" stop-color="#b8892e" />
+                  <stop offset="1" stop-color="#5e4413" />
+                </linearGradient>
+                <linearGradient id="mood-glass" x1="0" x2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.55" />
+                  <stop offset="0.25" stop-color="#fff" stop-opacity="0.08" />
+                  <stop offset="0.8" stop-color="#fff" stop-opacity="0" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0.35" />
+                </linearGradient>
+                <linearGradient id="mood-shade" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#000" stop-opacity="0" />
+                  <stop offset="1" stop-color="#000" stop-opacity="0.28" />
+                </linearGradient>
+              </defs>
+              <ellipse class="b-shadow" cx="100" cy="290" rx="70" ry="7" />
+              <rect x="70" y="14" width="60" height="64" rx="4" fill="url(#mood-brass)" />
+              <rect x="70" y="14" width="60" height="64" rx="4" fill="url(#mood-shade)" />
+              <rect x="80" y="78" width="40" height="14" rx="2" class="b-collar" />
+              <g clip-path="url(#mood-body-clip)">
+                <rect x="0" y="80" width="200" height="220" class="b-glass" />
+                <rect x="0" y="126" width="200" height="180" class="b-liquid" />
+                <rect x="0" y="126" width="200" height="180" fill="url(#mood-shade)" />
+                <path class="b-flutes" d="M52 90 C44 160 44 230 56 290 M68 90 C62 160 62 230 70 290 M84 90 C80 160 80 230 86 290 M100 90 V290 M116 90 C120 160 120 230 114 290 M132 90 C138 160 138 230 130 290 M148 90 C156 160 156 230 144 290" />
+                <rect x="0" y="80" width="200" height="220" fill="url(#mood-glass)" />
+                <path class="b-hi" d="M54 120 C46 160 46 210 56 250" />
+              </g>
+              <path class="b-edge" d="M72 92 C44 112 30 160 34 208 C38 256 66 288 100 288 C134 288 162 256 166 208 C170 160 156 112 128 92 Z" />
+              <rect x="70" y="170" width="60" height="34" rx="1.5" class="b-label" />
+              <text x="100" y="190" text-anchor="middle" class="b-label-text" data-label>{s.name}</text>
+              <text x="100" y="199" text-anchor="middle" class="b-label-small">Eau de parfum 50 ml</text>
+            </svg>
+          </div>
+
+          <div class="pinfo" data-swap>
+            <p class="pdesc" data-desc>{s.description}</p>
+            <dl class="notes">
+              <div><dt>Top</dt><dd data-top>{s.notes.top}</dd></div>
+              <div><dt>Heart</dt><dd data-heart>{s.notes.heart}</dd></div>
+              <div><dt>Base</dt><dd data-base>{s.notes.base}</dd></div>
+            </dl>
+            <div class="buy">
+              <p class="price"><span data-price>€{s.price}</span> <span class="ml">{s.ml} ml</span></p>
+              <button type="button" class="bag-btn" data-bag>Add to bag</button>
+            </div>
+            <p class="bag-note" data-bag-note aria-live="polite"></p>
+          </div>
+        </div>
+
+      </article>
+      <aside class="why" aria-label="Why this scent" data-why hidden>
+        <p class="why-line" data-why-line></p>
+        <div class="also" role="group" aria-label="Also close">
+          <span class="also-label">Also close</span>
+          <button type="button" class="alt" data-alt></button>
+          <button type="button" class="alt" data-alt></button>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-live></p>
+  <p class="nojs-cap">
+    Vessel’s scent finder: a shopper types a feeling, and the page restyles around the scent that fits. Turn on
+    JavaScript to try it.
+  </p>
+</div>
+
+<style>
+  @property --mood-bg { syntax: '<color>'; inherits: true; initial-value: #dfe4e5; }
+  @property --mood-surface { syntax: '<color>'; inherits: true; initial-value: #cbd4d6; }
+  @property --mood-ink { syntax: '<color>'; inherits: true; initial-value: #17252c; }
+  @property --mood-accent { syntax: '<color>'; inherits: true; initial-value: #4c6a77; }
+  @property --mood-liquid { syntax: '<color>'; inherits: true; initial-value: #9fb7bf; }
+
+  .mood {
+    --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+    --line: color-mix(in oklab, var(--mood-ink) 18%, transparent);
+    --soft: color-mix(in oklab, var(--mood-ink) 74%, var(--mood-bg));
+    position: relative;
+    container: mood / inline-size;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background: var(--mood-bg);
+    color: var(--mood-ink);
+    font-family: var(--mood-body);
+    transition: --mood-bg 0.9s var(--ease), --mood-surface 0.9s var(--ease), --mood-ink 0.9s var(--ease),
+      --mood-accent 0.9s var(--ease), --mood-liquid 1.1s var(--ease);
+  }
+  .mood.is-instant { transition: none; }
+  .shop { display: flex; flex-direction: column; aspect-ratio: 3 / 2; }
+
+  /* Header */
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.95rem clamp(1rem, 2.4cqi, 2rem);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .logo { font-family: var(--mood-display); font-weight: var(--mood-dw); font-style: var(--mood-ds); font-size: 1.35rem; letter-spacing: 0.02em; text-transform: none; line-height: 1; }
+  .nav { display: flex; gap: 1.6rem; }
+  .bag-count { justify-self: end; }
+
+  /* Search band */
+  .ask {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    padding: 1rem clamp(1rem, 2.4cqi, 2rem) 1.05rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .ask-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
+  .ask-label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+  .ask-row { display: flex; gap: 0.75rem; align-items: stretch; }
+  .ask-input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-family: var(--mood-display);
+    font-style: var(--mood-ds);
+    font-weight: var(--mood-dw);
+    font-size: clamp(1.2rem, 2.3cqi, 1.65rem);
+    color: var(--mood-ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid var(--mood-ink);
+    border-radius: 0;
+    padding: 0.35rem 0.1rem 0.4rem;
+  }
+  .ask-input::placeholder { color: var(--mood-ink); opacity: 0.5; }
+  .go, .bag-btn {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1.25rem;
+    min-height: 2.75rem;
+    background: var(--mood-ink);
+    color: var(--mood-bg);
+    white-space: nowrap;
+    transition: transform 0.25s var(--ease), opacity 0.25s;
+  }
+  .go:hover, .bag-btn:hover { transform: translateY(-1px); }
+  .go[aria-disabled='true'] { cursor: progress; opacity: 0.8; transform: none; }
+  .go-size { font-weight: 400; opacity: 0.85; }
+  .ask-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip, .alt {
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--mood-ink);
+    background: transparent;
+    border: 1px solid color-mix(in oklab, var(--mood-ink) 38%, transparent);
+    border-radius: 999px;
+    padding: 0.38rem 0.85rem;
+    min-height: 2rem;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .chip:hover, .alt:hover, .chip[aria-pressed='true'] { background: var(--mood-ink); color: var(--mood-bg); border-color: var(--mood-ink); }
+  .fine { font-size: 0.8rem; color: var(--soft); }
+  .status { text-align: right; margin-left: auto; }
+  .status:empty { display: none; }
+  .progress { position: absolute; left: 0; right: 0; bottom: -1px; }
+  .progress[hidden] { display: none; }
+  .progress-track { height: 3px; }
+  .progress-fill { display: block; height: 100%; width: 100%; background: var(--mood-accent); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 0.2s linear; }
+
+  /* Product */
+  .body { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .pic { grid-area: 1 / 1; position: relative; margin: 0; overflow: hidden; background: var(--mood-surface); }
+  .pic-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--mood-pos); }
+  .pic-img.is-front { z-index: 1; }
+  .pic-img.is-entering { z-index: 2; }
+  .credit {
+    position: absolute; z-index: 3; right: 0.7rem; top: 0.7rem;
+    padding: 0.2rem 0.5rem; border-radius: 999px; background: rgb(0 0 0 / 0.62);
+    font-size: 0.7rem; color: #fff; letter-spacing: 0.02em;
+  }
+
+  .product {
+    grid-area: 1 / 2;
+    container: product / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: clamp(1.1rem, 2.4cqi, 2.2rem) clamp(1rem, 3cqi, 2.6rem) clamp(1rem, 2cqi, 1.6rem);
+    min-width: 0;
+  }
+  .eyebrow { font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+  .pname {
+    margin: 0;
+    font-family: var(--mood-display);
+    font-weight: var(--mood-dw);
+    font-style: var(--mood-ds);
+    letter-spacing: var(--mood-track);
+    font-size: calc(min(14cqi, 7.2rem) * var(--mood-scale));
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+  .mood[data-upper] .pname { text-transform: uppercase; }
+  .pname-split :global(.w) { display: inline-block; overflow: hidden; padding: 0.06em 0.14em 0.16em; margin: -0.06em -0.14em -0.16em; vertical-align: top; }
+  .pname-split :global(.c) { display: inline-block; }
+  .pline { font-family: var(--mood-line); font-style: var(--mood-ls); font-weight: var(--mood-lw); font-size: clamp(1.05rem, 2.6cqi, 1.32rem); line-height: 1.3; max-width: 40ch; text-wrap: pretty; }
+
+  .pgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1rem, 3cqi, 2rem); align-items: stretch; margin-top: auto; }
+  .plinth { position: relative; display: grid; place-items: end center; background: var(--mood-surface); border-radius: 0.25rem; padding: 1rem 0.5rem 0.75rem; min-height: 12rem; }
+  .bottle { width: min(100%, 10.5rem); height: auto; overflow: visible; }
+  .b-shadow { fill: var(--mood-ink); opacity: 0.2; }
+  .b-collar { fill: color-mix(in oklab, var(--mood-liquid) 40%, #fff); }
+  .b-glass { fill: color-mix(in oklab, var(--mood-liquid) 25%, #fff); opacity: 0.9; }
+  .b-liquid { fill: var(--mood-liquid); }
+  .b-flutes { fill: none; stroke: #fff; stroke-opacity: 0.35; stroke-width: 2; }
+  .b-hi { fill: none; stroke: #fff; stroke-opacity: 0.8; stroke-width: 4; stroke-linecap: round; }
+  .b-edge { fill: none; stroke: color-mix(in oklab, var(--mood-ink) 30%, transparent); stroke-width: 1; }
+  .b-label { fill: #fbf8f1; }
+  .b-label-text { font-family: var(--mood-display); font-style: var(--mood-ds); font-size: 10.5px; fill: #1d1a16; }
+  .b-label-small { font-family: var(--mood-body); font-size: 4px; letter-spacing: 0.06em; fill: #1d1a16; opacity: 0.7; }
+
+  .pinfo { display: grid; gap: 0.85rem; align-content: end; }
+  .pdesc { font-size: 0.92rem; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+  .notes { margin: 0; display: grid; }
+  .notes div { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.75rem; padding: 0.42rem 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
+  .notes div:last-child { border-bottom: 1px solid var(--line); }
+  .notes dt { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); padding-top: 0.15rem; }
+  .notes dd { margin: 0; }
+  .buy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .price { font-family: var(--mood-display); font-style: var(--mood-ds); font-weight: var(--mood-dw); font-size: 1.6rem; line-height: 1; }
+  .ml { font-family: var(--mood-body); font-style: normal; font-weight: 400; font-size: 0.85rem; color: var(--soft); margin-left: 0.3rem; }
+  .bag-btn { background: var(--mood-ink); color: var(--mood-bg); padding: 0.8rem 1.6rem; }
+  .bag-note { font-size: 0.8rem; color: var(--soft); margin-top: -0.4rem; }
+  .bag-note:empty { display: none; }
+
+  /* "Why this one" sits on the photo like a caption, so the page keeps its 3:2 shape */
+  .why {
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: 4;
+    display: grid;
+    gap: 0.55rem;
+    margin: clamp(0.75rem, 1.6cqi, 1.25rem);
+    padding: 0.85rem 1rem 0.9rem;
+    border-radius: 0.25rem;
+    background: var(--mood-bg);
+    color: var(--mood-ink);
+    box-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.5);
+  }
+  .why[hidden] { display: none; }
+  .why-line { font-size: 0.88rem; line-height: 1.45; }
+  .why-line :global(q) { font-family: var(--mood-line); font-style: var(--mood-ls); font-weight: var(--mood-lw); font-size: 1.05em; }
+  .why-line :global(strong) { font-weight: 600; }
+  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .also-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-right: 0.3rem; }
+
+  /* Focus: drawn in the scent's own ink so it shows on every palette */
+  .mood :is(button, input):focus-visible { outline: 2.5px solid var(--mood-ink); outline-offset: 3px; }
+  .ask-input:focus-visible { outline-offset: 4px; border-radius: 2px; }
+
+  /* Without JavaScript: a still of the page plus a caption, no dead controls */
+  .nojs-cap { display: none; }
+  :global(html:not(.lab-js)) .ask,
+  :global(html:not(.lab-js)) .bag-btn { display: none; }
+  :global(html:not(.lab-js)) .nojs-cap {
+    display: block;
+    padding: 0.9rem clamp(1rem, 2.4cqi, 2rem);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Mid widths: drop the long description so the page keeps its shape */
+  @container mood (max-width: 900px) {
+    .pdesc { display: none; }
+  }
+  @container mood (max-width: 760px) {
+    .shop { aspect-ratio: auto; }
+    .nav { display: none; }
+    .bar { grid-template-columns: 1fr auto; }
+    .body { grid-template-columns: 1fr; }
+    .pic, .product, .why { grid-area: auto; }
+    .status { text-align: left; margin-left: 0; }
+    .why { margin: 0 clamp(1rem, 3cqi, 2.6rem) 1.25rem; padding: 0.9rem 0 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+    .pic { aspect-ratio: 16 / 10; }
+    .ask-row { flex-direction: column; }
+    .go { white-space: normal; text-align: center; }
+    .pgrid { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); margin-top: 0.4rem; }
+    .plinth { min-height: 10rem; }
+  }
+  @container mood (max-width: 460px) {
+    .pgrid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 0.9rem; }
+    .plinth { min-height: 0; padding: 0.75rem 0.4rem 0.5rem; place-items: center; }
+    .notes div { grid-template-columns: 1fr; gap: 0.1rem; padding: 0.4rem 0; font-size: 0.86rem; }
+    .buy { gap: 0.6rem; }
+    .bag-btn { padding: 0.7rem 1.2rem; }
+    .chip { font-size: 0.8rem; padding: 0.32rem 0.7rem; }
+    .ask-foot { display: grid; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mood, .progress-fill, .go, .bag-btn, .chip, .alt { transition: none; }
+  }
+</style>

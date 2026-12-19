@@ -1,0 +1,15 @@
+<div class="sp">
+  <p class="sp-head">Every line arrives on cue, word by word, like the first page of a story.</p>
+  <button type="button" class="sp-replay">Play it again</button>
+</div>
+
+<style>
+  .sp { display: grid; gap: 1.5rem; justify-items: start; }
+  .sp-head { font-size: var(--step-2); font-weight: 720; font-stretch: 82%; line-height: 1; letter-spacing: -0.025em; max-width: 16ch; text-wrap: balance; font-variation-settings: 'opsz' 96; }
+  .sp-replay {
+    min-height: 2.75rem; padding: 0.5rem 1.2rem; border-radius: 999px; border: 2px solid currentColor;
+    background: transparent; font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+  }
+  .sp-replay:hover { background: var(--paper); color: var(--deep); }
+  .sp-replay[hidden] { display: none; }
+</style>

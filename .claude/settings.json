@@ -1,0 +1,68 @@
+{
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "figma@claude-plugins-official": true,
+    "vercel@claude-plugins-official": false,
+    "netlify-skills@claude-plugins-official": true,
+    "sanity@claude-plugins-official": true,
+    "supabase@claude-plugins-official": true,
+    "shopify-ai-toolkit@claude-plugins-official": true,
+    "modern-web-guidance@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "stripe@claude-plugins-official": false,
+    "cloudflare@claude-plugins-official": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "taste-skill@taste-skill": true,
+    "ui-design@claude-code-workflows": true,
+    "brand-landingpage@claude-code-workflows": true,
+    "accessibility-compliance@claude-code-workflows": true,
+    "seo-technical-optimization@claude-code-workflows": true,
+    "seo-content-creation@claude-code-workflows": true,
+    "application-performance@claude-code-workflows": true,
+    "javascript-typescript@claude-code-workflows": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      }
+    },
+    "claude-code-workflows": {
+      "source": {
+        "source": "github",
+        "repo": "wshobson/agents"
+      }
+    }
+  },
+  "env": {
+    "OPT_OUT_INSTRUMENTATION": "true"
+  }
+}

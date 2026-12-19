@@ -1,0 +1,87 @@
+---
+// A street of buildings drawn twice in the same coordinates: the finished night view and the architect's drawing.
+const W = 1200, H = 640, GROUND = 560;
+const bld = [
+  { x: 20, w: 150, h: 260 }, { x: 180, w: 110, h: 380 }, { x: 300, w: 190, h: 300 },
+  { x: 500, w: 130, h: 440 }, { x: 640, w: 210, h: 340 }, { x: 860, w: 120, h: 400 },
+  { x: 990, w: 190, h: 280 },
+];
+let seed = 7;
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+const windows = bld.flatMap((b, bi) => {
+  const out: { x: number; y: number; on: boolean }[] = [];
+  const cols = Math.floor((b.w - 24) / 26);
+  const rows = Math.floor((b.h - 50) / 34);
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++)
+      out.push({ x: b.x + 16 + c * 26, y: GROUND - b.h + 30 + r * 34, on: rnd() > 0.62 + (bi % 2) * 0.08 });
+  return out;
+});
+---
+<div class="lens" tabindex="0" role="group" aria-roledescription="lens" aria-label="Lens over a street at night. Use the arrow keys to move the lens and see the architect's drawing underneath." style="--x:62%;--y:46%;">
+  <svg class="layer base" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lens-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#060b40" />
+        <stop offset="1" stop-color="#1b2bd6" />
+      </linearGradient>
+    </defs>
+    <rect width={W} height={H} fill="url(#lens-sky)" />
+    <circle cx="1040" cy="110" r="46" fill="#eef0f4" />
+    {bld.map((b, i) => <rect x={b.x} y={GROUND - b.h} width={b.w} height={b.h} fill={i % 2 ? '#0b1366' : '#10134a'} />)}
+    {windows.map((w) => <rect x={w.x} y={w.y} width="14" height="20" fill={w.on ? '#ffd23f' : '#1b2bd6'} opacity={w.on ? 1 : 0.55} />)}
+    <rect y={GROUND} width={W} height={H - GROUND} fill="#060b40" />
+  </svg>
+  <svg class="layer reveal" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="lens-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" fill="none" stroke="#1b2bd6" stroke-opacity="0.18" />
+      </pattern>
+      <pattern id="lens-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0V10" stroke="#1b2bd6" stroke-opacity="0.35" />
+      </pattern>
+    </defs>
+    <rect width={W} height={H} fill="#eef0f4" />
+    <rect width={W} height={H} fill="url(#lens-grid)" />
+    {bld.map((b, i) => (
+      <g>
+        <rect x={b.x} y={GROUND - b.h} width={b.w} height={b.h} fill={i === 3 ? 'url(#lens-hatch)' : 'none'} stroke="#10134a" stroke-width="2" />
+        <path d={`M${b.x} ${GROUND - b.h - 18}h${b.w}M${b.x} ${GROUND - b.h - 24}v12M${b.x + b.w} ${GROUND - b.h - 24}v12`} stroke="#1b2bd6" stroke-width="1.5" />
+        <text x={b.x + b.w / 2} y={GROUND - b.h - 26} text-anchor="middle" font-size="15" fill="#1b2bd6" font-family="Bricolage Grotesque Variable, sans-serif">{(b.h / 20).toFixed(1)} m</text>
+      </g>
+    ))}
+    {windows.map((w) => <rect x={w.x} y={w.y} width="14" height="20" fill="none" stroke="#1b2bd6" stroke-opacity="0.7" />)}
+    <path d={`M0 ${GROUND}H${W}`} stroke="#10134a" stroke-width="3" />
+    <text x="40" y="610" font-size="18" fill="#10134a" font-family="Bricolage Grotesque Variable, sans-serif" font-weight="600">Elevation, north street. Scale 1:200</text>
+  </svg>
+  <span class="ring" aria-hidden="true"></span>
+</div>
+
+<style>
+  .lens {
+    --r: clamp(70px, 13vw, 150px);
+    position: relative;
+    aspect-ratio: 15 / 8;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    cursor: none;
+    touch-action: pan-y;
+    background: #060b40;
+  }
+  .lens:focus-visible { outline-offset: 6px; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .reveal {
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(var(--r) - 1.5px), transparent var(--r));
+    mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(var(--r) - 1.5px), transparent var(--r));
+  }
+  .ring {
+    position: absolute;
+    left: var(--x); top: var(--y);
+    width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 2px solid var(--signal);
+    pointer-events: none;
+  }
+  @media (max-width: 600px) { .lens { aspect-ratio: 4 / 3; } }
+</style>

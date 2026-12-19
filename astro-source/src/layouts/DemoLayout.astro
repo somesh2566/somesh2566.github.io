@@ -1,0 +1,145 @@
+---
+// Shell for the ten concept sites. Deliberately neutral: each demo brings its own fonts, colours and CSS.
+// Only shared chrome: a slim "concept bar" linking back to the studio, plus smooth scroll (opt-out with smooth={false}).
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import { demos, studio } from '../config/site';
+
+interface Props {
+  slug: string;
+  title: string; // the demo brand's page title
+  description: string;
+  themeColor?: string;
+  smooth?: boolean;
+  lang?: string;
+}
+const { slug, title, description, themeColor = '#111111', smooth = true, lang = 'en' } = Astro.props;
+const demo = demos.find((d) => d.slug === slug);
+const index = demos.findIndex((d) => d.slug === slug);
+const next = demos[(index + 1) % demos.length];
+const canonical = new URL(Astro.url.pathname, Astro.site ?? studio.url).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${title} | Concept by ${studio.name}`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content={themeColor} />
+    <meta property="og:title" content={`${title} | Concept by ${studio.name}`} />
+    <meta property="og:description" content={description} />
+    <slot name="head" />
+    <style is:global>
+      html { scroll-padding-bottom: 5rem; }
+      .concept-bar {
+        position: fixed; left: 16px; bottom: 14px; z-index: 9999; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s;
+        display: flex; align-items: center; gap: 4px; padding: 4px;
+        background: rgb(16 19 74 / 0.88); color: #eef0f4; border-radius: 999px;
+        font: 500 13px/1 'Bricolage Grotesque Variable', system-ui, sans-serif;
+        backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+        max-width: calc(100vw - 24px);
+      }
+      .concept-bar a { color: inherit; text-decoration: none; padding: 9px 12px; border-radius: 999px; white-space: nowrap; min-height: 32px; display: inline-flex; align-items: center; }
+      .concept-bar a:hover, .concept-bar a:focus-visible { background: #ffd23f; color: #10134a; }
+      .concept-bar a:focus-visible { outline: 2px solid #ffd23f; outline-offset: 2px; }
+      .concept-bar .cb-label { padding: 0 10px; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .concept-bar.is-tucked:not(:focus-within) { transform: translateY(calc(100% + 24px)); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) { .concept-bar { transition: none; } }
+      @media (max-width: 560px) { .concept-bar .cb-label { display: none; } .concept-bar { left: 50%; transform: translateX(-50%); } .concept-bar.is-tucked:not(:focus-within) { transform: translate(-50%, calc(100% + 24px)); } }
+      @media print { .concept-bar { display: none; } }
+      .behind { background: #1b2bd6; color: #eef0f4; font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; padding: clamp(3.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem) 7rem; }
+      .behind-inner { max-width: 1200px; margin-inline: auto; display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+      .behind h2 { grid-column: 1 / -1; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); font-weight: 600; letter-spacing: 0; opacity: 0.8; margin: 0; }
+      .behind-heard { margin: 0; }
+      .behind-heard blockquote { margin: 0; }
+      .behind-heard p { font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3.4rem); line-height: 1.02; font-weight: 700; font-stretch: 82%; letter-spacing: -0.025em; margin: 0; }
+      .behind-heard figcaption { margin-top: 1rem; opacity: 0.75; font-size: 0.95rem; }
+      .behind-steps { margin: 0; display: grid; gap: 1.75rem; }
+      .behind-steps > div { border-top: 1px solid rgb(238 240 244 / 0.25); padding-top: 1rem; display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; }
+      .behind-steps dt { font-weight: 650; color: #ffd23f; }
+      .behind-steps dd { margin: 0; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); line-height: 1.5; }
+      .behind-why { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+      .behind-why strong { display: block; font-weight: 650; }
+      .behind-why span { opacity: 0.85; font-size: 0.95em; }
+      .behind-voice { grid-column: 1 / -1; margin: 0; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 1rem; background: rgb(255 255 255 / 0.08); display: grid; gap: 0.9rem; max-width: 52rem; }
+      .behind-voice blockquote { margin: 0; }
+      .behind-voice p { margin: 0; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.3; font-weight: 500; }
+      .behind-voice figcaption { color: #dfe3ff; font-size: 0.95rem; }
+      .behind-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 0; }
+      .behind-cta a { background: #ffd23f; color: #10134a; font-weight: 700; text-decoration: none; padding: 0.9rem 1.4rem; border-radius: 999px; }
+      .behind-cta a:hover { background: #fff; }
+      .behind-cta a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .behind-cta span { opacity: 0.75; font-size: 0.95rem; }
+      @media (max-width: 760px) { .behind-inner { grid-template-columns: 1fr; } .behind-steps > div { grid-template-columns: 1fr; gap: 0.5rem; } }
+    </style>
+  </head>
+  <body>
+    <slot />
+    {demo && (
+      <aside class="behind" aria-labelledby="behind-title">
+        <div class="behind-inner">
+          <h2 id="behind-title">The story behind {demo.name}</h2>
+          <figure class="behind-heard">
+            <blockquote><p>“{demo.story.heard}”</p></blockquote>
+            <figcaption>What the founder told us, in the brief we imagined for this concept</figcaption>
+          </figure>
+          <dl class="behind-steps">
+            <div><dt>Why they started</dt><dd>{demo.story.motive}</dd></div>
+            <div><dt>What we heard</dt><dd>{demo.story.insight}</dd></div>
+            {demo.story.why.length > 0 && (
+              <div>
+                <dt>Why it looks like this</dt>
+                <dd>
+                  <ul class="behind-why">
+                    {demo.story.why.map((w) => (
+                      <li><strong>{w.thing}</strong> <span>{w.reason}</span></li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+          </dl>
+          <figure class="behind-voice">
+            <blockquote><p>“{demo.story.customer}”</p></blockquote>
+            <figcaption>The review we would design for: an imagined customer, written for this concept</figcaption>
+          </figure>
+          <p class="behind-cta">
+            <a href={`/?from=${demo.slug}#contact`}>Want a site like {demo.name}? Tell us your story</a>
+            <span>{demo.name} is a concept made by {studio.name} to show range; the brand is fictional.</span>
+          </p>
+        </div>
+      </aside>
+    )}
+    <nav class="concept-bar" aria-label="Concept site navigation">
+      <a href="/#range">← {studio.name}</a>
+      <span class="cb-label">Concept {String(index + 1).padStart(2, '0')}/{demos.length}: {demo?.style}</span>
+      <a href={`/work/${next.slug}`}>Next: {next.name}</a>
+    </nav>
+    <script>
+      // Tuck the concept bar away while reading (scrolling down); bring it back on scroll up or near the end
+      const bar = document.querySelector<HTMLElement>('.concept-bar');
+      let lastY = window.scrollY;
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking || !bar) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          const nearEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 400;
+          if (Math.abs(y - lastY) > 6) bar.classList.toggle('is-tucked', y > lastY && y > 200 && !nearEnd);
+          lastY = y;
+          ticking = false;
+        });
+      }, { passive: true });
+    </script>
+    {smooth && (
+      <script>
+        import { initSmoothScroll } from '../scripts/smooth';
+        initSmoothScroll();
+      </script>
+    )}
+  </body>
+</html>

@@ -1,0 +1,514 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import '@fontsource/italiana/400.css';
+import '@fontsource-variable/jost/index.css';
+import DayFrames from '../../components/demos/maison-lumen/DayFrames.astro';
+import BookingForm from '../../components/demos/maison-lumen/BookingForm.astro';
+import Wordmark from '../../components/demos/maison-lumen/Wordmark.astro';
+import { PALETTES, TIMES, paletteStyle, type Time } from '../../components/demos/maison-lumen/palette';
+import { img, photographers } from '../../components/demos/maison-lumen/photos';
+import { aiImg, aiImagesFor } from '../../config/ai-images';
+
+const CONCEPT = 'maison-lumen';
+/** The owner's photograph when it has been supplied, else the best existing Unsplash photo (or nothing). */
+const pick = (ai: string, fallback: string | null, sizes: string, aiAlt: string, fallbackAlt: string) => {
+  const a = aiImg(CONCEPT, ai, sizes);
+  if (a) return { attrs: a, alt: aiAlt, ai: true };
+  return fallback ? { attrs: img(fallback, sizes), alt: fallbackAlt, ai: false } : null;
+};
+
+const chapters: { id: Time; name: string; hour: string; title: string; text: string; label: string }[] = [
+  {
+    id: 'dawn', name: 'Dawn', hour: '06:10', title: 'The house wakes slowly',
+    text: 'Shutters open one at a time. Coffee comes up on a tray, and the sea is still the colour of the sky.',
+    label: 'Dawn: the white house on the cliff with a few windows lit, and a pale sea under light mist.',
+  },
+  {
+    id: 'noon', name: 'Noon', hour: '12:30', title: 'Noon belongs to the water',
+    text: 'The boat leaves for the cove at ten and at four. Below the house, a flat rock, a ladder, and water clear enough to count the stones.',
+    label: 'Noon: a high sun over deep blue water and a small boat in the bay below the house.',
+  },
+  {
+    id: 'dusk', name: 'Dusk', hour: '19:40', title: 'At dusk the terrace goes quiet',
+    text: 'A glass of something cold arrives without being asked for. The boats come in, and the kitchen decides what dinner will be.',
+    label: 'Dusk: the sun sets beside the cliff, the sea turns copper, and lanterns are lit along the terrace.',
+  },
+  {
+    id: 'night', name: 'Night', hour: '23:00', title: 'Then only the sea is talking',
+    text: 'No televisions, no music in the corridors. Linen shutters, a window left open, and fourteen lamps going out one by one.',
+    label: 'Night: a crescent moon over a dark sea, and the fourteen windows of the house glowing.',
+  },
+];
+
+// The four photographs of one composition (the owner's set) when all four are here. Until then, four real photos of
+// the hotel's day stand in, one per hour, so the scroll is photographic either way and nothing is drawn.
+const frameList = TIMES.map((t) => aiImg(CONCEPT, `day-${t}`, '100vw'));
+const matchedDay = frameList.every(Boolean);
+const standIn: Record<Time, { name: string; label: string }> = {
+  dawn: { name: 'room-window-pillows', label: 'Dawn: a long window over a pale morning sea, white cushions along the sill.' },
+  noon: { name: 'terrace-lanterns', label: 'Noon: a white terrace with paper lanterns above a deep blue bay.' },
+  dusk: { name: 'dinner-sunset', label: 'Dusk: the terrace chairs in silhouette as the sun sets over the hills.' },
+  night: { name: 'dinner-string-lights', label: 'Night falling: string lights over the terrace and the last light on the sea.' },
+};
+const frames = matchedDay
+  ? (frameList as NonNullable<(typeof frameList)[number]>[])
+  : TIMES.map((t) => img(standIn[t].name, '100vw'));
+
+const roomSizes = '(max-width: 899px) 92vw, 30vw';
+const rooms = [
+  {
+    name: 'Sea Rooms', facts: 'Eight rooms. 28 m², for two.', price: 'From €420 a night',
+    text: 'A bed that faces an open window, and nothing between you and the sea.',
+    photo: pick('room-sea-room', 'room-window-pillows', roomSizes,
+      'A whitewashed room with a tall arched window open to the sea and a low bed in crumpled white linen.',
+      'A long window over the sea above a low bench piled with white cushions.')!,
+  },
+  {
+    name: 'Terrace Suites', facts: 'Four suites. 46 m², up to three.', price: 'From €640 a night',
+    text: 'Your own stone terrace, a day bed in the shade and an outdoor shower.',
+    photo: pick('room-terrace-suite', 'terrace-sea-tables', roomSizes,
+      'A suite with wide doors folded open onto a stone terrace, two lounge chairs and a lemon tree, the sea beyond.',
+      'A stone terrace with cane chairs under white parasols, the sea behind the rail.')!,
+  },
+  {
+    name: 'The Lantern', facts: 'Two rooms in the old signal tower. 52 m², up to four.', price: 'From €980 a night',
+    text: 'A round window, a brass telescope, and a ladder to the roof for the stars.',
+    photo: pick('room-lantern', 'room-wine-view', roomSizes,
+      'A round whitewashed room at the top of the stone tower, one lamp lit, a deep window over the night sea.',
+      'A bottle of red wine and two glasses on a small table by a window onto the sea.')!,
+  },
+];
+
+const breakfast = pick('breakfast-terrace', 'terrace-lanterns', '(max-width: 899px) 92vw, 54vw',
+  'Breakfast on a stone terrace table above the sea: figs, bread, a coffee pot and orange juice in morning light.',
+  'A white terrace with woven lanterns over the tables and deep blue sea below.')!;
+const cove = pick('boat-cove', null, '(max-width: 899px) 92vw, 36vw',
+  'A small wooden boat tied up in a rocky cove of clear turquoise water, two white towels folded on a flat rock.', '');
+
+const included = [
+  ['Breakfast until noon', 'On your terrace or ours.'],
+  ['The boat to the cove', 'At ten and at four, towels and a parasol already set.'],
+  ['Aperitivo at six', 'A glass on the terrace as the sun goes down.'],
+  ['The ferry transfer', 'We meet every boat.'],
+  ['Late check-out', 'Until three, most days.'],
+  ['One price', 'Tax included. No resort fee.'],
+];
+
+// The one LCP image. Everything else on the page loads lazily.
+const hero = pick('day-noon', 'room-sunset-lamp', '100vw',
+  'Maison Lumen at noon: a long whitewashed house on a rocky cliff above a clear turquoise bay.',
+  'A brass lamp lit on a writing table beside an open window, the sea beyond at sunset.')!;
+const usesAi = aiImagesFor(CONCEPT).length > 0;
+---
+
+<DemoLayout
+  slug="maison-lumen"
+  title="Maison Lumen - Fourteen rooms on a cliff above the sea"
+  description="A fourteen-room hotel on a cliff above the sea. Breakfast until noon, a boat to the cove, dinner from what the boats bring in. Book direct."
+  themeColor="#0b111b"
+>
+  <!-- Marks the page as scripted before first paint: the JS-only layout (booking sheet, clear masthead, set-type
+       date fields) is in place from the first frame, so nothing shifts when the scripts run. -->
+  <script is:inline slot="head">document.documentElement.classList.add('ml-js');</script>
+  <link slot="head" rel="preload" as="image" imagesrcset={hero.attrs.srcset} imagesizes={hero.attrs.sizes} fetchpriority="high" />
+  <div class:list={['ml', { 'ml-photo': !!frames }]} id="top" style={paletteStyle(PALETTES.dawn)} data-ml>
+    <a class="skip" href="#rooms">Skip to the rooms</a>
+
+    <header class="mast" data-mast>
+      <a class="mark" href="#top" aria-label="Maison Lumen, back to the top"><Wordmark size="mast" /></a>
+      <nav class="times" aria-label="Times of day">
+        <ol>
+          {chapters.map((c) => <li><a href={`#${c.id}`} data-nav={c.id}>{c.name}</a></li>)}
+        </ol>
+      </nav>
+      <button class="daynight" type="button" data-daynight aria-label="Jump to night">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <g class="dn-moon"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 0 1 15.5 3.5Z" /></g>
+          <g class="dn-sun"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></g>
+        </svg>
+        <span data-daynight-label>Night</span>
+      </button>
+      <button class="book-toggle" type="button" aria-expanded="false" aria-controls="booking" data-book-toggle>Check availability</button>
+    </header>
+
+    <main id="main">
+      <section class="arrival" aria-labelledby="ml-title" data-arrival>
+        <div class:list={['arrival-ph', { 'is-day': hero.ai }]}>
+          <img {...hero.attrs} alt={hero.alt} loading="eager" fetchpriority="high" class:list={{ 'is-ai': hero.ai }} />
+        </div>
+        <div class="arrival-copy">
+          <Wordmark size="hero" tag="h1" id="ml-title" />
+          <p class="lede">A small hotel of fourteen rooms on a cliff above the sea.</p>
+          <a class="arrival-cta" href="#booking" aria-controls="booking" data-book-toggle>Check availability</a>
+        </div>
+      </section>
+
+      <BookingForm />
+
+      <div class="day" data-day>
+        <div class="scene-live" aria-hidden="true">
+          <DayFrames frames={frames} />
+        </div>
+        {chapters.map((c, i) => (
+          <section
+            class={`chapter ch-${c.id}`}
+            id={c.id}
+            tabindex="-1"
+            data-chapter={c.id}
+            aria-labelledby={`${c.id}-title`}
+            style={`--c-ink:${PALETTES[c.id].ink};--c-sea:${PALETTES[c.id].seaNear}`}
+          >
+            <div class="chapter-scene">
+              <img {...frames[i]} alt={matchedDay ? c.label : standIn[c.id].label} loading="lazy" decoding="async" />
+            </div>
+            <div class="copy">
+              <div class="copy-inner" data-copy>
+                <p class="hour"><span class="visually-hidden">{c.name}, </span><time>{c.hour}</time></p>
+                <h2 id={`${c.id}-title`}>{c.title}</h2>
+                <p class="text">{c.text}</p>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section class="rooms" id="rooms" aria-labelledby="rooms-title" tabindex="-1">
+        <div class="wrap">
+          <h2 id="rooms-title">Fourteen rooms, every one facing the sea</h2>
+          <ul class="room-list">
+            {rooms.map((r) => (
+              <li class="room">
+                <div class="view">
+                  <img {...r.photo.attrs} alt={r.photo.alt} loading="lazy" decoding="async" class:list={{ 'is-ai': r.photo.ai }} />
+                </div>
+                <h3>{r.name}</h3>
+                <p class="room-facts">{r.facts}</p>
+                <p class="room-text">{r.text}</p>
+                <p class="room-price">{r.price}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="table" aria-labelledby="table-title">
+        <div class="wrap table-grid">
+          <figure class="table-ph">
+            <img {...img('dinner-sunset', '(max-width: 899px) 92vw, 42vw')} alt="Wicker armchairs on a stone terrace as the sun goes down behind the headland." loading="lazy" decoding="async" />
+          </figure>
+          <div class="table-copy">
+            <h2 id="table-title">Dinner is whatever the boats bring in</h2>
+            <p>Eight tables on the terrace and no fixed menu. The boats land at five; the slate goes up at six.</p>
+            <p class="menu-label" id="menu-label">One evening last September</p>
+            <ol class="menu" aria-labelledby="menu-label">
+              <li>Raw red prawns, lemon, sea fennel</li>
+              <li>Bread from the wood oven, oil from the valley</li>
+              <li>Whole bream baked in salt</li>
+              <li>Figs from the garden, honey, almond ice</li>
+            </ol>
+            <p class="table-meta">Four courses, €85, from eight. Guests of the house reserve first.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="included" aria-labelledby="included-title">
+        <div class="wrap">
+          <div class:list={['inc-photos', { pair: !!cove }]}>
+            <figure class="inc-a">
+              <img {...breakfast.attrs} alt={breakfast.alt} loading="lazy" decoding="async" class:list={{ 'is-ai': breakfast.ai }} />
+            </figure>
+            {cove && (
+              <figure class="inc-b">
+                <img {...cove.attrs} alt={cove.alt} loading="lazy" decoding="async" />
+              </figure>
+            )}
+          </div>
+          <div class="inc-body">
+            <h2 id="included-title">Included when you book with us</h2>
+            <dl class="inc-list">
+              {included.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+            </dl>
+          </div>
+          <div class="direct">
+            <p>Booking here costs about ten percent less than on the big sites.</p>
+            <a class="direct-cta" href="#booking" aria-controls="booking" data-book-toggle>Check availability</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="arrive" aria-labelledby="arrive-title">
+        <div class="wrap">
+          <h2 id="arrive-title">Getting here takes a while. That is part of it.</h2>
+          <ol class="steps">
+            <li><strong>The ferry</strong><span>Two hours from the mainland port. Sit on the left for the cliffs.</span></li>
+            <li><strong>Our car</strong><span>We meet every boat. Twenty-five minutes along the coast road.</span></li>
+            <li><strong>Forty steps</strong><span>From the road down to the door. Your bags take the lift.</span></li>
+          </ol>
+          <p class="season">Open from April to October. In winter the house rests.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <Wordmark size="foot" tag="p" />
+        <div>
+          <p>On the cliff road, above the cove.<br />Open April to October.</p>
+          <p><a href="mailto:stay@maisonlumen.example">stay@maisonlumen.example</a></p>
+        </div>
+        <p class="foot-note">Maison Lumen is a fictional hotel, imagined as a concept by Refract. No rooms are booked through this page.</p>
+        <p class="credit">Photos: {photographers()} on Unsplash{usesAi ? ', and images generated with AI' : ''}. <a href="/credits">Credits</a></p>
+      </div>
+    </footer>
+  </div>
+</DemoLayout>
+
+<style is:global>
+  body:has(.ml) { background: #ebe7e0; margin: 0; }
+</style>
+
+<style>
+  .ml {
+    --stone: #ebe7e0;
+    --paper: #f7f4ef;
+    --ink-l: #23211e;
+    --muted: #5f574e;
+    --line: rgb(35 33 30 / 0.18);
+    --night: #0b111b;
+    --plum: #272132;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --display: 'Italiana', serif;
+    --body: 'Jost Variable', 'Jost', system-ui, sans-serif;
+    --margin: clamp(1.25rem, 6vw, 7rem);
+    position: relative;
+    font-family: var(--body);
+    font-weight: 380;
+    color: var(--ink-l);
+    background: var(--stone);
+    -webkit-font-smoothing: antialiased;
+  }
+  :where(.ml) :where(h1, h2, h3, p, ol, ul, dl, dd, figure) { margin: 0; }
+  .ml :where(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .skip { position: fixed; left: 1rem; top: -4rem; z-index: 60; background: var(--paper); color: var(--ink-l); padding: 0.7rem 1rem; text-decoration: none; }
+  .skip:focus { top: 1rem; }
+
+  /* Masthead. Default: clear, light type over the landing photo (also the first paint with JS).
+     Over the moving day: clear, in the scene's ink. Everywhere else: solid stone. Without JS it scrolls away. */
+  .mast {
+    position: fixed; inset: 0 0 auto 0; z-index: 40;
+    display: flex; align-items: center; gap: clamp(0.75rem, 2vw, 2.25rem);
+    padding: 0.6rem var(--margin);
+    min-height: 64px; box-sizing: border-box;
+    color: #f6f2ea; background: rgb(235 231 224 / 0);
+    transition: background-color 1s var(--ease), color 0.5s linear;
+  }
+  :global(html:not(.ml-js)) .mast { position: absolute; }
+  .mast.in-scene { color: var(--ink); }
+  .ml-photo .mast.in-scene { color: #f6f2ea; }
+  .mast.is-solid { background: rgb(235 231 224 / 0.95); color: var(--ink-l); }
+  .mark { color: inherit; text-decoration: none; margin-right: auto; display: inline-flex; align-items: center; min-height: 48px; transition: opacity 0.8s var(--ease), visibility 0.8s; }
+  /* over the landing the big lockup is the brand; the small one arrives once it has scrolled away */
+  :global(.ml-js) .mast:not(.past-hero) .mark { opacity: 0; visibility: hidden; }
+  .times ol { list-style: none; padding: 0; display: flex; gap: 0.25rem; }
+  .times a {
+    color: inherit; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.06em;
+    padding: 0.6rem 0.7rem; display: inline-block; position: relative; opacity: 0.85;
+  }
+  .times a::after { content: ''; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.35rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease); }
+  .times a[aria-current='true'] { opacity: 1; }
+  .times a[aria-current='true']::after, .times a:hover::after { transform: scaleX(1); }
+  .daynight {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; min-width: 44px; padding: 0 0.9rem;
+    font: inherit; font-size: 0.9rem; letter-spacing: 0.06em; color: inherit; background: none;
+    border: 1px solid color-mix(in oklab, currentColor 40%, transparent); border-radius: 999px; cursor: pointer;
+    order: 2; /* always at the far right, so it never moves when the booking button appears beside it */
+  }
+  :global(html:not(.ml-js) .ml) .daynight { display: none; }
+  .daynight svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .daynight .dn-sun { display: none; }
+  .daynight.is-night .dn-sun { display: inline; }
+  .daynight.is-night .dn-moon { display: none; }
+  .book-toggle {
+    min-height: 44px; padding: 0 1.2rem; white-space: nowrap; cursor: pointer;
+    font: inherit; font-size: 0.88rem; font-weight: 450; letter-spacing: 0.08em;
+    background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 0;
+    transition: opacity 0.8s var(--ease), visibility 0.8s, background-color 0.4s, color 0.4s;
+  }
+  .mast.is-solid .book-toggle { background: var(--ink-l); color: #f4efe7; border-color: var(--ink-l); }
+  .mast.is-solid .book-toggle:hover { background: #3a352f; }
+  :global(html:not(.ml-js) .ml) .book-toggle { display: none; }
+  /* over the landing the bar (desktop) or the landing button (phone) is the action, so this one waits */
+  .mast:not(.past-hero) .book-toggle { opacity: 0; visibility: hidden; }
+
+  /* Arrival: one full-bleed photograph, the lockup, one line, one action */
+  .arrival { position: relative; z-index: 1; min-height: 100svh; display: grid; place-items: center; overflow: clip; background: var(--night); color: #f6f2ea; text-align: center; }
+  .arrival-ph { position: absolute; inset: 0; }
+  .arrival-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .arrival-ph img:not(.is-ai) { object-position: 40% 55%; }
+  .arrival-ph::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgb(8 12 20 / 0.55) 0, rgb(8 12 20 / 0) 180px),
+      radial-gradient(ellipse 60% 46% at 50% 46%, rgb(8 12 20 / 0.5), rgb(8 12 20 / 0) 100%),
+      linear-gradient(0deg, rgb(8 12 20 / 0.72) 0, rgb(8 12 20 / 0) 42%);
+  }
+  /* the noon photograph is bright: a little more veil so the light lockup keeps its contrast */
+  .arrival-ph.is-day::after {
+    background:
+      linear-gradient(180deg, rgb(8 12 20 / 0.55) 0, rgb(8 12 20 / 0) 180px),
+      radial-gradient(ellipse 58% 44% at 50% 46%, rgb(8 12 20 / 0.58), rgb(8 12 20 / 0) 100%),
+      linear-gradient(0deg, rgb(8 12 20 / 0.72) 0, rgb(8 12 20 / 0) 42%),
+      rgb(8 12 20 / 0.16);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .arrival-ph img { animation: settle 10s var(--ease) both; }
+  }
+  @keyframes settle { from { transform: scale(1.06); } }
+  .arrival-copy { position: relative; display: grid; justify-items: center; padding: 7rem var(--margin) 6rem; text-shadow: 0 2px 30px rgb(8 12 20 / 0.45); }
+  .lede { margin-top: clamp(1.75rem, 3.5vh, 2.75rem); font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem); line-height: 1.5; letter-spacing: 0.02em; font-weight: 400; max-width: 34ch; text-wrap: balance; color: #efe9df; }
+  .arrival-cta {
+    margin-top: 2.25rem; display: inline-flex; align-items: center; min-height: 52px; padding: 0 2rem;
+    color: var(--ink-l); background: #f6f2ea; text-decoration: none; text-shadow: none;
+    font-size: 0.95rem; font-weight: 450; letter-spacing: 0.08em;
+  }
+  .arrival-cta:focus-visible { outline-color: #f6f2ea; }
+  @media (min-width: 1100px) {
+    /* the booking bar rests on the foot of the photo instead */
+    .arrival-copy { padding-bottom: 15rem; }
+    .arrival-cta { display: none; }
+  }
+
+  /* The day: stacked by default (no JS, reduced motion), cinematic when scene.ts adds .is-cinematic */
+  .scene-live { display: none; }
+  .chapter { position: relative; min-height: 100svh; display: grid; overflow: clip; color: var(--c-ink); }
+  .chapter:focus { outline: none; }
+  .chapter-scene { position: absolute; inset: 0; }
+  .chapter-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .copy { position: relative; display: flex; min-height: 100svh; }
+  .copy-inner { padding: max(17vh, 7rem) var(--margin) 7rem; max-width: 38rem; text-shadow: 0 0 28px color-mix(in oklab, var(--sky-mid) 40%, transparent); }
+  .chapter:not(.ch-dawn) .copy-inner { padding-top: max(15vh, 6.5rem); }
+  .hour { font-size: 0.95rem; letter-spacing: 0.12em; opacity: 0.85; margin-bottom: 1.5rem; font-variant-numeric: lining-nums; }
+  .chapter h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: 0.01em; margin-bottom: 1.4rem; max-width: 14ch; }
+  .text { font-size: 1.05rem; line-height: 1.75; max-width: 32ch; }
+  /* photographs: light type on a quiet scrim, whatever the hour */
+  .ml-photo .chapter { color: #f6f2ea; }
+  .ml-photo .chapter-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 12 20 / 0.62) 0%, rgb(8 12 20 / 0.3) 36%, rgb(8 12 20 / 0) 60%); }
+  .ml-photo .copy-inner { text-shadow: 0 1px 20px rgb(8 12 20 / 0.5); }
+
+  :global(.is-cinematic) .scene-live { display: block; position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; z-index: 0; }
+  :global(.is-cinematic) .chapter { min-height: 175svh; color: var(--ink); overflow: visible; }
+  :global(.is-cinematic).ml-photo .chapter { color: #f6f2ea; }
+  :global(.is-cinematic) .chapter-scene { display: none; }
+  :global(.is-cinematic) .copy { position: sticky; top: 0; height: 100svh; min-height: 0; }
+  :global(.is-cinematic) .copy-inner { opacity: 0; transform: translateY(18px); transition: opacity 1.4s var(--ease), transform 1.4s var(--ease); }
+  :global(.is-cinematic) .chapter.is-current .copy-inner { opacity: 1; transform: none; }
+
+  /* Stone sections */
+  .wrap { padding-inline: var(--margin); max-width: 1440px; margin-inline: auto; box-sizing: border-box; }
+  .rooms, .included, .arrive { position: relative; z-index: 1; background: var(--stone); }
+  .rooms:focus { outline: none; }
+  .rooms h2, .included h2, .arrive h2, .table h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 1.6rem + 2.6vw, 4rem); line-height: 1.04; letter-spacing: 0.005em; }
+
+  .rooms { padding-block: clamp(6rem, 12vw, 11rem) clamp(5rem, 10vw, 9rem); }
+  .rooms h2 { max-width: 15ch; margin-bottom: clamp(3rem, 7vw, 6rem); }
+  .room-list { list-style: none; padding: 0; display: grid; gap: 4.5rem clamp(1.5rem, 3vw, 3.5rem); }
+  @media (min-width: 900px) {
+    .room-list { grid-template-columns: repeat(3, 1fr); align-items: start; }
+    .room:nth-child(2) { margin-top: 6rem; }
+    .room:nth-child(3) { margin-top: 2.5rem; }
+  }
+  .view { position: relative; overflow: hidden; margin-bottom: 1.6rem; background: var(--paper); aspect-ratio: 4 / 5; }
+  .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* stock stand-ins are toned down to one calm grade until the house's own photographs arrive */
+  .view img:not(.is-ai), .inc-a img:not(.is-ai), .table-ph img { filter: saturate(0.78) contrast(0.96); }
+  .room h3 { font-family: var(--display); font-weight: 400; font-size: 2.1rem; line-height: 1.05; margin-bottom: 0.6rem; }
+  .room-facts { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+  .room-text { line-height: 1.7; max-width: 32ch; }
+  .room-price { margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.95rem; letter-spacing: 0.04em; }
+
+  .table { background: var(--plum); color: #f1e9df; padding-block: clamp(6rem, 12vw, 10rem); position: relative; z-index: 1; overflow: hidden; }
+  .table-grid { display: grid; gap: 3rem; }
+  .table-ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% 60%; }
+  .table h2 { max-width: 14ch; margin-bottom: 1.5rem; }
+  .table-copy > p { line-height: 1.75; max-width: 40ch; }
+  .menu-label { margin-top: 2.75rem; font-size: 0.9rem; letter-spacing: 0.06em; color: #cdc3cf; }
+  .menu { list-style: none; padding: 0; margin: 1rem 0 2rem; }
+  .menu li { font-family: var(--display); font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem); padding: 0.9rem 0; border-top: 1px solid rgb(241 233 223 / 0.2); }
+  .table .table-meta { font-size: 0.95rem; color: #cdc3cf; }
+  @media (min-width: 900px) { .table-grid { grid-template-columns: 1fr 1fr; align-items: center; column-gap: clamp(3rem, 7vw, 7rem); } }
+
+  .included { padding-block: clamp(6rem, 12vw, 10rem) clamp(4rem, 8vw, 6rem); }
+  .inc-photos { display: grid; gap: clamp(1rem, 2vw, 2rem); margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .inc-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .inc-a img { aspect-ratio: 21 / 9; object-position: 50% 45%; }
+  .pair .inc-a img, .pair .inc-b img { aspect-ratio: 3 / 2; }
+  @media (min-width: 900px) { .pair { grid-template-columns: 1.45fr 1fr; align-items: end; } .pair .inc-b img { aspect-ratio: 4 / 5; } }
+  @media (max-width: 759px) { .inc-a img { aspect-ratio: 4 / 3; object-position: 62% 50%; } }
+  .inc-body { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .inc-body { grid-template-columns: 0.8fr 1.2fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; } }
+  .included h2 { max-width: 12ch; }
+  .inc-list { display: grid; gap: 0 2.5rem; }
+  @media (min-width: 640px) { .inc-list { grid-template-columns: 1fr 1fr; } }
+  .inc-list div { border-top: 1px solid var(--line); padding: 1.2rem 0 1.4rem; display: grid; gap: 0.3rem; }
+  .inc-list dt { font-family: var(--display); font-size: 1.55rem; line-height: 1.15; }
+  .inc-list dd { margin: 0; line-height: 1.6; color: var(--muted); }
+  .direct { margin-top: clamp(3rem, 6vw, 5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .direct p { font-family: var(--display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.25; max-width: 26ch; }
+  .direct-cta { display: inline-flex; align-items: center; min-height: 54px; padding: 0 2.2rem; background: var(--ink-l); color: #f4efe7; text-decoration: none; font-size: 0.95rem; font-weight: 450; letter-spacing: 0.08em; transition: background-color 0.4s; }
+  .direct-cta:hover { background: #3a352f; }
+  .direct-cta:focus-visible { outline-color: var(--ink-l); }
+
+  .arrive { padding-block: clamp(3rem, 6vw, 5rem) clamp(6rem, 12vw, 9rem); }
+  .arrive h2 { max-width: 16ch; font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); }
+  .steps { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 2.5rem; counter-reset: s; display: grid; gap: 2rem; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3.5rem); } }
+  .steps li { counter-increment: s; display: grid; gap: 0.5rem; align-content: start; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .steps li::before { content: counter(s); font-weight: 300; font-size: 1.9rem; line-height: 1; margin-bottom: 0.5rem; font-variant-numeric: lining-nums; }
+  .steps strong { font-weight: 500; font-size: 1.05rem; }
+  .steps span { line-height: 1.65; color: var(--muted); max-width: 30ch; }
+  .season { color: var(--muted); }
+
+  .foot { background: var(--night); color: #e8e4dc; padding: clamp(4rem, 8vw, 6rem) 0 6.5rem; position: relative; z-index: 1; }
+  .foot-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; align-items: end; } }
+  .foot p { line-height: 1.7; }
+  .foot a { color: inherit; text-underline-offset: 4px; }
+  .foot-note { font-size: 0.9rem; color: #b9b6ae; max-width: 34ch; }
+  /* photo credit: one small line across the footer; #b9b6ae on #0b111b is about 9.5:1 */
+  .foot .credit { grid-column: 1 / -1; font-size: 0.6875rem; font-weight: 400; line-height: 24px; color: #b9b6ae; }
+  .foot .credit a { display: inline-block; padding: 0.25rem 0; line-height: 16px; min-height: 24px; box-sizing: border-box; text-underline-offset: 3px; }
+
+  /* Phones: the chapter copy sits low, over the water, like a title card */
+  @media (max-width: 759px) {
+    .times { display: none; }
+    .mast { gap: 0.6rem; padding-inline: 1rem; }
+    .book-toggle { font-size: 0.82rem; padding: 0 0.85rem; letter-spacing: 0.05em; }
+    .daynight span { display: none; }
+    .daynight { padding: 0; justify-content: center; }
+    .arrival-copy { padding: 6rem 1.25rem 7rem; }
+    .copy { align-items: flex-end; }
+    .copy-inner {
+      color: #f6f2ea; padding-bottom: 6.5rem; padding-top: 4rem; max-width: none; text-shadow: 0 1px 16px rgb(0 0 0 / 0.3);
+      background: linear-gradient(to top, color-mix(in oklab, var(--c-sea) 88%, transparent) 72%, transparent);
+    }
+    :global(.is-cinematic) .copy-inner { background: linear-gradient(to top, color-mix(in oklab, var(--sea-near) 88%, transparent) 72%, transparent); }
+    .ml-photo .copy-inner, :global(.is-cinematic).ml-photo .copy-inner { background: linear-gradient(to top, rgb(8 12 20 / 0.78) 60%, rgb(8 12 20 / 0)); }
+    .chapter:not(.ch-dawn) .copy-inner { padding-top: 4rem; }
+    .chapter h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .text { font-size: 1rem; line-height: 1.65; }
+    .hour { margin-bottom: 1rem; }
+    .direct-cta { width: 100%; justify-content: center; }
+  }
+</style>
+
+<script>
+  import { initScene } from '../../components/demos/maison-lumen/scene';
+  import { initBooking } from '../../components/demos/maison-lumen/booking';
+  const root = document.querySelector<HTMLElement>('[data-ml]');
+  if (root) {
+    initBooking(root);
+    initScene(root);
+  }
+</script>

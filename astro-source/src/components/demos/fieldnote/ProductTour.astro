@@ -1,0 +1,204 @@
+---
+// Live, clickable mini app for the hero. Rendered fully in HTML (readable without JS); tour.ts adds the behaviour.
+import { tags, library, transcript, type Quote } from './data';
+import Mark from './Mark.astro';
+
+const pre = transcript.turns.flatMap((t) => t.parts).filter((p) => typeof p !== 'string' && p.pre) as { hl: string; tag: Quote['tag']; id: string }[];
+const initial: Quote[] = [
+  ...pre.map((p) => ({ id: p.id, text: p.hl, who: transcript.them, call: transcript.title, tag: p.tag, when: 'Today' })),
+  ...library,
+];
+const count = (id: string) => initial.filter((q) => q.tag === id).length;
+const tagLabel = Object.fromEntries(tags.map((t) => [t.id, t.label]));
+---
+
+<div class="tour" data-tour data-tags={JSON.stringify(tagLabel)} data-library={JSON.stringify(initial)} data-call={transcript.title} data-them={transcript.them}>
+  <p class="tour-note" id="tour-note">
+    <span class="live-dot" aria-hidden="true"></span>
+    Live demo with sample data. Click a highlighted line to tag it, then search the library.
+  </p>
+
+  <div class="app" role="group" aria-label="Fieldnote demo workspace" aria-describedby="tour-note">
+    <div class="bar">
+      <span class="ws">
+        <Mark size={18} />
+        Harbor &amp; Pine research
+      </span>
+      <label class="search">
+        <span class="sr">Search the quote library</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        <input type="search" placeholder="Search quotes, e.g. export, viewers, Friday" autocomplete="off" data-search />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <span class="badge">Sample data</span>
+    </div>
+
+    <nav class="side" aria-label="Filter by tag">
+      <p class="pane-title">Tags</p>
+      <ul>
+        <li><button type="button" class="tag-btn" data-filter="all" aria-pressed="true"><span>All quotes</span><span class="n" data-count="all">{initial.length}</span></button></li>
+        {tags.map((t) => (
+          <li><button type="button" class="tag-btn" data-filter={t.id} aria-pressed="false"><span><i class={`glyph g-${t.id}`} aria-hidden="true"></i>{t.label}</span><span class="n" data-count={t.id}>{count(t.id)}</span></button></li>
+        ))}
+      </ul>
+    </nav>
+
+    <article class="call" aria-label={`Transcript: ${transcript.title}`} data-lenis-prevent>
+      <header class="call-head">
+        <p class="call-title">{transcript.title}</p>
+        <p class="call-meta">{transcript.meta}</p>
+      </header>
+      <ol class="turns">
+        {transcript.turns.map((turn) => (
+          <li class={`turn ${turn.speaker}`}>
+            <span class="who">{turn.speaker === 'you' ? 'You' : transcript.them}</span>
+            <p>
+              {turn.parts.map((p) =>
+                typeof p === 'string' ? p : (
+                  <span class="hl" role="button" tabindex="0" aria-pressed={p.pre ? 'true' : 'false'} data-hl={p.id} data-tag={p.tag}>{p.hl}<span class="hl-tag" data-hl-label>{p.pre ? `Tagged ${tagLabel[p.tag]}` : `Tag as ${tagLabel[p.tag]}`}</span></span>
+                ),
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </article>
+
+    <section class="lib" aria-label="Quote library">
+      <div class="lib-head">
+        <p class="pane-title">Library</p>
+        <p class="status" data-status aria-live="polite">{initial.length} quotes</p>
+      </div>
+      <ul class="lib-list" data-list tabindex="0" aria-label="Quotes" data-lenis-prevent>
+        {initial.map((q) => (
+          <li data-id={q.id}>
+            <p class="q">{q.text}</p>
+            <p class="src"><span class={`chip c-${q.tag}`}>{tagLabel[q.tag]}</span>{q.who}, {q.call}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</div>
+
+<style>
+  .tour { --r: 10px; position: relative; }
+  .tour-note { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.8rem; font-size: 0.9rem; color: var(--fn-muted); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fn-indigo); box-shadow: 0 0 0 4px rgb(79 91 255 / 0.18); flex: none; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) minmax(0, 0.82fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: clamp(500px, 62vh, 580px);
+    background: var(--fn-surface);
+    border: 1px solid var(--fn-ink);
+    border-radius: var(--r);
+    box-shadow: 0 1px 0 rgb(18 26 51 / 0.04), 0 40px 70px -40px rgb(18 26 51 / 0.45);
+    overflow: hidden;
+    font-size: 0.92rem;
+  }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--fn-line); background: #fbfcfe; }
+  .ws { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; white-space: nowrap; min-width: 194px; }
+  .search { flex: 1; display: flex; align-items: center; gap: 0.5rem; max-width: 520px; padding: 0 0.6rem; height: 38px; border: 1px solid var(--fn-line); border-radius: 8px; background: #fff; color: var(--fn-muted); }
+  .search:focus-within { border-color: var(--fn-indigo); outline: 2px solid var(--fn-indigo); outline-offset: 1px; }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--fn-ink); outline: none; height: 100%; }
+  .search input::placeholder { color: #6b7390; }
+  .search kbd { font: 600 0.75rem/1 var(--fn-sans); border: 1px solid var(--fn-line); border-bottom-width: 2px; border-radius: 4px; padding: 3px 6px; color: var(--fn-muted); }
+  .badge { margin-left: auto; font-size: 0.78rem; font-weight: 600; padding: 0.3rem 0.55rem; border-radius: 4px; background: var(--fn-tint); color: var(--fn-indigo-ink); white-space: nowrap; }
+
+  .pane-title { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 650; color: var(--fn-muted); letter-spacing: 0.01em; }
+
+  .side { padding: 1rem 0.6rem; border-right: 1px solid var(--fn-line); background: #fbfcfe; }
+  .side .pane-title { padding-left: 0.5rem; }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .tag-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 36px; padding: 0 0.55rem; border: 0; border-radius: 6px; background: none; font: inherit; color: var(--fn-ink); cursor: pointer; text-align: left; }
+  .tag-btn > span:first-child { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .tag-btn:hover { background: #eef0f8; }
+  .tag-btn[aria-pressed='true'] { background: var(--fn-ink); color: #fff; }
+  .tag-btn[aria-pressed='true'] .n { color: #c9cdf9; }
+  .tag-btn:focus-visible { outline: 2px solid var(--fn-indigo); outline-offset: 1px; }
+  .n { font-variant-numeric: tabular-nums; color: var(--fn-muted); font-size: 0.85rem; display: inline-block; }
+  .n.bump { animation: bump 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); color: var(--fn-indigo); }
+  @keyframes bump { 40% { transform: translateY(-4px) scale(1.25); } }
+
+  /* tag glyphs: shape, not colour, tells tags apart */
+  .glyph { width: 10px; height: 10px; display: inline-block; flex: none; }
+  .g-pricing { background: var(--fn-indigo); border-radius: 50%; }
+  .g-onboarding { border: 2px solid var(--fn-indigo); border-radius: 50%; }
+  .g-integrations { background: var(--fn-indigo); transform: rotate(45deg) scale(0.85); }
+  .g-reporting { border: 2px solid currentColor; }
+  .g-churn { background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+  .call { overflow: auto; padding: 1.1rem 1.4rem 1.4rem; overscroll-behavior: contain; }
+  .call-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 0.8rem; border-bottom: 1px dashed var(--fn-line); margin-bottom: 0.9rem; }
+  .call-title { margin: 0; font-weight: 650; font-size: 1rem; }
+  .call-meta { margin: 0; color: var(--fn-muted); font-size: 0.82rem; }
+  .turns { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+  .turn { display: grid; grid-template-columns: 92px 1fr; gap: 0.75rem; }
+  .who { font-size: 0.8rem; font-weight: 600; color: var(--fn-muted); padding-top: 0.15rem; }
+  .turn.them .who { color: var(--fn-ink); }
+  .turn p { margin: 0; line-height: 1.6; }
+  .turn.you p { color: var(--fn-muted); }
+
+  .hl {
+    cursor: pointer; border-radius: 3px; padding: 0.05em 0.1em;
+    background-image: linear-gradient(var(--fn-indigo), var(--fn-indigo));
+    background-size: 100% 2px; background-position: 0 100%; background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    transition: background-size 0.25s ease, color 0.2s;
+  }
+  .hl:hover { background-color: #f0f1ff; }
+  .hl:focus-visible { outline: 2px solid var(--fn-indigo); outline-offset: 2px; }
+  .hl[aria-pressed='true'] { background-size: 100% 100%; background-image: linear-gradient(var(--fn-tint), var(--fn-tint)); }
+  .hl-tag { display: inline-block; margin-left: 0.4em; padding: 0.05rem 0.4rem; border-radius: 4px; font-size: 0.72rem; font-weight: 650; line-height: 1.5; vertical-align: 0.1em; border: 1px dashed var(--fn-indigo); color: var(--fn-indigo-ink); white-space: nowrap; }
+  .hl[aria-pressed='true'] .hl-tag { border-style: solid; background: var(--fn-indigo); color: #fff; }
+  .tour.nudge .hl[aria-pressed='false'] { animation: nudge 1.6s ease-in-out 2; }
+  @keyframes nudge { 50% { background-color: #e3e6ff; } }
+
+  .lib { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--fn-line); background: var(--fn-paper); }
+  .lib-head { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 1rem 0.2rem; }
+  .status { margin: 0; font-size: 0.8rem; color: var(--fn-muted); font-variant-numeric: tabular-nums; }
+  .lib-list { list-style: none; margin: 0; padding: 0.4rem 0.8rem 1rem; overflow: auto; display: grid; gap: 0.5rem; align-content: start; overscroll-behavior: contain; flex: 1; }
+  .lib-list:focus-visible { outline: 2px solid var(--fn-indigo); outline-offset: -2px; }
+  .lib-list :global(li) { background: #fff; border: 1px solid var(--fn-line); border-radius: 6px; padding: 0.7rem 0.8rem; }
+  .lib-list :global(li.new) { border-color: var(--fn-indigo); box-shadow: inset 3px 0 0 var(--fn-indigo); }
+  .lib-list :global(li.enter) { animation: enter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes enter { from { opacity: 0; transform: translateY(-8px); } }
+  .lib-list :global(.q) { margin: 0 0 0.45rem; line-height: 1.45; }
+  .lib-list :global(.q mark) { background: #ffe98a; color: inherit; border-radius: 2px; padding: 0 1px; }
+  .lib-list :global(.src) { margin: 0; font-size: 0.76rem; color: var(--fn-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+  .lib-list :global(.chip) { font-weight: 650; color: var(--fn-indigo-ink); background: var(--fn-tint); border-radius: 4px; padding: 0.1rem 0.4rem; }
+  .lib-list :global(.empty) { background: none; border: 1px dashed #b9c0d6; color: var(--fn-muted); line-height: 1.5; }
+  .lib-list :global(.empty button) { font: inherit; color: var(--fn-indigo-ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; min-height: 24px; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: auto 380px 300px; height: auto; }
+    .ws { min-width: 0; }
+    .lib { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--fn-line); }
+  }
+  @media (max-width: 720px) {
+    .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .bar { flex-wrap: wrap; gap: 0.6rem; }
+    .search { order: 3; flex-basis: 100%; max-width: none; height: 44px; }
+    .search kbd { display: none; }
+    .side { padding: 0.6rem 0.6rem 0.5rem; border-right: 0; border-bottom: 1px solid var(--fn-line); }
+    .side .pane-title { display: none; }
+    .side ul { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .tag-btn { width: auto; white-space: nowrap; border: 1px solid var(--fn-line); gap: 0.4rem; }
+    .call { max-height: 420px; padding: 1rem; }
+    .turn { grid-template-columns: 1fr; gap: 0.15rem; }
+    .lib { max-height: 380px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .n.bump, .lib-list :global(li.enter), .tour.nudge .hl { animation: none !important; }
+    .hl { transition: none; }
+  }
+</style>
+
+<script>
+  import { initTour } from './tour';
+  document.querySelectorAll<HTMLElement>('[data-tour]').forEach(initTour);
+</script>
