@@ -18,6 +18,11 @@ Ideal checkout 12-14 form elements (7-8 fields). 5 reviews vs none = 270% more l
 8. FAQ: real objections.
 9. Final CTA: repeat offer; urgency only if true.
 
+## Copy tells that read as AI (2026) - rewrite them
+"Build faster. Ship smarter." style paired slogans; "Get started" as the only CTA; "Unlock / Elevate / Seamless / Supercharge";
+a headline that never says who it is for; unverified star-rating rows; fake avatar stacks ("Join 10,000+ happy users").
+Use `taste-skill:taste-copywriting` for a copy pass on any page with real business copy.
+
 ## Rules
 - One primary action per page; secondary actions visually quieter.
 - CTA copy states the outcome ("Book a viewing", "Get my quote"), never "Submit"/"Learn more".
@@ -34,4 +39,7 @@ A/B tests: PostHog (free to 1M events) or GrowthBook (free self-hosted). Google 
 Write 3-5 headline/CTA variants with different angles (outcome, loss aversion, social proof, speed, exclusivity) for testing.
 
 ## Accessibility is conversion and legal risk
-WCAG 2.2 AA. European Accessibility Act applies since 28 June 2025 (e-commerce, banking, transport...). ~5,100 US digital accessibility lawsuits in 2025.
+WCAG 2.2 AA (WCAG 3 is still a draft, years from final). European Accessibility Act applies since 28 June 2025 (e-commerce, banking, transport...);
+the first public fines (Czechia, 2026) were for a missing accessibility statement, so every EU-facing site needs one. EN 301 549 v4.1.1
+(Sep 2026) brings WCAG 2.2 AA into the EU standard. US: ~5,100 digital accessibility lawsuits in 2025; ADA Title II (public bodies)
+WCAG 2.1 AA deadline moved to April 2027 (large) / 2028 (small).

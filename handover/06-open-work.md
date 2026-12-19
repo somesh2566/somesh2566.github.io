@@ -30,3 +30,7 @@
    - cloth relighting
    - stage before copy on mobile
 10. **Brand and launch.** "Refract" is a placeholder name. Later: a real name, a custom domain (update `site` in `astro.config.mjs` and `site.ts`), analytics (GA4 or Plausible), Search Console with the sitemap.
+11. **Playbook refresh of 20 Dec 2026: check Refract against it.**
+    - Fonts: Refract's Astro source uses several faces the playbook now flags as "needs a reason" (Fraunces, Bricolage Grotesque, Newsreader, Instrument Serif, Space Grotesk, Manrope). On a showcase of ten different brands some are justified, but each brand needs a written reason or a swap. Check the live `studio/` CSS too.
+    - Run the new slop pass (`design-direction.md` ban list, `/impeccable audit`) and the copy pass (`taste-skill:taste-copywriting`) on the home page.
+    - Easy platform wins on the static site: Speculation Rules for the Lab and Work links, cross-document view transitions (now in every browser), `text-box-trim` on the big headlines, and an accessibility statement page if the site will target EU clients.

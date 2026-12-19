@@ -15,9 +15,11 @@ Reference files in this skill (read only the ones the job needs):
 | File | Read when |
 | --- | --- |
 | `references/stack.md` | Choosing framework, styling, CMS, hosting; scaffolding commands |
-| `references/design-direction.md` | Always for new designs: brief template, anti-AI-slop rules, style catalogue, type and colour |
+| `references/brainstorm.md` | New sites, redesigns, flagship sections, or any "ideas / directions / concepts" request: concept cards before mock-ups |
+| `references/design-direction.md` | Always for new designs: brief template, anti-AI-slop rules (2026 tells), "needs a reason" fonts, style catalogue, type and colour |
 | `references/3d-webgl.md` | Any 3D, WebGL, shaders, product viewer, configurator, Gaussian splats |
-| `references/motion.md` | Any animation, scroll effects, page transitions, smooth scroll |
+| `references/motion.md` | Any animation, scroll effects, page transitions, smooth scroll, motion-to-video |
+| `references/modern-css.md` | Before writing CSS/JS for UI: what is Baseline now (anchor positioning, view transitions, scroll-driven, @scope...) and what needs a fallback |
 | `references/performance.md` | Every build before QA; any "make it faster" request |
 | `references/conversion.md` | Landing pages, e-commerce, lead gen, any page with a business goal |
 | `references/qa-checklist.md` | Phase 5, before calling any site done |
@@ -28,15 +30,22 @@ Reference files in this skill (read only the ones the job needs):
 Design direction and taste (load at least one for any new visual design):
 - `frontend-design:frontend-design` - default. Token plan before code, distinctive type/colour/motion, screenshot self-critique.
 - `ui-ux-pro-max:ui-ux-pro-max` - searchable database of styles, palettes, font pairings and industry rules. Use to pick a starting palette/type for a niche.
-- `taste-skill:design-taste-frontend` - premium company-site patterns, hero layouts, finish gate. Token-hungry: use for flagship pages.
+- `taste-skill:design-taste-frontend` (v2.6) - premium company-site patterns, hero layouts, browser check, finish gate. Token-hungry: use for flagship pages.
+- `taste-skill:taste-copywriting` (v2.6) - copy pass that removes generic AI phrasing; use on any page with real business copy.
+- `impeccable` (project scope only, skills-only copy without hooks or launcher, e.g. in the Refract repo) - 24 commands:
+  `/impeccable shape|critique|audit|bolder|quieter|typeset|layout|colorize|animate|polish|harden ...`. Do not install its plugin globally.
+- `playground:playground` - one-file HTML explorer with sliders (type scale, palette, easing) for tuning a direction with the user.
 - `theme-factory` - 10 preset themes or a generated one, for fast concepts.
 - `ui-design:*` (visual-design-foundations, interaction-design, responsive-design, design-system-patterns) - fundamentals and systems.
 - `brand-landingpage:brand-landingpage` - brand discovery -> landing page flow.
+- Brainstorming: `references/brainstorm.md` (concept cards -> converge -> style tiles). Claude's own design features may also be
+  available in the app; check what the session offers rather than assuming.
 - If the project has a brand skill (e.g. `threadmill-home-linen-brand-style`) it OVERRIDES every default here.
 
 Build and platform:
 - Figma file supplied -> `figma:figma-design-to-code`, `figma:figma-implement-motion` (Figma MCP; run `/mcp` to sign in once).
-- Shopify -> `shopify-ai-toolkit:shopify-liquid`, `shopify-hydrogen`, `shopify-storefront-graphql`.
+- Shopify -> `shopify-ai-toolkit:shopify-liquid`, `shopify-hydrogen`, `shopify-storefront-graphql`; theme work also `liquid-skills:*`
+  (liquid-theme-standards, liquid-theme-a11y, shopify-liquid-themes), enabled per project (on in the Threadmill folder).
 - Sanity CMS -> `sanity:sanity-best-practices`, `content-modeling-best-practices`, `seo-aeo-best-practices`.
 - Supabase (auth/db/forms) -> `supabase:supabase`.
 - Netlify deploy -> `netlify-skills:netlify-deploy`, `netlify-forms`, `netlify-image-cdn`.
@@ -44,6 +53,8 @@ Build and platform:
 - Vercel -> Vercel MCP server (`/mcp` to sign in) or the `vercel` CLI.
 - Library docs (GSAP, Three.js, R3F, Astro, Next.js, Tailwind) -> Context7 MCP: always fetch current docs before using an API you are not certain of.
 - shadcn/ui components -> shadcn MCP.
+- 3D scenes -> Spline MCP (`spline`, user scope; sign in once with `/mcp`), exports to three.js / R3F code. See references/3d-webgl.md.
+- Launch reels / case-study videos from HTML + GSAP -> `hyperframes:*` skills (needs FFmpeg on PATH).
 - Stripe payments -> enable on demand: `claude plugin enable stripe@claude-plugins-official` (disabled globally because its hooks run on every prompt).
 
 Verify and audit:
@@ -73,7 +84,7 @@ screenshot mobile (390px) and desktop (1440px), run Lighthouse, list conversion 
 
 ## Phase 2 - Art direction (never skip for new designs)
 
-1. Read `references/design-direction.md` and load a taste skill (frontend-design by default).
+1. Run `references/brainstorm.md` (5 concept cards, converge, show the user), then read `references/design-direction.md` and load a taste skill (frontend-design by default).
 2. Name a concept in one line (e.g. "Kyoto tea-house at night: quiet, precise, warm light").
 3. Commit to: display + body fonts, 4-6 colour tokens (OKLCH or hex), layout system, texture, motion language, ONE signature moment.
 4. Copy `templates/PROJECT-CLAUDE.md` to the project root as `CLAUDE.md` and fill it. Every later step obeys it.

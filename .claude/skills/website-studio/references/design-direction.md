@@ -1,4 +1,6 @@
-# Design direction: making it look custom, not AI-generated
+# Design direction: making it look custom, not AI-generated (updated 20 Dec 2026)
+
+Before choosing a direction for a new site, run the concept-card step in `brainstorm.md`.
 
 ## Ban list (the "AI slop" tells) - never ship these unless the brand explicitly demands them
 
@@ -10,6 +12,13 @@
 - Every section the same height, padding and fade-up animation
 - The two default "AI palettes": warm cream + serif display + terracotta accent, and near-black + a single neon accent
 - Emoji as icons; stock "team at laptop" photos; lorem ipsum in anything shown to a client
+- 2026 tells (named in design-community "AI slop" lists, Oct-Dec 2026):
+  - one gradient-text word in the headline; a blurred colour blob behind the hero; coloured glows under cards
+  - sparkle icons on anything "AI"; cards that scale up on hover; Lucide ticks inside tinted circles
+  - a gradient "Most popular" pricing pill; DiceBear or initials avatar stacks; unverified five-star rows
+  - everything centred; untouched shadcn/Tailwind default styling (zinc greys, rounded-xl, ring focus)
+  - Inter 700 as the display face; Space Grotesk as the "techy" default
+  - "tasteslop": a classic serif used only to look human, with no reason in the brand
 
 ## Direction recipe (write into the project CLAUDE.md)
 
@@ -26,9 +35,15 @@
 ## Font sources and premium pairings
 
 Free: Google Fonts, Fontshare (ITF, free commercial), Velvetyne, Collletttivo. Paid: Pangram Pangram, Klim, Grilli Type, Dinamo, Commercial Type.
-Pairings: Fraunces + Manrope (warm editorial) - PP Editorial New + PP Neue Montreal (luxury) - Clash Display + Satoshi (startup) -
-Instrument Serif + Geist (modern tech) - Bricolage Grotesque + Newsreader (distinctive editorial) - Space Mono / JetBrains Mono as data accent.
-Vary choices between projects; do not default to the same pairing twice in a row.
+**"Needs a reason" fonts (2026):** Fraunces, Bricolage Grotesque, Newsreader, Instrument Serif, Space Grotesk, Inter, Geist, Manrope.
+They are now what AI tools reach for first, so they read as generated. Use one only when the brief gives a specific reason
+(write the reason in the project CLAUDE.md); never as the default.
+Start the search elsewhere: the brand's own history and materials, then Fontshare, Velvetyne, Collletttivo, Google Fonts' less-used
+families (filter by recent additions), open brand families (Google Sans Flex - OFL since Dec 2025, Zalando Sans, Stack Sans, Vend Sans),
+or a paid foundry. Variable fonts with width/optical axes give more range from one file.
+Example pairings (starting points, not defaults): PP Editorial New + PP Neue Montreal (luxury) - Clash Display + Satoshi (startup) -
+Google Sans Flex wide + a mono accent (product tech) - a grotesk with a width axis used at two extremes (one-family systems).
+Vary choices between projects; do not default to the same pairing twice in a row; keep a list of faces used per project in memory.
 Fluid display: `font-size: clamp(3rem, 8vw, 9rem); line-height: .92; letter-spacing: -0.03em;`
 
 ## Style catalogue (pick ONE dominant + at most one accent)
@@ -51,6 +66,9 @@ Fluid display: `font-size: clamp(3rem, 8vw, 9rem); line-height: .92; letter-spac
 | Conversion-first landing | Paid traffic, lead gen, local services | single CTA, sticky mobile CTA, proof stack |
 | Premium e-commerce | Fashion, home, beauty | big imagery, quick add, sticky ATC, trust near CTA |
 | Gamified exploration | Campaigns, portfolios | R3F + Rapier physics, easter eggs |
+| Type / grid as hero | Studios, foundries, cultural, B2B with no imagery | huge variable type, visible grid, text-box-trim, scroll-scrubbed weight/width |
+| Deadpan concept, premium craft | Launches, D2C, campaigns that need to be talked about | one absurd or witty idea executed seriously (e.g. Lusion's Oryzo, 2026) |
+| Infinite canvas | Portfolios, archives, galleries | pan/zoom plane, drag inertia, WebGL or CSS transforms, list fallback |
 
 ## Signature interaction menu
 
@@ -59,9 +77,20 @@ list-to-detail morph (View Transitions) - liquid image hover (shader) - draggabl
 day/night scene toggle - live configurator with price - magnetic buttons + custom cursor (gsap.quickTo) - scroll-scrubbed video/image sequence -
 interactive calculator or quiz (lead gen).
 
+## What is winning in 2026 (for references, not copying)
+Awwwards Sites of the Month 2026 were all craft-built WebGL or type-led: Bruno Simon portfolio (3D drivable world), The Renaissance
+Edition (Shopify), Oryzo AI (Lusion, deadpan concept), Floema (Bürocratik), ERA Residence and Son Daven (The First The Last),
+Santioni Spirits (Active Theory), Grids (Obys, grid as hero). Webby 2026 Visual Design: Igloo Inc (Bureaux), FOLLOW.ART.
+Adobe 2026 trends: "Surreal Silliness", "All the Feels", "Local Flavor", and a pushback towards analog, human-made looks.
+Colour: Pantone 2026 was Cloud Dancer (a white); Pantone 2027 is Aqua Splash (14-4812, pale blue-green) - saturated, specific colour is back.
+Build palettes in OKLCH (oklch.com, Evil Martians Harmonizer, Huetone, Leonardo) and check contrast by hand.
+Free assets: Poly Haven (CC0 textures, HDRIs, models), Phosphor / Iconoir / Lucide icons (but never Lucide ticks in tinted circles).
+
 ## Iteration loop (use every time)
 
-1. Diverge: 2-3 radically different directions as routes when the direction is open.
+1. Diverge: run `brainstorm.md` (concept cards), then build the 2-3 strongest as routes when the direction is open.
 2. Screenshot 390px + 1440px; critique as a senior art director: hierarchy, spacing rhythm, contrast, typographic scale, distinctiveness.
 3. Score 1-10 on distinctiveness, clarity of offer, trust, mobile ergonomics, performance; fix everything under 8.
 4. Lock the system into DESIGN.md + tokens once approved; reuse it everywhere.
+5. Slop pass before showing anyone: check the ban list line by line; run `/impeccable critique` or `/impeccable audit` where the
+   Impeccable skill is installed (project scope), and `taste-skill:design-taste-frontend`'s finish gate on flagship pages.

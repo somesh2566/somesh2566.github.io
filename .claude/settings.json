@@ -22,7 +22,9 @@
     "seo-technical-optimization@claude-code-workflows": true,
     "seo-content-creation@claude-code-workflows": true,
     "application-performance@claude-code-workflows": true,
-    "javascript-typescript@claude-code-workflows": true
+    "javascript-typescript@claude-code-workflows": true,
+    "playground@claude-plugins-official": true,
+    "hyperframes@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {

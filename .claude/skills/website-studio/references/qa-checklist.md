@@ -7,6 +7,10 @@ Report each item as PASS / FAIL / NOT CHECKED. Never mark PASS without running i
 - [ ] Matches CLAUDE.md direction (fonts actually loaded, tokens used, no ban-list patterns)
 - [ ] Dark/light handled if the design has both; images have consistent art direction
 - [ ] `design-critic` subagent run; must-fix items applied
+- [ ] Slop pass: no item from the `design-direction.md` ban list (incl. the 2026 tells); no "needs a reason" font used without a written reason;
+      `/impeccable audit` run where the Impeccable skill is installed. (`npx impeccable detect <url>` gives a scored scan but downloads a
+      native engine: run it only with the owner's OK.)
+- [ ] Copy pass: no AI copy tells (`conversion.md`); `taste-skill:taste-copywriting` used on flagship pages
 
 ## Function
 - [ ] All links and nav work (no 404s); forms submit and show success/error states; buttons have hover/focus/active states
@@ -24,10 +28,13 @@ Report each item as PASS / FAIL / NOT CHECKED. Never mark PASS without running i
 - [ ] Contrast AA; alt text; form labels; landmarks; one h1; headings in order
 - [ ] `prefers-reduced-motion` disables movement; site usable with JS off for core content
 - [ ] Tap targets >= 24px
+- [ ] EU-facing site: accessibility statement page linked in the footer (EAA)
 
 ## SEO
 - [ ] Unique title + meta description per page; Open Graph/Twitter image; canonical
 - [ ] sitemap.xml, robots.txt, structured data (Organization / LocalBusiness / Product / FAQ as relevant)
+- [ ] First screen of text says who the site is for and what it offers (AI answers quote it); content is real text, not images
+- [ ] Lighthouse "Baseline features" audit reviewed: anything not yet Baseline has a fallback (`modern-css.md`)
 
 ## Conversion (conversion-reviewer subagent)
 - [ ] Offer understandable in 5 seconds; primary CTA above the fold on mobile; trust near CTA

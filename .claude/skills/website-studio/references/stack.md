@@ -1,24 +1,32 @@
-# Stack decisions and scaffolding (verified Dec 2026)
+# Stack decisions and scaffolding (verified 20 Dec 2026)
 
 ## Decision table
 
 | Situation | Framework | Why |
 | --- | --- | --- |
-| Marketing site, portfolio, landing page, blog, docs | **Astro 6** | Zero JS by default, islands only where needed, best Core Web Vitals |
-| E-commerce (custom), logged-in areas, dashboards, apps | **Next.js 16** (App Router, RSC, Cache Components) | Server components, caching, ecosystem |
+| Marketing site, portfolio, landing page, blog, docs | **Astro 7** (7.5) | Zero JS by default, islands only where needed, best Core Web Vitals |
+| E-commerce (custom), logged-in areas, dashboards, apps | **Next.js 16.5** (App Router, RSC, Cache Components) | Server components, caching, ecosystem |
 | Shopify store | Shopify theme (Liquid, Online Store 2.0) or **Hydrogen** for headless | Merchant can self-manage; use shopify-ai-toolkit skills |
 | Client must edit visually themselves, no dev retainer | Webflow / Framer (design there) | Hand-coded is wrong when the client needs no-code editing |
 | Single quick prototype / artifact / one-pager demo | Plain HTML + CSS + a little JS, or `web-artifacts-builder` | Fastest to share |
 | Existing repo | **Keep its stack** | Never migrate frameworks unasked |
 
-Styling: Tailwind CSS v4 + CSS custom properties as tokens (default), or CSS modules for heavy art direction.
+Styling: Tailwind CSS v4.3 + CSS custom properties as tokens (default), or CSS modules for heavy art direction.
 Components: shadcn/ui (copy-in, owned) on React; native HTML + small islands on Astro.
 Motion: GSAP + ScrollTrigger + Lenis (see motion.md). React UI micro-interactions: Motion (`motion/react`).
-3D: Three.js r18x; React Three Fiber v9 + drei inside React; plain Three.js inside Astro islands (see 3d-webgl.md).
+3D: Three.js r187; React Three Fiber v9 + drei inside React; plain Three.js inside Astro islands (see 3d-webgl.md).
 CMS: Sanity (structured, great DX) or Payload (self-hosted, Next-native); Shopify for commerce; markdown/MDX content collections for small sites.
 Forms: Netlify Forms, Formspree, or a server action -> email (Resend) / Supabase table. Always spam protection (honeypot or Cloudflare Turnstile).
 Hosting: Vercel (Next), Netlify or Cloudflare Pages/Workers (Astro, static). Cloudflare owns Astro since Jan 2026.
+Build tooling: Vite 8 (Rolldown replaces esbuild/Rollup); needs Node 22+.
 Analytics: Plausible or GA4 + Microsoft Clarity (free heatmaps/recordings); PostHog or GrowthBook for A/B tests.
+
+## Astro 7 notes (released 22 Jun 2026; 7.5 current)
+- Rust `.astro` compiler is stricter: unclosed or mis-nested tags are build errors (no auto HTML repair), and whitespace between
+  elements collapses JSX-style, so check inline gaps between links/spans after upgrading.
+- Markdown now uses the Rust processor by default; projects with remark/rehype plugins must add `@astrojs/markdown-remark`.
+- Built-in Fonts API (Astro 6+) for self-hosted fonts with fallbacks; stable CSP; experimental incremental static builds (7.2).
+- Upgrading 6 -> 7: `pnpm dlx @astrojs/upgrade`, then build and diff the HTML of every page.
 
 ## Scaffolding commands (pnpm is installed globally; npm also fine)
 

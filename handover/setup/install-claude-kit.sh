@@ -36,3 +36,4 @@ echo
 echo "MCP servers (user scope, optional):"
 echo "claude mcp add --scope user shadcn -- npx -y shadcn@latest mcp"
 echo "claude mcp add --scope user --transport http vercel https://mcp.vercel.com"
+echo "claude mcp add --scope user --transport http spline https://mcp.spline.design/mcp"
