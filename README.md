@@ -1,10 +1,22 @@
 # Refract studio portfolio
 
-> **Continuing this project (any Claude account or AI tool):** read [HANDOVER.md](HANDOVER.md) on the `handover` branch. It has the Astro source, the Claude skills and agents, the knowledge notes and the open work.
+> **Continuing this project**
+> The current site is the static export on `main`. The older [Astro handover](https://github.com/somesh2566/somesh2566.github.io/blob/handover/HANDOVER.md) predates the latest direct edits. Rebuilding from it would overwrite those edits.
 
 [Website](https://somesh2566.github.io/) · [Selected Work](https://somesh2566.github.io/#range) · [Lab](https://somesh2566.github.io/lab/) · [Attribution](https://somesh2566.github.io/credits/) · [Production files](https://github.com/somesh2566/somesh2566.github.io/tree/refract-production/production)
 
-## Handoff · 18 December 2026
+## Current site
+
+Serve this directory at the domain root with `python -m http.server 4173 --bind 127.0.0.1`. Keep `.nojekyll` for GitHub Pages.
+
+- [Selected Work](https://somesh2566.github.io/#range) uses a light, tilted stack with ten refreshed videos, stills and project sites. Each project has a floating menu and next-project link.
+- [The Lab](https://somesh2566.github.io/lab/) has ten experiments, including the coastal lounge, the particle bottle and the interactive fabric demo.
+- [Packages](https://somesh2566.github.io/#packages) and the Lab quiz share three flexible INR offers. The brief can be downloaded or copied locally.
+- The showroom sites are concepts. Their shops, bookings and forms demonstrate interactions without processing real payments or reservations.
+
+The [production archive](https://github.com/somesh2566/somesh2566.github.io/tree/refract-production/production) includes the design assets, image credits and review material. Keep that directory off the deployed branch.
+
+## Historical handoff · 18 December 2026
 
 The main branch is the ready-to-serve static site. The repository started from the generated Astro output in a1b37a0. These changes were made directly to the exported pages and assets. The original Astro source project was not present. Keep .nojekyll and serve the repository at the domain root. No npm install, server build, API key or external database is required for the public pages.
 

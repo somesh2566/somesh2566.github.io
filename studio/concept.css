@@ -1,5 +1,11 @@
 /* Keep the studio navigation independent of each concept's typography. */
+html {
+  --concept-bottom: max(12px, env(safe-area-inset-bottom));
+  scroll-padding-bottom: calc(68px + var(--concept-bottom));
+}
 nav.concept-bar {
+  position: fixed;
+  left: 16px;
   gap: 2px;
   isolation: isolate;
   backdrop-filter: blur(16px) saturate(1.28);
@@ -8,24 +14,120 @@ nav.concept-bar {
   color: #fff;
   border: 1px solid #ffffff30;
   box-shadow: 0 5px 25px #080d3029;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: var(--concept-bottom);
   font:
     550 0.85rem/1.15 'Bricolage Grotesque Variable',
     system-ui,
     sans-serif;
-  transition:
-    translate 0.42s cubic-bezier(0.22, 0.7, 0.2, 1),
-    opacity 0.32s;
 }
-nav.concept-bar a {
-  min-height: 36px;
+/* Keep a project's own bottom action strip above the switcher on phones. */
+@media (max-width: 899px) {
+  html:has([data-sticky][role="region"]) {
+    scroll-padding-bottom: calc(136px + var(--concept-bottom));
+  }
+  body [data-sticky][role="region"] {
+    bottom: calc(62px + var(--concept-bottom));
+  }
+}
+nav.concept-bar a, nav.concept-bar summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  flex-shrink: 0;
+  font: inherit;
+  letter-spacing: -.01em;
+  padding-inline: 15px;
   gap: 0.55rem;
   transition:
     background-color 0.25s,
     color 0.25s;
 }
+nav.concept-bar summary {
+  display: flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  gap: .45rem;
+}
+nav.concept-bar summary::-webkit-details-marker { display: none; }
+nav.concept-bar summary::before {
+  content: '';
+  width: 14px;
+  height: 5px;
+  border-block: 1.5px solid currentColor;
+  box-sizing: content-box;
+}
+nav.concept-bar summary:focus-visible {
+  outline: 2px solid #ffd23f;
+  outline-offset: 2px;
+}
+nav.concept-bar .project-list {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 9px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(370px, calc(100vw - 28px));
+  max-height: calc(100dvh - 118px - env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: #10154b;
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  padding: 9px;
+  gap: 2px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 8px 32px #080d3040;
+}
+nav.concept-bar .project-list a {
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  white-space: normal;
+  border-radius: 12px;
+}
+nav.concept-bar .project-list .to-work {
+  grid-column: 1 / -1;
+  font-weight: 680;
+  background: #ffffff12;
+  margin-bottom: 4px;
+}
+nav.concept-bar .project-list [aria-current] { color: #ffd23f; }
+nav.concept-bar .project-list [aria-current]::before {
+  content: '';
+  background: currentColor;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
+nav.concept-bar .project-list a:is(:hover, :focus-visible),
+nav.concept-bar summary:is(:hover, :focus-visible),
+nav.concept-bar details[open] summary {
+  background: #ffd23f;
+  color: #10134a;
+}
 nav.concept-bar .to-next {
-  background: #fff1;
+  background: #ffffff12;
+  gap: 11px;
+  padding-inline: 17px 15px;
+  font-weight: 600;
+}
+nav.concept-bar .to-next svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav.concept-bar .to-next svg {
+    transition: transform .24s cubic-bezier(.2, .7, .25, 1);
+  }
+  nav.concept-bar .to-next:is(:hover, :focus-visible) svg {
+    transform: translateX(2px);
+  }
 }
 nav.concept-bar a:hover,
 nav.concept-bar a:focus-visible {
@@ -33,48 +135,42 @@ nav.concept-bar a:focus-visible {
   color: #10134a;
 }
 nav.concept-bar .cb-label {
-  opacity: 0.9;
+  opacity: 0.82;
+  font-weight: 450;
   font-variant-numeric: tabular-nums;
   padding-inline: 1rem;
-}
-nav.concept-bar.is-tucked:not(:focus-within) {
-  transform: none;
-  translate: 0 calc(100% + 42px);
-  visibility: visible;
 }
 @media (max-width: 760px) {
   nav.concept-bar .cb-label {
     display: none;
   }
-  nav.concept-bar a {
-    min-height: 38px;
+  nav.concept-bar a, nav.concept-bar summary {
+    padding-inline: 12px;
+  }
+  nav.concept-bar .to-next {
+    gap: 8px;
+    padding-inline: 14px 12px;
   }
 }
 @media (max-width: 560px) {
-  nav.concept-bar,
-  nav.concept-bar.is-tucked:not(:focus-within) {
+  nav.concept-bar {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  nav.concept-bar .project-list {
+    left: 50%;
     transform: translateX(-50%);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  nav.concept-bar {
-    animation: bar-in 0.45s cubic-bezier(0.22, 0.7, 0.2, 1) backwards;
-  }
-  @keyframes bar-in {
-    from {
-      opacity: 0;
-      translate: 0 8px;
-    }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  nav.concept-bar,
+  nav.concept-bar summary,
   nav.concept-bar a {
     transition: none;
   }
 }
 .behind {
   background: linear-gradient(147deg, #1626c3, #101b96);
+  padding-bottom: calc(6.25rem + var(--concept-bottom));
 }
 .behind .behind-inner {
   row-gap: clamp(2rem, 4.2vw, 4rem);
@@ -175,4 +271,14 @@ nav.concept-bar.is-tucked:not(:focus-within) {
   .behind .behind-cta a:hover {
     translate: none;
   }
+}
+
+nav.concept-bar svg.rf-arrow, .concept-end svg.rf-arrow {
+  display: block;
+  pointer-events: none;
+  flex: none;
+}
+.concept-end span:last-child .rf-arrow {
+  width: clamp(2rem,3.25vw,3.4rem);
+  height: auto;
 }

@@ -1,0 +1,136 @@
+#main #perform :is(.perform-copy, .meter) {
+  align-self: start;
+}
+#main #perform .meter h3 {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.115em;
+}
+#main #perform .perform-copy p:not(.kicker),
+#main #perform .meter-note {
+  text-wrap: balance;
+}
+#main #perform .meter-note {
+  max-width: none;
+}
+@media (min-width: 901px) {
+  #main #perform-title {
+    font-size: min(5.32vw, 4.8rem);
+  }
+}
+#main #perform .vital dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#main #perform .meter-response {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(2.75rem, 1.1em);
+}
+#response-test {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--signal);
+  font: 600 clamp(1rem, 1.55vw, 1.4rem)/1.3 var(--font);
+  letter-spacing: -0.02em;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#response-test::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+#response-test:focus-visible {
+  outline: none;
+}
+#response-test:focus-visible::after {
+  outline: 2px solid var(--signal);
+  outline-offset: 0.25rem;
+  border-radius: 0.25rem;
+}
+#response-test span {
+  border-bottom: 1px solid currentColor;
+  padding-block: 0.14em;
+}
+#response-test svg {
+  width: 1.45em;
+  height: 1.45em;
+  flex: none;
+  overflow: visible;
+}
+#response-test .finger,
+#response-test.measured span,
+#response-test.measured .rays {
+  display: none;
+}
+#response-test.measured {
+  margin-right: 0.6rem;
+  font-size: 0.94rem;
+}
+#response-test:active {
+  color: var(--paper);
+}
+@media (hover: hover) {
+  #response-test:hover {
+    color: var(--paper);
+  }
+}
+@media (pointer: coarse) {
+  #response-test .finger {
+    display: block;
+  }
+  #response-test .cursor {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  #response-test {
+    font-size: clamp(0.875rem, 4.1vw, 1rem);
+  }
+  #main #perform .vital {
+    padding-block: 1rem;
+  }
+  #main #perform .vital dt span {
+    font-size: clamp(0.75rem, 3.4vw, 0.83rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #response-test.in-view:not(.measured) svg {
+    animation: meter-point 1.75s 0.25s 2;
+  }
+  #response-test.in-view .rays {
+    animation: meter-flash 1.75s 0.25s 2;
+  }
+  @keyframes meter-point {
+    0%,
+    48%,
+    100% {
+      transform: none;
+    }
+    20% {
+      transform: translate(0.14em, 0.15em);
+    }
+    36% {
+      transform: translate(-0.05em, -0.06em) scale(0.91);
+    }
+  }
+  @keyframes meter-flash {
+    0%,
+    45%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    32% {
+      opacity: 0;
+    }
+  }
+}

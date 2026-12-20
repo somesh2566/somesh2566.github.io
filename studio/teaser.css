@@ -1,0 +1,45 @@
+#main #perform .lab-link { border-top: 0; }
+#perform .teaser-glass {
+  /* Feather the moving grains into the page, leaving the glass fully lit. */
+  --sides: linear-gradient(to right,
+    transparent, rgb(0 0 0 / .05) 3%, rgb(0 0 0 / .45) 9%,
+    rgb(0 0 0 / .92) 15%, black 19% 81%, rgb(0 0 0 / .92) 85%,
+    rgb(0 0 0 / .45) 91%, rgb(0 0 0 / .05) 97%, transparent);
+  --ends: linear-gradient(to bottom, transparent, black 5% 95%, transparent);
+  -webkit-mask-image: var(--sides), var(--ends);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--sides), var(--ends);
+  mask-composite: intersect;
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #0b1366;
+  aspect-ratio: .76;
+  max-height: 90svh;
+}
+#main #perform .teaser-glass img {
+  position: absolute;
+  width: 100%;
+  height: 108.5%;
+  top: -4.25%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#perform .teaser-glass iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .65s ease;
+}
+#perform .teaser-glass iframe.live { opacity: 1; }
+@media (max-width: 900px) {
+  #perform .teaser-glass { aspect-ratio: 1.04; max-height: 62svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #perform .teaser-glass iframe { display: none; }
+}

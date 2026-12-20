@@ -72,7 +72,7 @@ gate.addEventListener('click', async () => {
       gate.textContent = '3D needs WebGL 2';
       return;
     }
-    const { setup } = await import('./alder.js');
+    const { setup } = await import('./alder.js?v=2');
     room = await setup(tour, surface, (e) => {
       if (e.total)
         gate.textContent = 'Opening lounge · ' + Math.round((100 * e.loaded) / e.total) + '%';

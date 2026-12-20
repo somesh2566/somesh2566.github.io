@@ -53,6 +53,60 @@
 .manifesto em {
   color: var(--ink-soft);
 }
+.listening-intro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.listening-intro .manifesto {
+  text-wrap: balance;
+}
+.listening-sketches {
+  position: relative;
+  flex: 1;
+  margin-top: 1.2rem;
+  color: var(--klein);
+  pointer-events: none;
+  --unit: clamp(2rem, 3.1vw, 3.2rem);
+}
+.listening-sketches::before {
+  content: "";
+  position: absolute;
+  inset: -20% -12% -38% -18%;
+  background: radial-gradient(circle, currentColor 0.8px, transparent 1px) center / 24px 24px;
+  mask-image: radial-gradient(ellipse closest-side, black 25%, transparent);
+  opacity: .13;
+}
+.listening-sketches svg {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--size) * var(--unit));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  translate: -50% -50%;
+  rotate: var(--tilt);
+  opacity: .17;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .listening-sketches svg {
+    transition: opacity .38s ease-out, transform .48s cubic-bezier(.2,.7,.2,1);
+  }
+}
+@media (max-width: 900px) {
+  .listening-sketches {
+    flex: none;
+    height: clamp(6rem, 23vw, 9rem);
+    --unit: clamp(1.55rem, 6.8vw, 2.35rem);
+  }
+  .listening-sketches::before {
+    inset: -12% -10% -20%;
+    background-size: 17px 17px;
+  }
+}
 #main .notes {
   display: grid;
   margin: 0;
@@ -250,6 +304,38 @@
   font-weight: 490;
   line-height: 1.1;
   letter-spacing: -0.04em;
+  position: relative;
+  justify-self: start;
+  isolation: isolate;
+}
+#process .step-body h3::before {
+  content: '';
+  position: absolute;
+  inset: .04em -.15em -.05em;
+  z-index: -1;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+#process .step[aria-current] h3::before {
+  transform: scaleX(1);
+}
+#main #process .step[aria-current] :is(.step-n, .step-time) {
+  color: var(--klein);
+}
+#main #process .step[aria-current] .step-body p:last-child {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #process .step-body h3::before {
+    transition: transform 160ms ease-out;
+  }
+  #process .step[aria-current] h3::before {
+    transition: transform 360ms cubic-bezier(.2,.76,.28,1);
+  }
+  #process .step :is(.step-n, p) {
+    transition: color 240ms ease;
+  }
 }
 #main .step-time {
   grid-area: 1/2;
@@ -745,7 +831,7 @@ html body.menu-open .site-header {
 }
 @media (max-width: 760px) {
   #main .hero .hero-lede {
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   #main .hero .hero-actions .btn-ghost {
     min-height: 2.35rem;

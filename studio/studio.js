@@ -26,18 +26,18 @@ if (home) {
 const preview = document.querySelector('.lab-preview');
 if (preview) {
   const links = Array.from(document.querySelectorAll('.hero-match a'));
-  const images = [
-    '/lab/lounge/preview.webp',
-    '/lab/hand/poster-800.webp',
-    '/lab/particles/poster.webp',
-    '/lab/cloth/poster.webp',
-    '/lab/depth/terrace-lanterns-900.webp',
-    '/media/atelier-vela/coast-black-sand-800.webp',
-    '/lab/ar/poster-600.webp',
-    '/media/grain-and-ground/bread-loaf-800.webp',
-    '/media/tidewatch/ocean-teal-800.webp',
-    '/media/maison-lumen/dinner-sunset-800.webp',
-  ];
+  const images = {
+    '#walk-around': '/lab/lounge/preview.webp?v=2',
+    '#hand-control': '/lab/hand/poster-800.webp',
+    '#particle-product': '/lab/particles/poster.webp',
+    '#living-fabric': '/lab/cloth/poster.webp?v=4',
+    '#depth-photo': '/lab/depth/terrace-lanterns-900.webp',
+    '#in-your-room': '/lab/ar/poster-600.webp',
+    '#list-to-detail': '/media/grain-and-ground/bread-loaf-800.webp',
+    '#liquid-image': '/media/tidewatch/ocean-teal-800.webp',
+    '#before-after': '/media/maison-lumen/dinner-sunset-800.webp',
+    '#site-quiz': '/studio/quiz.webp',
+  };
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const toggles = Array.from(document.querySelectorAll('[data-motion-toggle]'));
   const stopped = () =>
@@ -94,7 +94,7 @@ if (preview) {
     preview.href = link.hash;
     const img = new Image();
     img.alt = '';
-    img.src = images[i] || '/studio/quiz.webp';
+    img.src = images[link.hash];
     try {
       await img.decode();
     } catch {

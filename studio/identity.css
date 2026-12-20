@@ -87,6 +87,7 @@ body .footer-links a:hover {
   }
   body .site-header .header-cta svg {
     width: 1rem;
+    height: 1rem;
   }
   body .site-header .logo {
     font-size: 1.27rem;
@@ -159,11 +160,7 @@ body .footer-links a:hover {
     font-size: 1.55rem;
     font-weight: 450;
   }
-  body .site-header nav li a:before {
-    content: '↗';
-    order: 1;
-    font: 1rem system-ui;
-  }
+  body .site-header nav li a .rf-arrow { display: block; width: 20px; height: 20px; }
   #main .hero {
     --art: clamp(13rem, 37svh, 27rem);
     --scene: min(138vw, 780px);
@@ -249,3 +246,18 @@ body .footer-links a:hover {
     top: 5.65rem;
   }
 }
+
+svg.rf-arrow {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.site-header nav li a .rf-arrow { display: none; }
+button > .rf-arrow { display: block; margin: auto; }
+#range .card-cta .rf-arrow { display:block; width: 1rem; height: 1rem; }
+#range .deck-controls .rf-arrow { display: block; }
+.preview-step .rf-arrow, .tour-controls .rf-arrow { width: 20px; height: 20px; }
+.lab-preview .rf-arrow { display: block; width: 23px; height: 23px; }
+.use-link { align-items: center; }
+.use-link .rf-arrow { display: block; }

@@ -1,0 +1,231 @@
+/* Maison Lumen — a day seen from the same point on the headland. */
+.ml .mast {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  column-gap: 12px;
+}
+.ml .mast .times { display: block; grid-column: 2; }
+.ml .mast .book-toggle { justify-self: end; }
+.ml .mast.is-solid .brand-art { filter: brightness(.17); }
+.ml .mast:not(.is-solid) .times a { text-shadow: 0 1px 7px #121219cc; }
+.ml .arrival-ph img:not(.is-ai) { object-position: 50% 50%; }
+.ml .arrival-ph:after {
+  background: linear-gradient(180deg,#0e121c70,transparent 28%,transparent 65%,#0d101985),
+    radial-gradient(ellipse at 50% 43%,#14141b73,transparent 65%);
+}
+.ml .day .frames img, .ml .day .chapter-scene > img { object-position: 62% 50%; }
+.ml .day .frames:after, .ml.ml-photo .day .chapter-scene:after {
+  background: linear-gradient(180deg,#0a101ba6,transparent 23%),
+    linear-gradient(90deg,#10101aba,#10101a7a 32%,transparent 61%);
+}
+.ml .hour .visually-hidden {
+  display: inline; position: static; clip-path: none; margin: 0;
+  white-space: normal; width: auto; height: auto;
+}
+.ml .day {
+  position:relative;
+  overflow:clip;
+  --print-size:min(21vw,28svh,295px);
+  --print-bottom:max(80px,10.5svh);
+  --print-space:calc(var(--print-bottom) + var(--print-size) * 1.32 + 1.4rem);
+}
+.ml .chapter .hour { opacity: 1; text-transform: uppercase; font-size:.8rem; letter-spacing:.15em; margin-bottom:1.05rem; }
+/* Hold the original caption position for the reverse fade. The lower edge
+   remains the chapter boundary, preserving the forward scroll. */
+.ml.is-cinematic .chapter { min-height:140svh; }
+.ml.is-cinematic .chapter-layer {
+  position:absolute; inset:-100svh 0 0; pointer-events:none;
+}
+.ml.is-cinematic .chapter .copy-inner {
+  transform:none; transition:opacity .65s var(--ease);
+}
+.ml.is-cinematic .chapter.is-current .copy-inner { pointer-events:auto; }
+.ml:not(.is-cinematic) .chapter-layer { position:relative; }
+.ml.ml-js:not(.is-cinematic) .chapter .lumen-album {
+  position:absolute; inset:0; height:auto; margin:0; opacity:1; transform:none;
+}
+.ml .chapter .copy { align-items: center; }
+.ml .day .chapter .copy-inner {
+  width: 42vw; box-sizing: content-box; max-width: 32rem;
+  padding: max(5.2rem,11svh) 0 var(--print-space) var(--margin);
+}
+.ml .chapter .copy-inner .text { max-width: 39ch; text-wrap: pretty; font-size:clamp(.97rem,1.16vw,1.14rem); line-height:1.5; }
+.ml .chapter h2 { text-wrap: balance; font-size: clamp(2.22rem,min(4vw,6.85svh),4.2rem); margin-bottom:1rem; }
+.lumen-album { display: none; }
+.ml-js .lumen-album {
+  display: block; position: sticky; top: 0; height: 100svh; margin-bottom: -100svh;
+  z-index: 3; pointer-events: none; overflow: clip; perspective: 1100px;
+  opacity:var(--album-reveal,0);
+  transform:translate3d(0,var(--album-shift,0px),0);
+}
+.lumen-album .print {
+  --w: var(--print-size);
+  position:absolute; width:var(--w);
+  left:calc(var(--margin) + var(--w) * .18); bottom:var(--print-bottom);
+  box-sizing: border-box; margin: 0; border: 0; border-radius: 1px;
+  background: #fcf8ee; color:#443b2c; padding:calc(var(--w) * .054) calc(var(--w) * .054) 0;
+  display: block; cursor: zoom-in; box-shadow: 0 2px 4px #21130338,0 12px 30px #130d0942;
+  opacity: 0; pointer-events:none;
+  transform: translate(22%,25%) rotate(14deg) scale(.94);
+  font: italic clamp(.74rem, min(1.25vw,2.1svh), 1.14rem)/1.15 Georgia,serif;
+}
+.print img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; display:block; }
+.print span { display:grid; place-items:center; height:calc(var(--w) * .2); }
+.print:nth-child(1) { --angle:-5deg; --x:-4%; --y:-4%; }
+.print:nth-child(2) { --angle:6deg; --x:6%; --y:0%; }
+.print:nth-child(3) { --angle:-9deg; --x:0%; --y:-2%; }
+.print:nth-child(4) { --angle:3deg; --x:-1%; --y:0%; }
+.lumen-album .print.placed {
+  opacity:1;
+  transform:translate(var(--x),var(--y)) rotate(var(--angle)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+}
+.lumen-album .print:not([inert]) { pointer-events:auto; }
+.lumen-album .print:focus-visible { outline:2px solid #fff; outline-offset:6px; }
+@media (prefers-reduced-motion:no-preference) {
+  .lumen-album .print { transition:transform .76s cubic-bezier(.19,1,.32,1), opacity .42s, translate .3s; }
+  .lumen-album .print:hover { transition-duration:.28s; translate:0 -5px; }
+
+}
+.ml .rooms { padding-block:clamp(4.5rem,7.5vw,8rem); }
+#rooms #rooms-title {
+  max-width:none;
+  text-align:center;
+  font-size:clamp(2.7rem,4vw,4rem);
+  margin:0 0 clamp(2rem,3.2vw,3.4rem);
+  line-height:1.06;
+  text-wrap:balance;
+}
+.ml .room-list { gap: 3rem clamp(1.3rem,2vw,2rem); align-items:stretch; }
+.ml .room-list .room { margin:0; display:flex; flex-direction:column; }
+.ml .room-list .view { width:100%; aspect-ratio:4/3; margin:0 0 1.55rem; }
+.ml .room-list .view img, .ml .table-ph img, .ml .inc-a img { filter:none; object-position: center; }
+.ml .room-text { margin-bottom:1.25rem; text-wrap:pretty; }
+.ml .room-price { margin-top:auto; }
+.ml .table { background:#25212a; padding-block:clamp(4rem,8vw,8rem); }
+.ml .table-ph, .ml .inc-a { position:relative; }
+.ml .inc-a { scroll-margin-block-start:max(110px,17svh); }
+.ml .table-ph img { aspect-ratio:4/5; }
+.ml .inc-a img { width:100%; aspect-ratio:2.06; height:auto; object-fit:cover; }
+.ml .see-photo {
+  position:absolute; inset:0; width:100%; height:100%; padding:0; background:transparent;
+  border:none; cursor:zoom-in; display:none;
+}
+.ml-js .see-photo { display:block; }
+.ml .inc-a .see-photo:has(canvas) { touch-action:pan-y pinch-zoom; }
+.ml .inc-a .see-photo canvas {
+  position:absolute; inset:0; width:100%; height:100%; opacity:0; pointer-events:none;
+  transition:opacity .45s;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ml .inc-a .see-photo canvas.ready { opacity:1; }
+}
+.see-photo span {
+  position:absolute; bottom:13px; right:13px; display:grid; place-items:center;
+  width:32px; height:32px; border-radius:50%; background:#14121070;
+  border:1px solid #ffffffb0; color:white; transition: background .25s;
+}
+.see-photo:is(:hover,:focus-visible) span { background:#141210dc; }
+.see-photo span:before, .see-photo span:after {
+  content:''; width:12px; height:1px; grid-area:1/1; background:currentColor;
+}
+.see-photo span:after { rotate:90deg; }
+.ml .see-photo:focus-visible { outline:3px solid white; outline-offset:-6px; }
+#lumen-photo { border:0; margin:auto; padding:10px; background:#fcf8ee; color:#302818; max-width:94vw; box-sizing:border-box; }
+#lumen-photo::backdrop { background:#090c11da; backdrop-filter:blur(6px); }
+#lumen-photo img { max-width:calc(94vw - 20px); width:auto; height:auto; max-height:76svh; display:block; }
+#lumen-photo p { margin:14px auto 6px; text-align:center; font:italic 1.1rem Georgia,serif; }
+#lumen-photo button { position:absolute; top:20px; right:20px; border:0; border-radius:50%; background:#141210a0; color:white; display:grid; place-items:center; width:44px; height:44px; cursor:pointer; }
+html:has(#lumen-photo[open]) { overflow:hidden; }
+@media (min-width: 640px) and (max-width: 979px) {
+ .ml .room-list { grid-template-columns:1fr; }
+ .ml .room-list .room { display:grid; grid-template-columns:1fr 1fr; column-gap:1.75rem; grid-template-rows:auto auto auto auto; }
+ .ml .room-list .view { margin:0; align-self: center; grid-row:1/5; }
+ .ml .table-grid { grid-template-columns:1fr 1fr; align-items:center; gap:1.7rem; }
+ .ml #table-title { font-size:clamp(2rem, 4.3vw, 2.45rem); margin-bottom:.9rem; }
+ .ml .table-copy > p { font-size:.94rem; line-height:1.42; }
+ .ml .table-copy .menu-label { margin-top:1.1rem; font-size:.8rem; }
+ .ml .table-copy .menu { margin:.68rem 0 1rem; }
+ .ml .table-copy .menu li { font-size:clamp(1.15rem, 2.2vw, 1.3rem); padding:.5rem 0; }
+ .ml .table-copy .table-meta { font-size:.875rem; }
+ .ml .table-ph img { aspect-ratio:3/4; }
+}
+@media (max-width: 859px) {
+ .ml .mast { padding-inline:16px; }
+ .ml .mast .mark { width:min(19vw,141px); }
+ .ml .times a { font-size:.84rem; padding-inline:.5rem; }
+ .ml .mast .book-toggle { font-size:.82rem; letter-spacing:.02em; padding-inline:.75rem; }
+}
+@media (min-width: 640px) and (max-width:759px) {
+ .ml.ml-photo .chapter .copy-inner { background:none; }
+ .ml .day .chapter h2 { font-size:2.18rem; }
+}
+@media (min-width:980px) and (min-height:556px) and (max-height:735px) {
+ .ml .day .chapter h2 { font-size:min(4.6vw,7.4svh); }
+}
+@media (max-width:639px) {
+ .ml .mast { display:flex; flex-wrap:wrap; gap:0; padding:.5rem 1rem; }
+ .ml .mast .mark { width:min(39vw,150px); }
+ .ml .mast:not(.past-hero) :is(.mark,.book-toggle) { display:none; }
+ .ml .mast .times { order:3; width:100%; }
+ .ml .mast .times ol { justify-content:space-between; max-width:23rem; margin:auto; }
+ .ml .mast .times a { padding:.7rem .48rem; font-size:.86rem; }
+ .ml .mast .book-toggle { min-height:38px; padding:0 .66rem; }
+ .ml .arrival-ph img:not(.is-ai) { object-position:57% center; }
+ .ml .day { --print-size:min(35vw,16svh); --print-bottom: max(61px,8svh); --print-space:calc(var(--print-bottom) + var(--print-size) * 1.30 + 1rem); }
+ .ml .chapter .copy { align-items:flex-end; }
+ .ml.ml-photo .day .chapter .copy-inner {
+    background:none; width:100%; max-width:none;
+    padding:0 var(--margin) var(--print-space); box-sizing:border-box;
+ }
+ .ml .chapter .hour { margin-bottom:.68rem; font-size:.72rem; }
+ .ml .chapter h2[id] { font-size:clamp(1.78rem,7.7vw,2.28rem); margin-bottom:.62rem; max-width:19ch; }
+ .ml .chapter .copy-inner .text { font-size:.94rem; max-width:none; }
+ .ml .chapter-scene { background:#101923; }
+ .ml .day .frames img, .ml .day .chapter-scene > img { object-position:76% center; top:4%; height:76%; }
+ .ml .day .frames:after, .ml.ml-photo .day .chapter-scene:after {
+   background:linear-gradient(#080e1861,transparent 18%,transparent 32%,#0a121cb3 46%,#0a121cce 59%,#101923 80%);
+ }
+ .lumen-album .print { font-size:.78rem; }
+ .ml .room-list .view { margin-bottom:1.1rem; }
+ #rooms #rooms-title { text-align:left; font-size:clamp(1.87rem,8.2vw,2.65rem); }
+ #rooms { padding-top:8rem; }
+ .ml .room-text { max-width:none; }
+ .ml .table-grid { gap:2rem; }
+ .ml .table-ph img { aspect-ratio:4/5; }
+ .ml .inc-a img { aspect-ratio:4/3; object-position:40% center; }
+}
+@media (max-height:690px) and (max-width:639px) {
+ .ml .day { --print-size:min(30vw,14svh); --print-space:calc(var(--print-bottom) + var(--print-size) * 1.26 + .8rem); }
+ .lumen-album .print { font-size:.64rem; }
+ .ml .chapter .hour { margin-bottom:.45rem; }
+ .ml .chapter .copy-inner .text { font-size:.9rem; line-height:1.4; }
+ .ml .chapter h2[id] { font-size:1.63rem; margin-bottom:.48rem; max-width:none; }
+ .ml .day .frames img, .ml .day .chapter-scene > img { top:10%; height:61%; }
+ .ml .day .frames:after, .ml.ml-photo .day .chapter-scene:after { background:linear-gradient(transparent 28%,#0a121cc7 39%,#101923 71%); }
+}
+@media (max-height:555px) {
+ .ml .day { --print-size:min(17vw,22svh); --print-bottom:7svh; --print-space:calc(var(--print-bottom) + var(--print-size) * 1.28 + .75rem); }
+ .ml .chapter h2[id] { font-size:1.8rem; margin-bottom:.48rem; }
+ .ml .chapter .hour { margin-bottom:.5rem; }
+ .ml .chapter .copy-inner .text { font-size:.9rem; line-height:1.3; }
+ .ml .day .chapter .copy-inner { padding-top:4.1rem; width:49vw; }
+ .lumen-album .print { font-size:.63rem; }
+}
+
+@media (min-width:980px) {
+ .ml #table-title { font-size:clamp(2.65rem,4vw,3.75rem); line-height:1.05; margin-bottom:1.2rem; }
+ .ml .table-copy .menu-label { margin-top:1.75rem; }
+ .ml .table-copy .menu { margin:.8rem 0 1.35rem; }
+ .ml .table-copy .menu li { padding:.76rem 0; font-size:clamp(1.3rem,1.8vw,1.65rem); }
+ .ml .table-ph { max-height: min(76svh,760px); overflow:hidden; }
+ .ml .table-ph img { aspect-ratio:4/5; max-height:min(76svh,760px); }
+}
+@media (max-width:639px) {
+ .ml .chapter .copy-inner { padding-left:var(--margin); }
+ .ml .is-solid .times a:after { transition-duration:.23s; }
+}
+.ml .view img.is-ai, .ml .inc-a img.is-ai, .ml .table-ph img.is-ai { filter:none; }
+.ml :is(.view,.table-ph,.inc-a) img { pointer-events:none; }
+@media(prefers-reduced-motion:reduce) {
+ .ml .mast, .ml .times a:after, .ml .mast a, .ml .book-toggle { transition:none; }
+}

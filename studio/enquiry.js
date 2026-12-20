@@ -55,7 +55,7 @@ if (document.querySelector('[data-hero]')) {
     const far = Math.abs(target.getBoundingClientRect().top) > innerHeight * 3;
     target.scrollIntoView({ behavior: reduced.matches || far ? 'instant' : 'smooth' });
   });
-  const steps = document.querySelectorAll('.notes li,.step,.pk,.lab-teaser,.meter,.manifesto');
+  const steps = document.querySelectorAll('.notes li,.pk,.lab-teaser,.meter,.manifesto');
   const appear = new IntersectionObserver(
     (entries) => {
       for (const e of entries)
@@ -67,6 +67,31 @@ if (document.querySelector('[data-hero]')) {
     { rootMargin: '0px 0px -4%' },
   );
   steps.forEach((el) => appear.observe(el));
+}
+
+// Keep a single process step in focus without pinning or snapping the scroll.
+const processList = document.querySelector('#process .steps');
+if (processList) {
+  const rows = [...processList.children];
+  let current, frame;
+  const highlight = () => {
+    frame = 0;
+    const readingLine = innerHeight * .44;
+    const bounds = processList.getBoundingClientRect();
+    if (bounds.top > innerHeight || bounds.bottom < 0) return;
+    const next = rows.find(row => row.getBoundingClientRect().bottom > readingLine) || rows.at(-1);
+    if (current === next) return;
+    current?.removeAttribute('aria-current');
+    next.setAttribute('aria-current', 'step');
+    current = next;
+  };
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(highlight);
+  }
+  schedule();
+  new ResizeObserver(schedule).observe(processList);
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
 }
 
 function meter(type, slug, onEntries) {
@@ -83,7 +108,6 @@ function meter(type, slug, onEntries) {
   listener.observe({
     type,
     buffered: true,
-    ...(type === 'event' ? { durationThreshold: 16 } : {}),
   });
   if (slug === 'cls') set('0.000');
 }
@@ -93,8 +117,7 @@ meter('largest-contentful-paint', 'lcp', (entries, set) =>
 let first = 0,
   last = 0,
   score = 0,
-  worst = 0,
-  delay = 0;
+  worst = 0;
 meter('layout-shift', 'cls', (entries, set) => {
   for (const entry of entries) {
     if (entry.hadRecentInput) continue;
@@ -108,19 +131,6 @@ meter('layout-shift', 'cls', (entries, set) => {
   }
   set(worst.toFixed(3));
 });
-meter('event', 'inp', (entries, set) => {
-  for (const e of entries) if (e.interactionId) delay = Math.max(delay, e.duration);
-  if (delay) set(Math.round(delay) + ' ms');
-});
-document.addEventListener(
-  'click',
-  () => {
-    const o = document.querySelector('[data-vital="inp"] output');
-    if (o?.textContent === 'Waiting for input') o.textContent = 'No sample yet';
-  },
-  { once: true },
-);
-
 const form = document.querySelector('[data-form]');
 if (form) {
   const fields = form.elements;
@@ -138,7 +148,6 @@ if (form) {
     'particle-product': 'A million points of light',
     'living-fabric': 'Fabric you can touch',
     'depth-photo': 'A photo with real depth',
-    'mood-match': 'Say it in your own words',
     'in-your-room': 'See it in your room',
     'list-to-detail': 'List to detail',
     'liquid-image': 'Liquid image',
@@ -156,25 +165,11 @@ if (form) {
         ? 'Package · ' + pkg
         : 'Inspired by ' + inspiration;
     const type = fields.namedItem('type');
-    if (pkg) type.selectedIndex = [1, 2, 0, 3][packageNames.indexOf(pkg)];
+    if (pkg) type.value = pkg === 'Store' ? 'An online shop' : 'A new website';
   }
-  function updateBudget(currency) {
-    const ranges =
-      currency === 'inr'
-        ? ['Under ₹1 lakh', '₹1–4 lakh', '₹4–10 lakh', '₹10 lakh or more']
-        : ['Under $5k', '$5k to $15k', '$15k to $40k', '$40k or more'];
-    budget.replaceChildren(...['Not sure yet', ...ranges].map((v) => new Option(v)));
-    status.textContent = '';
-  }
-  // The existing currency selector runs after this module.
-  const currency = document.querySelector('[data-cur="inr"]');
-  const reflect = () =>
-    updateBudget(currency.getAttribute('aria-pressed') === 'true' ? 'inr' : 'usd');
-  new MutationObserver(reflect).observe(currency, {
-    attributes: true,
-    attributeFilter: ['aria-pressed'],
-  });
-  reflect();
+  const levels = ['Not sure yet', 'Under ₹20,000', '₹20,000–₹34,999', '₹35,000–₹59,999', '₹60,000 or more'];
+  budget.replaceChildren(...levels.map(v => new Option(v)));
+  if (pkg) budget.selectedIndex = {Starter:2, Growth:3, Store:4}[pkg];
   const brief = () => {
     const data = new FormData(form);
     return (
