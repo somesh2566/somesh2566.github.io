@@ -16,6 +16,40 @@ import {
 import { t as GLTFLoader } from '/_astro/GLTFLoader.2IYHVqh-.js';
 import { t as RoomEnvironment } from '/_astro/RoomEnvironment.C1lpija6.js';
 
+async function loadCoast() {
+  const photo = new Image();
+  photo.src = '/lab/lounge/coast.webp';
+  await photo.decode();
+  const coast = new CanvasTexture(photo);
+  coast.colorSpace = 'srgb';
+  coast.anisotropy = 4;
+  const view = new Basic({ map: coast, toneMapped: false });
+  // Project the panorama along sightlines through the glazing. The horizon
+  // stays at eye level and the mullions move against the distant headland.
+  view.onBeforeCompile = (shader) => {
+    shader.vertexShader = 'varying vec3 pane;\n' + shader.vertexShader.replace(
+      '#include <project_vertex>',
+      '#include <project_vertex>\npane = (modelMatrix * vec4(transformed,1.)).xyz;'
+    );
+    shader.fragmentShader = 'varying vec3 pane;\n' + shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      `
+      vec3 sight = normalize(pane - cameraPosition);
+      vec2 azimuth = normalize(sight.xz);
+      float u = .5 - .497 * azimuth.y;
+      float v = .492 + .66 * sight.y * inversesqrt(1. + .82 * sight.y * sight.y);
+      vec3 outside = texture2D(map, vec2(u,v)).rgb;
+      // Window light and a soft, warm reflection at oblique angles.
+      float grazing = pow(1. - abs(sight.x), 3.);
+      float glow = smoothstep(.43, 1., azimuth.y);
+      diffuseColor.rgb *= outside * vec3(1.24,1.19,1.13)
+        + vec3(1.,.89,.72) * (.012 + .055 * grazing + .025 * glow);
+      `
+    );
+  };
+  return view;
+}
+
 export async function setup(tour, canvas, progress) {
   const renderer = new WebGLRenderer({
     canvas,
@@ -53,7 +87,10 @@ export async function setup(tour, canvas, progress) {
   const bounce = new PointLight(0xffe4cb, 2.65, 5, 2);
   bounce.position.set(-0.9, 2.05, 1.25);
   scene.add(sun, daylight, lamp, fill, bounce);
-  const model = (await new GLTFLoader().loadAsync('/lab/lounge/alder.glb', progress)).scene;
+  const [{ scene: model }, coast] = await Promise.all([
+    new GLTFLoader().loadAsync('/lab/lounge/alder.glb', progress),
+    loadCoast().catch(() => null),
+  ]);
   scene.add(model);
   // Room-scale ambient occlusion and indirect light falloff for the fixed furnishings.
   // Coordinates are in the same world space as the geometry. Keep clear of material UVs.
@@ -92,6 +129,20 @@ export async function setup(tour, canvas, progress) {
       }else{
         ao*=.58+.42*smoothstep(.0,.38,floorDist);
         ao*=.72+.28*smoothstep(.0,.23,3.30-pos.y);
+        if(pos.x< -3.45){
+          // Contact shadows in the recess and grain along the oak rails.
+          vec2 trim=abs(pos.zy-vec2(0.,1.58))-vec2(2.53,1.246);
+          float edgeDistance=length(max(trim,vec2(0.)));
+          if(pos.x< -3.53)
+            ao*=.63+.37*smoothstep(.0,.135,edgeDistance);
+          if(max(trim.x,trim.y)<.035 && pos.x> -3.54){
+            bool rail=abs(pos.y-1.58)>1.19 || abs(pos.y-2.33)<.06;
+            vec2 axis=rail?pos.zy:pos.yz;
+            float grain=axis.y+.005*sin(axis.x*3.+axis.y*7.)+.002*sin(axis.x*7.+axis.y*25.);
+            float fine=1.-smoothstep(.001,.006,fwidth(grain));
+            ao*=.97+sin(167.*grain+sin(72.*grain)*2.)*.045+.04*fine*sin(760.*grain);
+          }
+        }
         if(abs(pos.z)>3.19)ao*=.52+.48*smoothstep(.0,.62,3.7-abs(pos.x));
         if(pos.z< -3.19)ao*=.5+.5*smoothstep(.0,.32,length(max(abs(pos.xy-vec2(0.,1.84))-vec2(.94,.805),0.)));
         if(pos.x>3.18 && pos.z<1.55){
@@ -113,9 +164,20 @@ export async function setup(tour, canvas, progress) {
     surfaces = [];
   model.traverse((o) => {
     if (!o.isMesh) return;
+    if (o.name === 'Mullion') {
+      // Seat the vertical bars in the sill and lintel.
+      o.scale.y = .95;
+      o.position.y = 1.58;
+    }
     if (o.name.startsWith('View')) {
-      o.material = new Basic({ map: o.material.map, toneMapped: false });
-      o.material.color.multiplyScalar(2.1);
+      if (coast) {
+        // Keep the surface just behind the frame, even when looking sideways
+        // from beside the window. The original distant plane had visible edges.
+        o.position.x = -3.74;
+        o.material = coast;
+      } else {
+        o.material = new Basic({ map: o.material.map, toneMapped: false });
+      }
       return;
     }
     o.castShadow = !/^(Ceiling|Floor|Plaster|Carpet|Rug|Ribbon|Trim|Lamp|Bulb)/.test(o.name);

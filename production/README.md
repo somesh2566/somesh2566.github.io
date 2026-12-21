@@ -2,7 +2,15 @@
 
 This branch adds production material to the published snapshot. Keep this directory off the deployed branch. The deployable site lives on [main](https://github.com/somesh2566/somesh2566.github.io). For project status, limitations and a change log, see [the handoff](../README.md).
 
-## Contents
+## Current Refract release
+
+The site at the root matches the published static export. The [Refract vectors](design/Refract) and [ten project logos](design/Projects) are the approved artwork. The [review directory](review/refresh) contains the downloadable Review.html gallery, updated visuals, [pricing research](review/refresh/Pricing.md) and [image credits](review/refresh/Image-credits.md).
+
+To refresh the portfolio clips, serve the root on port 4173. From production/tools on Windows, run `npm ci`, then `node selected.cjs --all` or pass individual project slugs. Review the videos and posters in `refreshed/` before copying the chosen files into the matching site folders. Run `node qa-selected.cjs` to test the deck in Chrome.
+
+The earlier tools and scenes below are preserved for reference. They predate this release and may generate earlier designs.
+
+## Previous archive contents
 
 - scenes contains the packed Blender 5.2 scenes for The Alder and Pop Fizz. Open them directly in Blender. The final book bindings and runtime lighting are added separately in tools/bindings.cjs and studio/alder.js. The square Vessel bottle can be regenerated with tools/square.py.
 - tools contains the scene generators, logo outlines and can label recipes, local room asset inputs, HTML inputs for the logo pass, preview generation scripts, browser checks and dependency manifests. Room assets are from Poly Haven. Attribution links are on the [credits page](https://somesh2566.github.io/credits/).

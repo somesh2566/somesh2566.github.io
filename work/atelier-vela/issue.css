@@ -1,0 +1,137 @@
+/* The printed issue. Scale the type to the paper, independently of the viewport. */
+.av .mag-page {
+  container-type: inline-size;
+  box-shadow: 1px 1px #dbcdbb, 3px 2px #bdb3a4, 4px 3px #eee4d5, 5px 4px #938779, 10px 24px 46px -12px #09071d99;
+}
+.av .mag-page::after {
+  background: linear-gradient(90deg,#110d212e,transparent 1.4%,#fff2 2.4%,#08072124 2.9%,transparent 4.2%),
+              linear-gradient(180deg, #e8ecf034, transparent 30%,transparent 62%,#161417b0);
+}
+.av .mag-top { top: 4%; padding: 0 6%; color: #191a32; }
+.av .mag-top .mag-mast { --signature-size:100%; display:flex; width: 83%; margin-inline: auto; }
+.av .mag-issue,.av .mag-line,.av .lb-num {
+  font:500 max(.68rem,2.45cqw)/1.2 var(--sans,sans-serif);
+  letter-spacing:.115em;
+  text-transform:uppercase;
+}
+.av .mag-issue {
+  margin-top:2cqw; padding-top:1.4cqw;
+  border-top:1px solid #191a3299;
+}
+.av .mag-foot { text-align:center; padding:0 4%; bottom:4.8%; color:#fffaf0; }
+.av .mag-title {
+  font-size:16cqw;
+  font-weight:400;
+  font-style:normal;
+  letter-spacing:-.04em;
+  line-height:1;
+}
+.av .mag-line { margin:2cqw auto 0; max-width:none; }
+.av .mag-cap { text-wrap:pretty; max-width:none; }
+.av .cloth-fig .ph-frame::after { display:none; }
+.av .spread img { object-position:64% 50%; }
+
+/* Each pair of pages takes its ink and paper colours from the garment. */
+.av .lb-spread { grid-template-columns:1fr 1fr; }
+.av .lb-spread::after { left:50%; }
+.av .lb-caption {
+  justify-content:center;
+  padding:clamp(1.5rem,3.5vw,3.25rem);
+  container-type:inline-size;
+}
+.av .lb-num {
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding-bottom: .85rem; border-bottom:1px solid color-mix(in srgb,currentColor 45%, transparent);
+  margin:0 0 auto; font-size:.78rem;
+}
+.av .lb-num span { opacity:1; }
+.av .lb-spread .lb-caption h3 {
+  font-weight:400; line-height:.88; letter-spacing:-.035em;
+  font-size:clamp(2.5rem, min(16cqw, 8.8vh),5.75rem);
+  margin:1.25rem 0 .45rem;
+}
+.av .lb-spread .lb-caption h3 em {display:block;}
+.av .lb-cloth { font-weight:500; letter-spacing:.015em; }
+.av .lb-text { text-wrap:pretty; max-width:32ch; margin-bottom:1.5rem; font-size:clamp(1.2rem,1.55vw,1.5rem); }
+.av .lb-shop {
+  align-self:stretch; justify-content:space-between; min-height:44px;
+  margin-top:auto; padding-top:.65rem; text-decoration:none;
+  border-top:1px solid color-mix(in srgb,currentColor 45%,transparent);
+}
+.av .lb-shop:hover { text-decoration:underline; }
+.av .lb-shop span {font-size:1.45rem;line-height:1;}
+.av .lb-spread:nth-child(5) .lb-photo {object-position:50% 10%;}
+.av .lb-spread:nth-child(2) .lb-photo {object-position:50% 26%;}
+.av .lb-spread:nth-child(4) .lb-photo {object-position:50% 20%;}
+.av .item {scroll-margin-top:1.4rem;}
+.av .item-plate {background:#f1ede4;}
+.av .item-name {text-wrap:balance;}
+.av .basket-pieces {
+  grid-column:1/-1;
+  display:flex; flex-wrap:wrap; gap:1rem 1.75rem; list-style:none;
+  margin:0; padding:1.2rem 0 0;
+}
+.av .basket-pieces:empty { display:none; }
+.av .basket-pieces a { display:flex; align-items:center; gap:.75rem; text-decoration:none; }
+.av .basket-pieces a:hover { text-decoration:underline; }
+.av .basket-pieces img { width:56px; height:70px; object-fit:cover; }
+.av .basket-pieces small { display:block; color:#4a4680; }
+@media(min-width:861px) and (max-height:690px) {
+  #lookbook.is-pinned .lb-caption {padding:1rem 1.6rem;}
+  #lookbook.is-pinned .lb-caption h3 {margin-top:.9rem; font-size:min(6.8vh,3.2rem);}
+  #lookbook.is-pinned .lb-text { margin:.75rem 0; line-height:1.17; font-size:1.1rem;}
+  #lookbook.is-pinned .lb-cloth { margin:.3rem 0 0; }
+  #lookbook.is-pinned .lb-controls { padding-top:.75rem; }
+}
+@media(max-width:860px) {
+  .av .lb-spread {grid-template-columns:1fr; grid-template-rows:auto 1fr; width:min(84vw,470px);}
+  .av .lb-plate { height:auto; min-height:0; max-height:none; aspect-ratio:4/5;}
+  .av .lb-caption { padding:1.3rem; }
+  .av .lb-num { margin-bottom:0; font-size:.7rem; padding-bottom:.7rem; }
+  .av .lb-spread .lb-caption h3 {font-size:clamp(2rem,13cqw,3.6rem); margin:1.2rem 0 .5rem; line-height:.97; }
+  .av .lb-spread .lb-caption h3 em { display:inline; }
+  .av .lb-text {font-size:1.15rem; margin:.7rem 0 1rem;}
+  .av .lb-cloth {font-size:.91rem; margin:0;}
+  .av .lb-controls {justify-content:center;}
+}
+@media(max-width:760px) {
+  .av .av-cover .brand-line { max-width:100%; font-size:clamp(1.2rem,5vw,1.4rem); text-wrap:balance; }
+  .av .mag { margin-top:1.55rem; }
+  .av .av-cover { padding-top:1rem; }
+  .av .cta-row { margin-top:1.2rem; }
+}
+@media(max-width:560px) {
+  .av .item {grid-template-columns:36% minmax(0,1fr);gap:.85rem;}
+  .av .sizes {grid-template-columns:repeat(auto-fit,minmax(34px,1fr));}
+  .av .item-plate {position:sticky;top:1rem;}
+  .av .item-price {margin-top:.4rem;line-height:1;}
+}
+
+.av .av-logo { color:#fbf7ef; }
+.av .mag-top .mag-mast {color:#191a32;}
+@media(max-width:560px) {
+
+}
+/* Keep both hems and necklines in frame during the sideways plate drift. */
+@media(min-width:861px) {
+  #lookbook.is-pinned .lb-spread {width:min(78vw,1180px,124vh);}
+  #lookbook.is-pinned .lb-plate {height:min(78vh,760px); min-height:min(420px,74vh);}
+  #lookbook.is-pinned .lb-plate .lb-photo {height:91.2%;top:4.4%;}
+  .av .lb:not(.is-pinned) .lb-spread {width:min(86vw,1080px,max(800px,118vh));}
+}
+@media(min-width:1101px) and (max-height:830px) {
+  .av .av-cover {padding-top:clamp(1.5rem,4.4vh,2.5rem);}
+  .av .av-cover .mag {width:min(100%,max(360px,59vh)); justify-self:center;}
+  .av .av-cover .brand-logo {width:min(96%,72vh);}
+  .av .av-cover .brand-line {font-size:clamp(1.65rem,4.4vh,2.3rem);margin-top:1.35rem;}
+  .av .av-cover .model,.av .av-cover .cta-row {margin-top:1.8rem;}
+  .av .mag-cap {font-size:.87rem;}
+}
+@media(max-width:560px) {
+  .av .mag {max-width:min(100%,max(275px,41svh)); align-self:center;}
+}
+@media(max-width:370px) {
+  .av .av-cover .cta {font-size:.93rem; padding:0 .95rem;}
+  .av .av-cover .cta-quiet {font-size:.93rem;}
+  .av .av-cover .cta-row {gap:.75rem;}
+}

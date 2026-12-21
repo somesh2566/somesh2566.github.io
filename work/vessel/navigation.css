@@ -1,0 +1,54 @@
+/* Keep focus visible at the start of a destination, including tall sections. */
+.vs :is(main, section, footer)[tabindex="-1"]:focus,
+.vs[tabindex="-1"]:focus {
+  outline: none;
+}
+.vs section[tabindex="-1"]:focus-visible h2,
+.vs main[tabindex="-1"]:focus-visible h1,
+.vs footer[tabindex="-1"]:focus-visible .logo,
+.vs[tabindex="-1"]:focus-visible .top .logo {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+#smell .recipes button {
+  position: relative;
+  border-bottom-color: var(--edge);
+}
+#smell .recipes button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+#smell .recipes button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+/* Reserve the longest blend label so the neighbouring link stays put. */
+#use-recipe span {
+  min-width: 8em;
+  text-align: center;
+}
+#trio button[aria-pressed="true"] .art {
+  transform: translateY(-6px) rotate(-2deg) scale(1.065);
+}
+#trio:has([aria-pressed="true"]) button[aria-pressed="false"]:not(:hover, :focus-visible) .art {
+  opacity: .76;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #smell .recipes button::before {
+    transition: background-color .25s;
+  }
+  #smell .recipes button::after {
+    transition: transform .4s cubic-bezier(.2,.66,.26,1);
+  }
+  #trio .art {
+    transition: opacity .3s, transform .48s cubic-bezier(.2,.66,.26,1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #trio button::after { transition: none; }
+  #trio button:is(:hover,[aria-pressed="true"]) .art { transform: none; }
+}

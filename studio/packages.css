@@ -1,0 +1,32 @@
+#main #packages .pk-head{display:block;margin-bottom:clamp(2.2rem,3vw,3.5rem)}
+#packages .pk-head .kicker{margin-bottom:1.3rem}
+#main #packages .pk-head h2{max-width:none;text-wrap:balance}
+#main #packages .pk-common{margin:1rem 0 0;font-size:clamp(1rem,1.15vw,1.25rem);max-width:none;line-height:1.55;text-wrap:balance;color:var(--paper)}
+@media(min-width:811px){#main #packages{padding-block:clamp(6rem,7vw,8rem) clamp(3rem,5.5vw,6.5rem)}}
+#main #packages .pk-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none}
+#main #packages .pk{display:flex;position:relative;flex-direction:column;align-items:flex-start;gap:0;border:0;border-right:1px solid var(--line-on-dark);padding:clamp(2rem,3vw,3.3rem) clamp(1.3rem,2.35vw,3rem)}
+#main #packages .pk:last-child{border:0}
+#packages .pk-flag{position:absolute;top:0;left:clamp(1.3rem,2.35vw,3rem);translate:0 -50%;background:var(--signal);color:var(--ink);padding:.45rem .8rem;line-height:1.15;font-weight:750;letter-spacing:.09em}
+#main #packages h3{font-size:clamp(1.56rem,2.1vw,2.3rem);font-weight:630}
+#main #packages .pk-for{margin:.55rem 0 0;min-height:3em;line-height:1.45;max-width:33ch}
+#main #packages .pk-price{font-size:clamp(2.15rem,3.55vw,4.35rem);font-weight:620;line-height:1.04;letter-spacing:-.056em;margin:1.05rem 0 1.6rem;font-variant-numeric:lining-nums}
+#packages .pk-inc{display:grid;list-style:none;padding:1.45rem 0 2.1rem;width:100%;margin:0;line-height:1.45;border-top:1px solid #ffffff40;font-size:clamp(.92rem,1.05vw,1.14rem)}
+#packages .pk-inc li{position:relative;padding-left:1.15rem}
+#packages .pk-inc li:before{content:'';height:2px;position:absolute;left:0;width:.55rem;background:var(--signal)}
+#main #packages .pk-cta{margin-top:auto;display:inline-flex;align-items:center;min-height:47px;gap:.9rem;padding:.8rem 1.28rem;border:1px solid #ffffff9c;border-radius:100px;font-weight:630;line-height:1.2}
+#packages .featured .pk-cta,#packages .pk .pk-cta:is(:hover,:focus-visible){color:var(--ink);background:var(--signal);border-color:var(--signal)}
+#packages .pk.featured .pk-cta:is(:hover,:focus-visible){background:#fff;border-color:white}
+#main #packages .pk-note{margin:1.7rem 0 0;font-size:.93rem;opacity:.86;max-width:none;text-wrap:pretty}
+@media (min-width:811px){
+ #main #packages .pk{padding-block:clamp(1.8rem,2.35vw,3rem)}
+ #main #packages .pk-inc{gap:.65rem}
+ #main #packages .pk-for{min-height:3em}
+}
+@media (max-width:810px){
+ #main #packages .pk-list{grid-template-columns:1fr}
+ #main #packages .pk{padding:2.5rem 1.45rem;border:0}
+ #main #packages .pk-for{min-height:0;max-width:none}
+ #main #packages .pk-inc{padding:1.2rem 0 1.7rem}
+ #main #packages .pk-flag{left:1.45rem}
+ #main #packages .pk-price{font-size:2.45rem;margin-top:1.35rem;margin-bottom:1.2rem}
+}

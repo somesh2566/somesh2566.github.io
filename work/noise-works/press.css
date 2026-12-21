@@ -1,0 +1,206 @@
+/* Cobden Street. Paper, ink, and the pigments already on the sleeves. */
+.nw { padding-top:var(--header); --header: 74px; --red: #ef492a; }
+.nw .top {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 55;
+  width: 100%;
+  max-width: none;
+  padding-inline: max(var(--gut), (100% - 1440px) / 2 + var(--gut));
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.nw .top nav a[aria-current] { text-decoration: underline 3px var(--red); text-underline-offset: 6px; }
+.nw :is(main,section[id],.rel[id]) { scroll-margin-top: var(--header); }
+.nw :is(a,button,input) { scroll-margin-block: calc(var(--header) + 12px) 84px; }
+.nw .toast { width: max-content; text-align:center; border-radius: 12px; }
+.nw .bag { max-height: calc(100dvh - 36px); }
+.nw .bag-head { position: sticky; top:-1.45rem; background:var(--paper); }
+.nw .hero {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  padding-block: clamp(2rem, 6vh, 6rem) clamp(5.2rem, 11vh, 7rem);
+  min-height: min(850px, 100svh - var(--header));
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.nw .hero-wm { display: block; --signature-size: min(100%, 76vh); }
+.nw .hero-what { max-width: 44ch; margin-top: clamp(1.3rem, 3.5vh, 2.3rem); font-size: clamp(1.08rem,1.44vw,1.32rem); text-wrap: pretty; }
+.nw .hero-ctas { margin-top: clamp(1.2rem, 3.3vh, 2rem); }
+.nw .hero-release { width: min(100%, 85vh); margin: 0; justify-self: center; align-self: center; }
+.record-fan { position: relative; aspect-ratio: 1.59; isolation:isolate; touch-action: pan-y pinch-zoom; user-select:none; }
+.record-fan::before,.shop-lp::before {
+  content: ""; width: 53%; aspect-ratio: 1; position:absolute; left: 48%; top: 7%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--paper) 0 2%, var(--red) 2% 15%, transparent 15.5%),
+    repeating-radial-gradient(closest-side, transparent 0 2px, #ffffff22 2.3px 2.9px, transparent 3.1px 5px),
+    conic-gradient(from 45deg,#12131a, #3a3a3f 8%,#12131a 19% 48%,#414148 58%,#13141c 70%);
+  box-shadow: 2px 8px 12px #161e331f, inset 0 0 0 4px #17181d;
+}
+.record-fan .album {
+  position:absolute; width: 54%; left: 20%; top: 9%; aspect-ratio: 1;
+  cursor: pointer;
+  transform-origin: 50% 85%;
+  transition: transform .48s cubic-bezier(.22,.68,.24,1),opacity .25s;
+  opacity:0;
+  z-index:-1;
+}
+.record-fan [data-place=front] { z-index: 3; opacity: 1; transform: translateY(3%); }
+.record-fan [data-place=left] { z-index: 1; opacity: 1; transform: translate(-27%,-3%) rotate(-12deg); }
+.record-fan [data-place=right] { z-index: 2; opacity: 1; transform: translate(21%,-7%) rotate(13deg); }
+.nw .sleeve { box-shadow: inset 0 0 1px #161e3344, 0 15px 28px -16px #08081570; }
+.record-fan .sleeve { box-shadow: 0 4px 11px #12142538,0 10px 18px -8px #12142526; }
+.nw .sleeve::after, .nw .back::after, .jacket::after {
+  content: ""; inset: 0; position: absolute; pointer-events: none;
+  background: linear-gradient(88deg,#0003, #fff3 1.1%,#0001 1.8%,transparent 3.2%), linear-gradient(130deg,#fff2,transparent 27% 80%,#0001);
+  border: 1px solid #0001;
+}
+.nw .hero-release .flip-controls {
+  display: flex; gap: .5rem; justify-content: center; align-items: center; margin: clamp(1.35rem,3.2vh,2.5rem) auto 0;
+}
+.flip-controls button {
+  background: transparent; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 50%;
+  width: 44px; height: 44px; padding: 10px; cursor: pointer; transition: background-color .2s;
+}
+.flip-controls button:hover { background:var(--butter); }
+.flip-controls .pointer { width:100%; display:block; }
+.flip-controls [data-dir="-1"] svg { transform: rotate(180deg); }
+.featured-record { display:grid; justify-items:center; text-decoration:none; width: min(60%,17rem); font-size:1rem; line-height:1.3; }
+.featured-record strong { letter-spacing:-.025em; font-size:clamp(1.12rem,1.75vw,1.52rem); font-stretch:110%; }
+.featured-record:hover strong { text-decoration:underline; text-underline-offset: 4px; }
+.featured-record span { color: var(--ink-soft); }
+
+/* Six two-ink prints. Artist and catalogue number share a consistent baseline. */
+.print-art { width:100%; height:100%; position:absolute; inset:0; }
+.nw .sleeve .type { justify-content:flex-end; padding:6.5cqi; }
+.nw .sleeve .type :is(.by,.cat) {
+  position:absolute; top:6cqi; margin:0; line-height:1; font-weight:640; opacity:1;
+}
+.nw .sleeve .type .by { left:6.5cqi; font-size:5.2cqi; letter-spacing:-.025em; }
+.nw .sleeve .type .cat { right:6.5cqi; font-size:4.2cqi; line-height:1.24; }
+.nw .album-title { position:absolute; left:6.5cqi; bottom:6.5cqi;
+  font-size:12cqi; letter-spacing:-.052em; font-weight:680; font-stretch:108%;
+  line-height:.94; white-space:nowrap; order:3;
+}
+.nw .t-stack .type { background:#293969; }
+.nw .t-stack .album-title { font-size:12.45cqi; font-weight:840; font-stretch:68%; text-transform:uppercase; letter-spacing:-.02em; }
+.nw .t-lamp .album-title { font-weight:410; letter-spacing:-.04em; }
+.nw .t-lido .type { color:#1c2230; }
+.nw .t-cut .album-title { letter-spacing:-.045em; }
+
+/* A smaller impression of the Pale Kites print on the reverse. */
+.nw .back { background: #293969; color:var(--paper); top:calc(var(--header) + 1.2rem); }
+.nw .back-in { padding: 6cqi; }
+.nw .back :is(.back-artist,.side .dur,.back-foot p) { color:#e7e8fa; }
+.nw .back :is(.back-title,.side-name,.side .n) { color:var(--butter); }
+.nw .back-title { font-size: 8.8cqi; }
+.nw .back .side-name { border-color:var(--butter); font-size: max(1rem,3.7cqi); }
+.nw .back .side li { border-color:#c3cff34a; }
+.nw .back .sides { column-gap:4cqi; }
+.nw .back-foot { margin-top: 4cqi; }
+.back-print { width: 100%; height: 28cqi; margin: 1.5cqi 0 3cqi; }
+.nw .back .back-print { object-fit: cover; }
+.nw .latest { padding-block: clamp(3rem, 6vw, 5.75rem); }
+.nw .releases, .nw .shop { padding-block: clamp(3rem, 5vw, 5.2rem); }
+.nw .releases .grid { margin-top:clamp(2rem, 3.2vw, 3rem); }
+.nw .rel .sleeve { transition: transform .3s; }
+@media (hover:hover) { .nw .rel:hover .sleeve { transform: translateY(-.4rem) rotate(-1deg); } }
+
+/* Each crate has a sleeve standing on the record rail. */
+.nw .shop { padding-top: clamp(2rem, 3.1vw, 3.25rem); }
+.nw .shop-body { margin-top: clamp(1.6rem, 2.1vw, 2.4rem); }
+.nw .crates ul { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem,2.4vw,2.75rem) 0; }
+.nw .crates li {
+  --coat: #cf381f;
+  --print: var(--paper);
+  position: relative; min-height:0; background:none; border:none; padding:0;
+}
+
+.nw .shop .crates li::after {
+  content:""; position:absolute; left:0; right:0; height: 12px; bottom:2.54rem;
+  background:linear-gradient(#e1b58b 0 23%,#b88558 24% 41%,#cf9e72 42% 80%,#865331 81%);
+  box-shadow: 0 9px 9px -5px #55321459;
+}
+.nw .crates li:nth-child(2) { --coat:var(--paper); --print: var(--ink); }
+.nw .crates li:nth-child(3) { --coat:var(--ink); --print: var(--butter); }
+.nw .crates li:nth-child(4) { --coat: var(--butter); --print: var(--red); }
+.nw .crates li:nth-child(5) { --coat:var(--ink); --print: var(--paper); }
+.nw .crates li:nth-child(6) { --coat:var(--butter); --print: var(--ink); }
+.nw .crates li:nth-child(7) { --coat:#cf381f; --print: var(--ink); }
+.nw .crates li:nth-child(8) { --coat:var(--paper); --print: var(--red); }
+.shop-lp { position:relative; width: 66%; aspect-ratio: 1.03; margin-inline:auto; }
+.shop-lp::before { width:85%; top:4%; left:23%; transition:transform .4s; }
+.jacket {
+  position: absolute; background:var(--coat); color:var(--print); width:85%; aspect-ratio:1;
+  bottom:5px; left:-5%; container-type:inline-size; overflow:hidden;
+  box-shadow:0 6px 16px #18192538; transform-origin: left bottom; transition: transform .35s;
+}
+.jacket .motif { display:block; width:100%; }
+.jacket span {
+  position:absolute; left:6%; right:5%; bottom:9%; font-stretch:108%; font-size:14.5cqi;
+  letter-spacing:-.055em; font-weight:810; line-height:.88; text-wrap:balance;
+}
+.nw .crates li:nth-child(4) .jacket span, .nw .crates li:nth-child(7) .jacket span, .nw .crates li:nth-child(8) .jacket span { color:var(--ink); }
+.nw .crates li:nth-child(7) .jacket span {color:var(--paper)}
+.nw .crates li:nth-child(2) .jacket span { font-size: 14cqi; }
+.nw .crates li:nth-child(5) .jacket span { font-size: 14cqi; }
+.nw .crates li p { text-align:center; font-weight:550; font-size:clamp(.9rem,1.32vw,1.12rem); line-height:1.35rem; padding-top:1.25rem; margin: 0; }
+@media (hover:hover){
+  .nw .crates li:hover .shop-lp::before { transform: translate(5%,-10%) rotate(55deg); }
+  .nw .crates li:hover .jacket { transform: rotate(-4deg); }
+}
+@media (min-width:861px) and (max-height:700px) {
+  .nw .hero { padding-block:1.35rem 5.4rem; }
+  .nw .hero-wm { --signature-size: min(100%, 70vh); }
+  .nw .hero-what { margin-top:1.1rem; }
+  .nw .hero-ctas { margin-top:1.1rem; }
+  .nw .hero-release { width:min(100%, 79vh); }
+}
+@media (max-width: 960px) {
+  .nw .crates ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 860px) {
+  .nw .hero { grid-template-columns:1fr; padding-top: 1.6rem; gap:2.25rem; min-height:auto; }
+  .nw .hero-wm { --signature-size:min(86%, 410px); }
+  .nw .hero-release { width: min(95%,480px); }
+  .nw .back { position:relative; top:auto; }
+  .back-print { height:auto; }
+  .nw .back .sides { margin-top: 1rem; }
+}
+@media (max-width:760px) {
+  .nw { --header: 98px; }
+  .nw .top { padding-block: .4rem .18rem; }
+  .nw .hero-what {font-size:1.04rem; margin-top:1.15rem;}
+  .nw .hero-ctas { margin-top:1rem; gap:.6rem 1.15rem; }
+  .nw .hero-ctas .btn { min-height:48px; padding-inline:1.15rem; }
+  .nw .hero-ctas a { font-size:1rem; }
+  .nw .hero-release { width:min(94%,420px); }
+  .nw .hero-release .flip-controls { margin-top:1.25rem; }
+  .nw .back .back-title { font-size: 10cqi; }
+  .nw .bag-in { padding:1rem; }
+  .nw .bag-head { top:-1rem; }
+  .nw .bag-lines li { gap:.45rem; font-size:.98rem; }
+  .nw .shop-body { margin-top:2rem; }
+  .shop-lp { width:76%; }
+  .nw .crates li p { padding-top:1rem;font-size:.84rem; }
+  .nw .shop .crates li::after { bottom:2.25rem;height:10px; }
+  .nw .toast { bottom:88px; }
+}
+@media (max-width:375px) {
+  .nw .hero-ctas .btn { padding-inline:.8rem; }
+  .nw .hero-ctas a { font-size:.9rem; }
+  .nw .hero-ctas { gap:.6rem; }
+  .nw .hero-release .flip-controls { gap:0; }
+  .featured-record strong {font-size:1rem;}
+}
+@media (max-width: 760px) and (max-height: 795px) {
+  .nw .hero { padding-top: 1rem; gap: 1.25rem; }
+  .nw .hero-wm { --signature-size: min(76%, 38vh); }
+  .nw .hero-what { margin-top:.7rem; font-size:1rem; line-height:1.35; }
+  .nw .hero-ctas { margin-top:.75rem; }
+  .nw .hero-release { width:min(93%, 43vh); }
+  .nw .hero-release .flip-controls { margin-top:.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nw .album,.nw .jacket,.nw .shop-lp::before,.nw .rel .sleeve { transition: none; }
+}

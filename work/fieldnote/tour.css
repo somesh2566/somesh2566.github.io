@@ -1,0 +1,310 @@
+body,
+body :is(button, input, select, textarea, kbd, summary),
+body .behind,
+body nav.concept-bar,
+body .concept-end :is(strong, span, small) {
+  font-family: 'Onest Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Keep the statement and its supporting sentence in the same type scale as the product. */
+.fn #main {
+  --fn-serif: var(--fn-sans);
+}
+#main .why {
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 3vw, 2.6rem);
+}
+#main .why-in {
+  row-gap: 0.8rem;
+}
+#main :is(.why, .final) h2.statement,
+#main .sec-head h2,
+#main .faq h2 {
+  font-size: clamp(1.75rem, 1.16rem + 1.75vw, 2.7rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+#main .why h2.statement {
+  grid-column: 1/-1;
+}
+#main .why-detail {
+  grid-column: 1/-1;
+  color: var(--fn-muted);
+  font-size: clamp(1.05rem, 0.92rem + 0.49vw, 1.35rem);
+  line-height: 1.45;
+  margin: 0;
+  text-wrap: pretty;
+}
+#main .steps {
+  margin-top: clamp(0.9rem, 2vw, 1.65rem);
+}
+#main .steps .step-n {
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.38;
+}
+#main .steps li {
+  gap: 0.65rem;
+}
+#main .tiers .num.custom {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+}
+#main .final h2.statement {
+  max-width: 30ch;
+}
+#main :is(.steps, .tier, .demo-box) h3 {
+  font-weight: 600;
+}
+
+.fn #product {
+  scroll-margin-top: 68px;
+  padding-block: clamp(2.5rem, 6vh, 5rem);
+}
+#product .sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+#product .sec-head p {
+  max-width: none;
+}
+
+#product .feature-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fn-indigo-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+#product .t-wave .feature-label {
+  color: #aab1ff;
+}
+#product .tile,
+#product :is(button, canvas, .keys) {
+  scroll-margin-block: 90px;
+}
+/* Keep a single reading order and reserve room for the interactive preview. */
+#product .bento {
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+#product .tile {
+  box-sizing: border-box;
+  grid-area: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  align-content: center;
+  gap: clamp(2rem, 6vw, 7rem);
+  min-height: clamp(18rem, 24vw, 22rem);
+  padding: clamp(2rem, 3vw, 3rem) clamp(2rem, 4vw, 4rem);
+  border-radius: 16px;
+}
+#product h3 {
+  font-size: clamp(1.55rem, 2.4vw, 2.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+#product :is(.tile-copy, .orbit-copy) p {
+  max-width: 40ch;
+  font-size: 1rem;
+  margin-top: 1rem;
+  line-height: 1.55;
+}
+#product :is(.t-keys, .t-chart) .tile-copy p {
+  color: var(--fn-muted);
+}
+#product .wave canvas {
+  height: clamp(6rem, 17vh, 10rem);
+}
+#product .caption {
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+}
+#product .chart-demo {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+#product .bars {
+  height: clamp(7rem, 18vh, 12rem);
+}
+#product .seg button {
+  min-height: 40px;
+}
+#product .orbit {
+  justify-self: center;
+}
+#product .orbit-toggle {
+  min-height: 36px;
+  font-size: 0.875rem;
+}
+#product .keys {
+  justify-self: center;
+  box-sizing: border-box;
+  width: min(100%, 23rem);
+}
+#product .caps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#product .cap {
+  width: 100%;
+}
+#product .priv-top {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+}
+#product .switch {
+  margin-top: 1rem;
+}
+#product .sample {
+  overflow-wrap: anywhere;
+}
+#product .priv-note {
+  margin-top: 1rem;
+}
+
+/* Apps and Keys share a row, with their controls in the same visual band. */
+@media (min-width: 761px) {
+  #product .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #product .tile {
+    grid-column: 1 / -1;
+  }
+  #product :is(.t-orbit, .t-keys) {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(12rem, 1fr);
+    padding: clamp(1.5rem, 2.7vw, 2.75rem);
+    align-items: start;
+    gap: 1.25rem;
+  }
+  #product :is(.t-orbit, .t-keys) h3 {
+    max-width: none;
+    font-size: clamp(1.45rem, 2.05vw, 1.85rem);
+  }
+  #product :is(.orbit-copy, .t-keys .tile-copy) p {
+    max-width: 52ch;
+    margin-top: 0.75rem;
+    text-wrap: balance;
+  }
+  #product .orbit-copy {
+    position: relative;
+  }
+  #product .orbit-toggle {
+    position: absolute;
+    margin: 0;
+    top: -6px;
+    right: 0;
+  }
+  #product :is(.orbit, .keys) {
+    align-self: center;
+  }
+  #product .keys-out {
+    text-align: center;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 720px) {
+  .fn #product {
+    padding-block: 2rem;
+  }
+  #product .tile {
+    padding-block: 1.75rem;
+    min-height: 19rem;
+  }
+  #product .sec-head {
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 760px) {
+  .fn #product {
+    scroll-margin-top: 60px;
+  }
+  #product .sec-head {
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  #product .tile {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 1.75rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
+  }
+  #product .feature-label {
+    margin-bottom: 0.65rem;
+  }
+  #product h3 {
+    font-size: 1.5rem;
+  }
+  #product .wave canvas {
+    height: 6rem;
+  }
+  #product .orbit {
+    margin-block: 1rem;
+  }
+  #product .bars {
+    gap: 3px;
+  }
+  #product .seg button {
+    padding-inline: 0.72rem;
+  }
+  #product .caption {
+    min-height: 4.2em;
+  }
+  #product .sec-head p {
+    font-size: 0.94rem;
+  }
+}
+
+@media (max-width: 400px) and (max-height: 700px) {
+  .fn #product {
+    padding-block: 1.25rem;
+  }
+  #main #product h2 {
+    font-size: 1.5rem;
+  }
+  #product h3 {
+    font-size: 1.375rem;
+  }
+  #product .tile {
+    gap: 1rem;
+  }
+  #product :is(.tile-copy, .orbit-copy) p {
+    font-size: 0.94rem;
+    line-height: 1.45;
+    margin-top: 0.75rem;
+  }
+  #product .wave canvas {
+    height: 4rem;
+  }
+  #product .wave-ctrl {
+    margin-top: 0.65rem;
+  }
+}
+
+/* A pointer resting on the control should not prevent the orbit from resuming. */
+#product .t-orbit:not(.paused, .offscreen) :is(.ring, .sat-in) {
+  animation-play-state: running;
+}
+@media (prefers-reduced-motion: reduce) {
+  #product .orbit-toggle {
+    display: block;
+  }
+  #product .t-orbit .ring {
+    animation: 40s linear infinite spin paused;
+  }
+  #product .t-orbit .sat-in {
+    animation: 40s linear infinite counter paused;
+  }
+}

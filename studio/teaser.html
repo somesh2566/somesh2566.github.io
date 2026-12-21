@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vessel in points of light</title>
+  <style>
+    body { margin:0; overflow:hidden; background:#0b1366; }
+    .pp-stage {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width:max(100vw,126vh); height:108.5vh;
+    }
+    .paused .pp-stage { top:200%; }
+    canvas { display:block; width:100%; height:100%; }
+  </style>
+</head>
+<body>
+  <div class="pp">
+    <div class="pp-stage"><canvas class="pp-canvas"></canvas></div>
+    <span class="pp-meter" hidden></span>
+  </div>
+  <script type="module">
+    import {init} from '/_astro/particles.KbZR2tYS.js';
+    init(document.body,{coarse:matchMedia('(pointer: coarse)').matches, reduced:false, still:false});
+  </script>
+</body>
+</html>

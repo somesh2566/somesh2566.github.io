@@ -6,27 +6,25 @@ const jumps = Array.from(section.querySelectorAll('[data-jump]'));
 const steps = Array.from(section.querySelectorAll('[data-step]'));
 const hint = section.querySelector('[data-deck-hint]');
 const count = section.querySelector('[data-deck-count]');
-const toggle = section.querySelector('[data-deck-toggle]');
 const clips = section.querySelector('[data-clip-toggle]');
 const index = section.querySelector('[data-deck-index]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const small = matchMedia('(max-width: 1000px), (max-height: 675px), (pointer: coarse)');
+const small = matchMedia('(max-width: 639px)');
 const save = navigator.connection?.saveData;
 const last = cards.length - 1;
 const clamp = (n) => Math.min(last, Math.max(0, n));
-let grid = false,
-  mode,
-  visible = false,
+let visible = false,
   paused = false;
 let active = -1,
-  hovered = -1,
   drag;
 let currentVideo;
 const videos = cards.map((c) => c.querySelector('video'));
+// The same small, fixed per-card rotations used in the original Refract deck.
+const angles = cards.map((_, i) => (((i * 37) % 9) - 4) * .5);
 function playback() {
   const video =
     visible && !document.hidden && !paused && !reduced.matches && !save
-      ? videos[mode === 'grid' ? hovered : active]
+      ? videos[active]
       : null;
   if (video === currentVideo) return;
   currentVideo?.pause();
@@ -42,7 +40,6 @@ function playback() {
 document.addEventListener('visibilitychange', playback);
 new IntersectionObserver(([e]) => {
   visible = e.isIntersecting;
-  if (visible) section.classList.add('fonts-on');
   playback();
 }).observe(deck);
 
@@ -50,57 +47,56 @@ function render(n, force = false) {
   n = clamp(n);
   if (n === active && !force) return;
   const direction = n > active ? 1 : -1;
+  const outgoing = cards[active];
   active = n;
-  const stacked = mode !== 'grid';
   cards.forEach((el, i) => {
     const layer = (i - n + cards.length) % cards.length;
-    el.inert = stacked && layer !== 0;
-    if (layer !== 0)
-      el.getAnimations()
-        .filter((a) => a.id === 'turn')
-        .forEach((a) => a.cancel());
-    el.style.setProperty('--layer', Math.min(layer, 3));
-    el.classList.toggle('behind', layer > 2);
+    el.inert = layer !== 0;
+    el.getAnimations({subtree:true})
+      .filter((a) => a.id === 'turn')
+      .forEach((a) => a.cancel());
+    el.style.setProperty('--layer', layer);
+    el.style.setProperty('--tilt', (layer ? angles[i] : 0) + 'deg');
+    el.classList.toggle('behind', layer > 3);
     el.classList.toggle('front', layer === 0);
     jumps[i].setAttribute('aria-current', String(n === i));
   });
-  if (stacked) {
+  if (!force && !reduced.matches) {
     const card = cards[n];
-    if (!force && !reduced.matches) {
-      card
-        .getAnimations()
-        .filter((a) => a.id === 'turn')
-        .forEach((a) => a.cancel());
-      card.animate(
-        [
-          { transform: 'translate3d(' + direction * 1.4 + '%,0,0)', opacity: 0.45 },
-          { transform: 'none', opacity: 1 },
-        ],
-        { id: 'turn', duration: 470, easing: 'cubic-bezier(.18,.74,.21,1)' },
-      );
+    const distance = parseFloat(getComputedStyle(deck).marginTop) / 3;
+    card.animate([
+      { transform: `translateY(-${distance}px) rotate(${angles[n]}deg) scale(.955)` },
+      { transform: 'none' }
+    ], {id:'turn', duration:380, easing:'cubic-bezier(.2,.75,.25,1)'});
+    if (outgoing) {
+      const options = {id:'turn', duration:340, easing:'cubic-bezier(.32,.06,.21,1)'};
+      outgoing.animate([
+        { zIndex: 20, visibility:'visible', transform:'none', opacity:1 },
+        { zIndex: 20, visibility:'visible', transform:`translate(${direction * 16}%, -15%) rotate(${direction * 7}deg)`, opacity:0 }
+      ],options);
+      for (const child of outgoing.querySelector('.card-face').children) {
+        child.animate([{opacity:1},{opacity:1}], options);
+      }
     }
   }
   count.textContent = String(n + 1).padStart(2, '0') + ' / ' + cards.length;
-  steps[0].disabled = n === 0;
-  steps[1].disabled = n === last;
+  steps[0].setAttribute('aria-disabled', String(n === 0));
+  steps[1].setAttribute('aria-disabled', String(n === last));
   playback();
 }
 function setMode() {
-  mode = grid || reduced.matches ? 'grid' : small.matches ? 'touch' : 'desktop';
-  section.classList.toggle('deck-on', mode !== 'grid');
-  deck.setAttribute(
-    'aria-label',
-    mode === 'grid'
-      ? 'All concept sites'
-      : 'Concept sites. Use left and right arrows to change projects.',
-  );
-  section.classList.toggle('deck-desktop', mode === 'desktop');
-  section.classList.toggle('deck-touch', mode === 'touch');
-  index.hidden = mode !== 'desktop';
-  hint.hidden = mode === 'grid';
-  hint.textContent = mode === 'desktop' ? 'Choose a project.' : 'Swipe to browse the sites.';
-  toggle.hidden = reduced.matches;
-  toggle.textContent = grid ? 'Focus view' : 'Grid view';
+  if (drag) {
+    drag.card.classList.remove('dragged');
+    drag.card.style.transform = '';
+    drag = null;
+  }
+  section.classList.add('deck-on');
+  deck.setAttribute('aria-label', 'Concept sites. Use left and right arrows to change projects.');
+  section.classList.toggle('deck-desktop', !small.matches);
+  section.classList.toggle('deck-touch', small.matches);
+  index.hidden = small.matches;
+  hint.hidden = false;
+  hint.textContent = small.matches ? 'Swipe to browse the sites.' : 'Choose a project.';
   clips.hidden = !!save || reduced.matches;
   render(Math.max(active, 0), true);
 }
@@ -110,9 +106,11 @@ function go(n) {
 small.addEventListener('change', setMode);
 reduced.addEventListener('change', setMode);
 jumps.forEach((b, i) => b.addEventListener('click', () => go(i)));
-steps.forEach((b) => b.addEventListener('click', () => go(active + Number(b.dataset.step))));
+steps.forEach((b) => b.addEventListener('click', () => {
+  if (b.getAttribute('aria-disabled') !== 'true') go(active + Number(b.dataset.step));
+}));
 section.addEventListener('keydown', (e) => {
-  if (mode === 'grid' || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.altKey || e.metaKey || e.ctrlKey) return;
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
   e.preventDefault();
   go(e.key === 'Home' ? 0 : e.key === 'End' ? last : active + (e.key === 'ArrowRight' ? 1 : -1));
@@ -120,36 +118,19 @@ section.addEventListener('keydown', (e) => {
   if (e.target.closest('[data-card]'))
     cards[active].querySelector('a').focus({ preventScroll: true });
 });
-toggle.addEventListener('click', () => {
-  grid = !grid;
-  hovered = -1;
-  setMode();
-  section.scrollIntoView({ block: 'start', behavior: 'instant' });
-});
 clips.addEventListener('click', () => {
   paused = !paused;
   clips.setAttribute('aria-pressed', String(paused));
   clips.textContent = paused ? 'Play clips' : 'Pause clips';
   playback();
 });
-cards.forEach((card, i) => {
-  for (const type of ['pointerenter', 'focusin', 'pointerleave', 'focusout']) {
-    card.addEventListener(type, () => {
-      if (mode !== 'grid') return;
-      hovered = type === 'pointerenter' || type === 'focusin' ? i : -1;
-      playback();
-    });
-  }
-});
 let ignoreClick = false;
 deck.addEventListener('pointerdown', (e) => {
   ignoreClick = false;
-  if (mode === 'grid' || e.button || !e.isPrimary) return;
+  if (e.button || !e.isPrimary) return;
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, card: cards[active] };
 });
-deck.addEventListener('dragstart', (e) => {
-  if (mode !== 'grid') e.preventDefault();
-});
+deck.addEventListener('dragstart', (e) => e.preventDefault());
 deck.addEventListener('pointermove', (e) => {
   if (!drag || drag.id !== e.pointerId) return;
   const x = e.clientX - drag.x;
@@ -159,7 +140,8 @@ deck.addEventListener('pointermove', (e) => {
     drag.moving = true;
     drag.card.classList.add('dragged');
   }
-  drag.card.style.transform = 'translate3d(' + x * 0.56 + 'px,0,0) rotate(' + x * 0.017 + 'deg)';
+  if (!reduced.matches)
+    drag.card.style.transform = 'translate3d(' + x * 0.56 + 'px,0,0) rotate(' + x * 0.017 + 'deg)';
 });
 function release(e) {
   if (!drag || drag.id !== e.pointerId) return;
@@ -175,7 +157,10 @@ function release(e) {
 }
 deck.addEventListener('pointerup', release);
 deck.addEventListener('pointercancel', release);
-deck.addEventListener('lostpointercapture', release);
+deck.addEventListener('lostpointercapture', (e) => {
+  // A touch starts on the card link. Its capture loss bubbles up when the deck takes over.
+  if (e.target === deck) release(e);
+});
 deck.addEventListener(
   'click',
   (e) => {
@@ -196,11 +181,8 @@ if (back && location.hash === '#range') {
       'load',
       () =>
         requestAnimationFrame(() => {
-          if (mode === 'grid') cards[n].scrollIntoView();
-          else {
-            section.scrollIntoView({ block: 'start', behavior: 'instant' });
-            render(n);
-          }
+          section.scrollIntoView({ block: 'start', behavior: 'instant' });
+          render(n, true);
         }),
       { once: true },
     );
