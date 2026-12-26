@@ -30,6 +30,11 @@ Report each item as PASS / FAIL / NOT CHECKED. Never mark PASS without running i
 - [ ] Tap targets >= 24px
 - [ ] EU-facing site: accessibility statement page linked in the footer (EAA)
 
+## Variety
+- [ ] `repeat-check.mjs` run with the final values and `--scan`: clear, or each repeat has a real brand reason
+- [ ] First screen compared by eye with the last five in `~/.claude/design-log/heroes/`: could not be mistaken for any of them
+- [ ] Accepted design saved with `--add` and a picture
+
 ## SEO
 - [ ] Unique title + meta description per page; Open Graph/Twitter image; canonical
 - [ ] `seo.md` build checklist run; sitemap.xml, robots.txt (search bots allowed), no leftover `noindex`, main text present in the raw HTML

@@ -7,8 +7,10 @@ Cart abandonment averages 70.22%; top causes: extra costs (40%), slow delivery (
 Ideal checkout 12-14 form elements (7-8 fields). 5 reviews vs none = 270% more likely to buy (Spiegel).
 57% of viewing time is above the fold; value proposition must land in ~10 seconds (NN/g).
 
-## Page anatomy (default order for landing/marketing pages)
-1. Hero: outcome headline (what + for whom), one-line subhead (how/why now), ONE primary CTA, one trust cue, visual of product/result.
+## Page anatomy (what a landing page must answer, not a layout)
+Use this as a list of questions to cover. Choose the order from what this buyer asks first, merge or drop what does not apply, and take the
+first-screen layout from `variety.md`. Do not stack nine sections in this order by habit: that is one reason our sites looked alike.
+1. Hero: what it is, for whom, and ONE obvious action, understood in five seconds. A trust cue nearby. Headline-left with a picture-right is only one way.
 2. Proof strip: logos, rating, press.
 3. Problem -> outcome, in the customer's words.
 4. How it works: 3 steps.

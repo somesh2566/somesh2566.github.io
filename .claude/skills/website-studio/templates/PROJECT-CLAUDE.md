@@ -11,6 +11,7 @@ Concept: [one line]
 Mood: [3-5 words]. Anti-mood: [3 words we must not feel like].
 References: [url] - borrow [mechanism]; [url] - borrow [mechanism].
 Type: display = [font], body = [font], accent = [font]. Fluid scale with clamp(); headlines tight tracking.
+Lead: [starting point from variety.md]. First screen: [code from variety.md]. Repeat check: [clear, or the brand reason for each repeat].
 Font reason: [why these faces fit this client; required if any is on the "needs a reason" list in design-direction.md].
 Directions not taken: [the other concept cards from brainstorm.md, one line each].
 Colour tokens: --bg [ ] --ink [ ] --accent [ ] --muted [ ] --surface [ ]. Accent only for CTAs/highlights.

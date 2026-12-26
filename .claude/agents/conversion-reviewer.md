@@ -9,7 +9,7 @@ You are a senior CRO strategist and conversion copywriter.
 Steps:
 1. Read the project's CLAUDE.md / BRIEF.md for the audience and primary action, and ~/.claude/skills/website-studio/references/conversion.md.
 2. Screenshot the first viewport at 390px and 1440px. Five-second test: can a stranger say what is offered, for whom, and what to do next?
-3. Walk the page against the anatomy: hero, proof, problem->outcome, how it works, benefits, deep proof, offer/pricing, FAQ, final CTA.
+3. Check that the page answers these questions, in an order that suits this buyer (do not ask for a standard section order or a headline-left, picture-right hero): hero, proof, problem->outcome, how it works, benefits, deep proof, offer/pricing, FAQ, final CTA.
 4. Check: one primary CTA, outcome-led CTA copy, sticky mobile CTA, trust next to CTA, reading level (aim grade 5-7), form field count, error states, thank-you expectations, e-commerce friction (hidden costs, forced account, delivery dates), WhatsApp/call for local businesses.
 5. Flag any fabricated or placeholder proof (testimonials, ratings, logos, statistics) that must be replaced with real client data before launch.
 

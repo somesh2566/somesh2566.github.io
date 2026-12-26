@@ -23,6 +23,7 @@ Reference files in this skill (read only the ones the job needs):
 | `references/performance.md` | Every build before QA; any "make it faster" request |
 | `references/seo.md` | Every full site, store, landing page or redesign; any ranking, Google, AI search, local SEO or traffic question |
 | `references/cinematic.md` | Scroll-driven film stories and "walk into the place" sites (uses the MotionSites skills under our house rules) |
+| `references/variety.md` | **Every new site, landing page or redesign, before art direction**: past-work log, first-screen menu, three pictured directions |
 | `references/conversion.md` | Landing pages, e-commerce, lead gen, any page with a business goal |
 | `references/qa-checklist.md` | Phase 5, before calling any site done |
 | `templates/PROJECT-CLAUDE.md` | Phase 2: copy into the project root as CLAUDE.md and fill in |
@@ -30,7 +31,7 @@ Reference files in this skill (read only the ones the job needs):
 ## Companion skills and tools (installed) - load the ones that fit
 
 Design direction and taste (load at least one for any new visual design):
-- `frontend-design:frontend-design` - default. Token plan before code, distinctive type/colour/motion, screenshot self-critique.
+- `frontend-design:frontend-design` - token plan before code and screenshot self-critique. No longer the automatic starting point: `variety.md` picks the lead.
 - `ui-ux-pro-max:ui-ux-pro-max` - searchable database of styles, palettes, font pairings and industry rules. Use to pick a starting palette/type for a niche.
 - `taste-skill:design-taste-frontend` (v2.6) - premium company-site patterns, hero layouts, browser check, finish gate. Token-hungry: use for flagship pages.
 - `taste-skill:taste-copywriting` (v2.6) - copy pass that removes generic AI phrasing; use on any page with real business copy.
@@ -42,7 +43,7 @@ Design direction and taste (load at least one for any new visual design):
 - `theme-factory` - 10 preset themes or a generated one, for fast concepts.
 - `ui-design:*` (visual-design-foundations, interaction-design, responsive-design, design-system-patterns) - fundamentals and systems.
 - `brand-landingpage:brand-landingpage` - brand discovery -> landing page flow.
-- Brainstorming: `references/brainstorm.md` (concept cards -> converge -> style tiles). Claude's own design features may also be
+- Brainstorming: `references/brainstorm.md` (concept cards -> converge -> three pictured first screens). Claude's own design features may also be
   available in the app; check what the session offers rather than assuming.
 - If the project has a brand skill (e.g. `threadmill-home-linen-brand-style`) it OVERRIDES every default here.
 
@@ -89,11 +90,13 @@ screenshot mobile (390px) and desktop (1440px), run Lighthouse, list conversion 
 
 ## Phase 2 - Art direction (never skip for new designs)
 
-1. Run `references/brainstorm.md` (5 concept cards, converge, show the user), then read `references/design-direction.md` and load a taste skill (frontend-design by default).
-2. Name a concept in one line (e.g. "Kyoto tea-house at night: quiet, precise, warm light").
-3. Commit to: display + body fonts, 4-6 colour tokens (OKLCH or hex), layout system, texture, motion language, ONE signature moment.
-4. Copy `templates/PROJECT-CLAUDE.md` to the project root as `CLAUDE.md` and fill it. Every later step obeys it.
-5. For full sites or when the user is undecided: build 2-3 genuinely different directions as routes (`/a`, `/b`, `/c`), screenshot them, let the user pick, delete the rest.
+1. Read `references/variety.md` and list the shared design log. Ask for the client's real material (signboard, logo, photos, sites they like).
+   Then run `references/brainstorm.md` (5 concept cards) and read `references/design-direction.md`. Load the lead skill that `variety.md` picks.
+2. For each of the three best cards decide: a one-line concept, headline and body fonts, 4-6 colour tokens, first-screen layout.
+3. New sites and full redesigns: build only those three first screens, each passing `scripts/repeat-check.mjs`. Show them **as pictures** with a
+   recommendation and wait for the choice (`variety.md` step 4). Move the two not chosen to an `unused/` folder.
+4. After the choice, commit to the full system: type scale, layout, texture, motion language, ONE signature moment.
+5. Then copy `templates/PROJECT-CLAUDE.md` to the project root as `CLAUDE.md` and fill it. Every later step obeys it.
 
 ## Phase 3 - Build
 
@@ -113,7 +116,7 @@ SEO: run the build checklist in `references/seo.md`. For a redesign, record the 
 
 ## Phase 5 - QA gate (must pass before saying "done")
 
-Run `references/qa-checklist.md`. Launch the four reviewer subagents in parallel on the running site,
+Run `references/qa-checklist.md`. Run `scripts/repeat-check.mjs` with the final values and `--scan`; once the design is accepted, `--add` it to the log. Launch the four reviewer subagents in parallel on the running site,
 apply their must-fix items, re-screenshot. Report to the user with: screenshots (mobile + desktop),
 Lighthouse mobile scores, what was verified, and anything not verified. Never claim a check you did not run.
 
@@ -126,6 +129,7 @@ Deploying, publishing or connecting domains is outward-facing: confirm with the 
 ## Non-negotiables
 
 - Never ship the generic AI look (see the ban list in `references/design-direction.md`).
+- Never repeat the headline font, accent colour or first-screen layout of the last five sites without a brand reason (`references/variety.md`).
 - One primary CTA per page, visible above the fold on mobile.
 - Every animation and 3D effect is optional: the page must read and convert with JS/WebGL off and reduced motion on.
 - Respect an existing brand guide or brand skill over any default here.

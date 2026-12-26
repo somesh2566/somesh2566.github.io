@@ -1,6 +1,6 @@
 # Design direction: making it look custom, not AI-generated (updated 26 Dec 2026)
 
-Before choosing a direction for a new site, run the concept-card step in `brainstorm.md`.
+Before choosing a direction for a new site, read `variety.md` (past work and first-screen menu), then run the concept cards in `brainstorm.md`.
 
 ## Ban list (the "AI slop" tells) - never ship these unless the brand explicitly demands them
 
@@ -19,6 +19,13 @@ Before choosing a direction for a new site, run the concept-card step in `brains
   - everything centred; untouched shadcn/Tailwind default styling (zinc greys, rounded-xl, ring focus)
   - Inter 700 as the display face; Space Grotesk as the "techy" default
   - "tasteslop": a classic serif used only to look human, with no reason in the brand
+
+## Our own habits (found by comparing 15 of our sites, 26 Dec 2026) - treat like the ban list
+- Headline left, one object right; a solid button with an underlined link beside it
+- A golden-yellow button, most often on dark blue or teal or with navy text
+- Bricolage Grotesque; any heavy, tight grotesque headline broken over three or four short lines
+- Off-white or pale grey-green ground with one dark ink and one bright accent
+- "One clever interactive object" as every site's idea. Sometimes the right idea is a great photograph, a price list or a timetable.
 
 ## Direction recipe (write into the project CLAUDE.md)
 
@@ -43,7 +50,7 @@ families (filter by recent additions), open brand families (Google Sans Flex - O
 or a paid foundry. Variable fonts with width/optical axes give more range from one file.
 Example pairings (starting points, not defaults): PP Editorial New + PP Neue Montreal (luxury) - Clash Display + Satoshi (startup) -
 Google Sans Flex wide + a mono accent (product tech) - a grotesk with a width axis used at two extremes (one-family systems).
-Vary choices between projects; do not default to the same pairing twice in a row; keep a list of faces used per project in memory.
+Vary choices between projects; do not default to the same pairing twice in a row; the shared design log (`variety.md`) records what each site used.
 Fluid display: `font-size: clamp(3rem, 8vw, 9rem); line-height: .92; letter-spacing: -0.03em;`
 
 ## Style catalogue (pick ONE dominant + at most one accent)
@@ -91,7 +98,7 @@ Free assets: Poly Haven (CC0 textures, HDRIs, models), Phosphor / Iconoir / Luci
 
 ## Iteration loop (use every time)
 
-1. Diverge: run `brainstorm.md` (concept cards), then build the 2-3 strongest as routes when the direction is open.
+1. Diverge: run `brainstorm.md` (concept cards), then picture three first screens (`variety.md` step 4).
 2. Screenshot 390px + 1440px; critique as a senior art director: hierarchy, spacing rhythm, contrast, typographic scale, distinctiveness.
 3. Score 1-10 on distinctiveness, clarity of offer, trust, mobile ergonomics, performance; fix everything under 8.
 4. Lock the system into DESIGN.md + tokens once approved; reuse it everywhere.
