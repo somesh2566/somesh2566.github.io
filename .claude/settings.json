@@ -24,7 +24,8 @@
     "application-performance@claude-code-workflows": true,
     "javascript-typescript@claude-code-workflows": true,
     "playground@claude-plugins-official": true,
-    "hyperframes@claude-plugins-official": true
+    "hyperframes@claude-plugins-official": true,
+    "motionsites-web-builder@motionsites": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -61,6 +62,12 @@
       "source": {
         "source": "github",
         "repo": "wshobson/agents"
+      }
+    },
+    "motionsites": {
+      "source": {
+        "source": "github",
+        "repo": "Motionsites-AI/claude-skill"
       }
     }
   },

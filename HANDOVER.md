@@ -2,7 +2,9 @@
 
 Read this first. It holds everything needed to carry on the Refract website from any computer, with any Claude account (or another AI coding tool) connected to this repository.
 
-Written 19 December 2026.
+Written 19 December 2026. Tools and playbook refreshed 26 December 2026.
+
+> **The live site has moved on since this was written.** Commit b722148 on `main` (21 Dec) refreshed the home page, all ten project sites, the Lab and the packages. For what the site is now, read `README.md` on `main`. Everything here about how to work, the tools and the rules still applies.
 
 ## In one minute
 

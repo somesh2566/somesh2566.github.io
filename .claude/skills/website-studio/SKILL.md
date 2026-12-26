@@ -21,6 +21,8 @@ Reference files in this skill (read only the ones the job needs):
 | `references/motion.md` | Any animation, scroll effects, page transitions, smooth scroll, motion-to-video |
 | `references/modern-css.md` | Before writing CSS/JS for UI: what is Baseline now (anchor positioning, view transitions, scroll-driven, @scope...) and what needs a fallback |
 | `references/performance.md` | Every build before QA; any "make it faster" request |
+| `references/seo.md` | Every full site, store, landing page or redesign; any ranking, Google, AI search, local SEO or traffic question |
+| `references/cinematic.md` | Scroll-driven film stories and "walk into the place" sites (uses the MotionSites skills under our house rules) |
 | `references/conversion.md` | Landing pages, e-commerce, lead gen, any page with a business goal |
 | `references/qa-checklist.md` | Phase 5, before calling any site done |
 | `templates/PROJECT-CLAUDE.md` | Phase 2: copy into the project root as CLAUDE.md and fill in |
@@ -35,6 +37,8 @@ Design direction and taste (load at least one for any new visual design):
 - `impeccable` (project scope only, skills-only copy without hooks or launcher, e.g. in the Refract repo) - 24 commands:
   `/impeccable shape|critique|audit|bolder|quieter|typeset|layout|colorize|animate|polish|harden ...`. Do not install its plugin globally.
 - `playground:playground` - one-file HTML explorer with sliders (type scale, palette, easing) for tuning a direction with the user.
+- `motionsites-web-builder:*` (v3.1) - `cinematic-scroll-websites`, `walk-in` and a reference-led hero builder. Read `references/cinematic.md`
+  first: borrow mechanisms, never reskin a sample; our ban list and budgets win.
 - `theme-factory` - 10 preset themes or a generated one, for fast concepts.
 - `ui-design:*` (visual-design-foundations, interaction-design, responsive-design, design-system-patterns) - fundamentals and systems.
 - `brand-landingpage:brand-landingpage` - brand discovery -> landing page flow.
@@ -54,14 +58,15 @@ Build and platform:
 - Library docs (GSAP, Three.js, R3F, Astro, Next.js, Tailwind) -> Context7 MCP: always fetch current docs before using an API you are not certain of.
 - shadcn/ui components -> shadcn MCP.
 - 3D scenes -> Spline MCP (`spline`, user scope; sign in once with `/mcp`), exports to three.js / R3F code. See references/3d-webgl.md.
-- Launch reels / case-study videos from HTML + GSAP -> `hyperframes:*` skills (needs FFmpeg on PATH).
+- Launch reels / case-study videos from HTML + GSAP -> `hyperframes:*` skills (FFmpeg is installed).
 - Stripe payments -> enable on demand: `claude plugin enable stripe@claude-plugins-official` (disabled globally because its hooks run on every prompt).
 
 Verify and audit:
 - Browser eyes: Playwright MCP (screenshots, clicks, viewports), `webapp-testing` skill, or the Claude Browser pane / preview tools when available.
 - Performance: `chrome-devtools-mcp:debug-optimize-lcp`, `chrome-devtools-mcp:chrome-devtools`, `lighthouse` CLI (installed globally).
 - Accessibility: `chrome-devtools-mcp:a11y-debugging`, `accessibility-compliance:wcag-audit-patterns`.
-- SEO: `seo-technical-optimization` agents, `sanity:seo-aeo-best-practices`.
+- SEO: `references/seo.md` first (it overrides older advice in other skills, e.g. FAQ markup), then `seo-technical-optimization` and
+  `seo-content-creation` agents, `sanity:seo-aeo-best-practices`.
 - Modern platform features: `modern-web-guidance:modern-web-guidance`.
 - Subagents (in ~/.claude/agents): `design-critic`, `perf-auditor`, `a11y-auditor`, `conversion-reviewer`. Run them in parallel in Phase 5.
 
@@ -104,7 +109,7 @@ screenshot mobile (390px) and desktop (1440px), run Lighthouse, list conversion 
 Apply `references/performance.md` budgets: LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 on mobile; JS <= ~200KB gz on marketing pages;
 hero 3D <= 3MB total; images AVIF/WebP with explicit sizes; fonts self-hosted WOFF2 + swap.
 WCAG 2.2 AA: contrast, focus visible, keyboard, alt text, 24px+ targets, `prefers-reduced-motion` honoured.
-SEO basics: unique titles/descriptions, one h1, semantic landmarks, Open Graph, sitemap.xml, robots.txt, structured data where relevant.
+SEO: run the build checklist in `references/seo.md`. For a redesign, record the old URLs and rankings before changing anything.
 
 ## Phase 5 - QA gate (must pass before saying "done")
 

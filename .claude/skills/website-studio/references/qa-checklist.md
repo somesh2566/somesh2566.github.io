@@ -32,7 +32,10 @@ Report each item as PASS / FAIL / NOT CHECKED. Never mark PASS without running i
 
 ## SEO
 - [ ] Unique title + meta description per page; Open Graph/Twitter image; canonical
-- [ ] sitemap.xml, robots.txt, structured data (Organization / LocalBusiness / Product / FAQ as relevant)
+- [ ] `seo.md` build checklist run; sitemap.xml, robots.txt (search bots allowed), no leftover `noindex`, main text present in the raw HTML
+- [ ] Structured data matches the visible page and passes the Rich Results Test (Organization / LocalBusiness / Product; no FAQPage: retired May 2026)
+- [ ] One press of Back leaves the page or closes the open layer (scroll stories, transitions, modals, quizzes)
+- [ ] Redesign: every old URL returns 200 or a single 301 to its closest new page
 - [ ] First screen of text says who the site is for and what it offers (AI answers quote it); content is real text, not images
 - [ ] Lighthouse "Baseline features" audit reviewed: anything not yet Baseline has a fallback (`modern-css.md`)
 

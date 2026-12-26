@@ -45,6 +45,7 @@ The essentials: `list-to-detail` (*What's inside the loaf?*), `liquid-image` (*W
 | 18 Dec | f7d01b8 | Astra 6.3 (Codex workspace, other PC) | Prism, Work, ten identities, Lab restructure, The Alder, enquiry form, handoff README |
 | 18 Dec | f6710de (`refract-production`) | Astra 6.3 | Production archive: Blender scenes, tools, review images, development bundle |
 | 19 Dec | `handover` branch | Claude | This handover: Astro source, Claude kit, knowledge notes |
+| 21 Dec | b722148 | Not recorded in the commit | Refresh made directly on `main`: new brand assets and videos, all ten project sites, Lab (ten experiments), flexible INR packages and pricing quiz. **The notes below describe the site before this; for the current site read `README.md` on `main`.** |
 
 ## The Astra 6.3 pass (18 Dec) in detail
 Source: the commit f7d01b8 diff, `README.md` on `main`, and `production/README.md`.

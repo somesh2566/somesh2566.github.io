@@ -1,16 +1,21 @@
-# 3D and WebGL (verified 20 Dec 2026)
+# 3D and WebGL (verified 26 Dec 2026)
 
 ## Versions and choices
-- Three.js r187 (MIT, 30 Oct 2026). WebGPURenderer (`three/webgpu`) + TSL (`three/tsl`) falls back to WebGL 2 automatically.
+- Three.js r188 (MIT, 21 Dec 2026). WebGPURenderer (`three/webgpu`) + TSL (`three/tsl`) falls back to WebGL 2 automatically.
   New builds that need compute, splats or new post FX: start on WebGPURenderer + TSL. Ports of existing WebGLRenderer code, or anything
   built on ShaderMaterial / EffectComposer (these do NOT work on WebGPURenderer): stay on WebGLRenderer. Test the fallback path on a
   machine without WebGPU before sign-off.
+- **Upgrading r187 -> r188 changes looks and removes code.** Pin the version on finished sites; upgrade only with before/after screenshots.
+  Ambient and hemisphere lights now reflect on standard/physical materials (lower their intensity if an environment map is used); ambient
+  occlusion is weaker; `LightProbe` no longer lights anything. Removed: `GTAOPass`, `SAOPass`, `SSAOPass`, `SSRPass`, `TAARenderPass`,
+  `Refractor`, `Water2`, `ACESFilmicToneMappingShader`, `GammaCorrectionShader` (use `OutputPass`), `ProgressiveLightMap`.
+  Screen-space AO and reflections now need WebGPURenderer nodes. New: crossfading between LOD levels.
 - r185 added WebXR on WebGPU; r186 added native Gaussian splatting on WebGPU/TSL (PLY/SPZ, raycasting, culling).
 - React Three Fiber v9.8.2 (needs React 19) + drei 10.7 + @react-three/postprocessing 3.2. R3F v10 is beta (WebGPU default): don't use for client work until stable.
 - Svelte: Threlte 8. Vue: TresJS 5.
 - Spline MCP is configured at user scope (`spline`, sign in once with `/mcp`): Claude can build and edit Spline scenes and export to vanilla three.js / R3F code, which avoids the heavy runtime below.
 - No-code: Spline (runtime ~296KB JS + ~1MB WASM gz; max 3 embeds/page; code export needs Pro) - fine for quick heroes, poor for budgets. Unicorn Studio for shader backgrounds. Rive for interactive 2D (state machines). dotLottie player for simple AE animations.
-- Gaussian splats: Spark (`@sparkjsdev/spark` 2.4, MIT, three-based; LOD + streaming on WebGL 2) with SPZ files (Scaniverse / SuperSplat), or Three.js r186+ native splats when already on WebGPURenderer. Avoid Luma web (abandoned). Theatre.js is stalled - use GSAP timelines.
+- Gaussian splats: Spark (`@sparkjsdev/spark` 2.5, 25 Dec 2026: SOG v3, faster SPZ v4 loading; MIT, three-based; LOD + streaming on WebGL 2) with SPZ files (Scaniverse / SuperSplat), or Three.js r186+ native splats when already on WebGPURenderer. Avoid Luma web (abandoned). Theatre.js is stalled - use GSAP timelines.
 - WebGPU reaches ~87% of users; always keep a WebGL path.
 - Always check current APIs via Context7 before writing R3F/drei/Three code.
 

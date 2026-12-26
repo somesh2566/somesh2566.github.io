@@ -1,4 +1,4 @@
-# Motion and interaction (verified 20 Dec 2026)
+# Motion and interaction (verified 26 Dec 2026)
 
 ## Picks
 - GSAP 3.15.1 + ScrollTrigger, SplitText, Flip, MorphSVG - all free (standard no-charge licence; commercial client sites OK; not for building a competing no-code animation tool). GSAP 4 is beta (4.0.0-beta.6): don't use for client work yet. 3.15 replaced `yoyoEase` with `easeReverse`.
@@ -54,6 +54,9 @@ In React use `useGSAP()` from `@gsap/react` for cleanup. In Astro put GSAP in a 
   draggable canvas, live/dynamic text, shader fills on type and images. Use 3D only when it carries the concept.
 - Optional sound layer: micro-audio cues or an ambient loop, muted by default, with a visible, labelled toggle that remembers the choice.
 
+## Scroll films and walk-in places
+Scrolling that plays a film, or walks into a shop, hotel or showroom: read `cinematic.md`.
+
 ## Video from the same motion code
 `hyperframes` plugin (HeyGen, installed): renders HTML + GSAP compositions to MP4 for launch reels, case-study clips and social cuts.
-Needs Node 22.19+ and FFmpeg on PATH (FFmpeg is not installed on this PC yet: `winget install Gyan.FFmpeg`).
+Needs Node 22.19+ and FFmpeg (both installed on this PC). Start with `hyperframes:hyperframes`.

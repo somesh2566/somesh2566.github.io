@@ -1,4 +1,4 @@
-# Design direction: making it look custom, not AI-generated (updated 20 Dec 2026)
+# Design direction: making it look custom, not AI-generated (updated 26 Dec 2026)
 
 Before choosing a direction for a new site, run the concept-card step in `brainstorm.md`.
 
@@ -68,6 +68,7 @@ Fluid display: `font-size: clamp(3rem, 8vw, 9rem); line-height: .92; letter-spac
 | Gamified exploration | Campaigns, portfolios | R3F + Rapier physics, easter eggs |
 | Type / grid as hero | Studios, foundries, cultural, B2B with no imagery | huge variable type, visible grid, text-box-trim, scroll-scrubbed weight/width |
 | Deadpan concept, premium craft | Launches, D2C, campaigns that need to be talked about | one absurd or witty idea executed seriously (e.g. Lusion's Oryzo, 2026) |
+| Scroll film / walk-in place | Food, craft, hospitality, salons, property, launches | `cinematic.md`: film frames on canvas, one scroll value, stills fallback |
 | Infinite canvas | Portfolios, archives, galleries | pan/zoom plane, drag inertia, WebGL or CSS transforms, list fallback |
 
 ## Signature interaction menu
@@ -84,6 +85,8 @@ Santioni Spirits (Active Theory), Grids (Obys, grid as hero). Webby 2026 Visual 
 Adobe 2026 trends: "Surreal Silliness", "All the Feels", "Local Flavor", and a pushback towards analog, human-made looks.
 Colour: Pantone 2026 was Cloud Dancer (a white); Pantone 2027 is Aqua Splash (14-4812, pale blue-green) - saturated, specific colour is back.
 Build palettes in OKLCH (oklch.com, Evil Martians Harmonizer, Huetone, Leonardo) and check contrast by hand.
+2027 forecasts (agency opinion, not data) agree on: fewer but better motion moments, hand-drawn marks and handwriting, loud flat colour,
+real photography over stock or AI, and type with a clear point of view. Treat as a prompt for concept cards, not a style to apply.
 Free assets: Poly Haven (CC0 textures, HDRIs, models), Phosphor / Iconoir / Lucide icons (but never Lucide ticks in tinted circles).
 
 ## Iteration loop (use every time)

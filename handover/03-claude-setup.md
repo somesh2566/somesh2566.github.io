@@ -6,7 +6,7 @@ This is the toolkit that built Refract, and how to get it back on any computer o
 | What | Where | Purpose |
 | --- | --- | --- |
 | Project rules | `CLAUDE.md` | Read at the start of every session |
-| `website-studio` skill | `.claude/skills/website-studio/` | The master playbook for any website work. Phases: classify → brief → art direction → build → performance/accessibility/SEO → QA gate → ship. References: brainstorm (concept cards), stack, design direction (anti-AI-look list incl. 2026 tells, "needs a reason" fonts), modern CSS (what is Baseline now), 3D/WebGL, motion, performance (incl. AI search), conversion, QA checklist, and a project CLAUDE.md template. Last refreshed 20 Dec 2026 |
+| `website-studio` skill | `.claude/skills/website-studio/` | The master playbook for any website work. Phases: classify → brief → art direction → build → performance/accessibility/SEO → QA gate → ship. References: brainstorm (concept cards), stack, design direction (anti-AI-look list incl. 2026 tells, "needs a reason" fonts), modern CSS (what is Baseline now), 3D/WebGL, motion, cinematic (scroll films and walk-in sites), performance, SEO (Google, AI search, local, shops, redesigns), conversion, QA checklist, and a project CLAUDE.md template. Last refreshed 26 Dec 2026 |
 | `impeccable` skill | `.claude/skills/impeccable/` | Impeccable 4.13.16 (Apache 2.0), skills-only: 24 design commands (`/impeccable critique`, `audit`, `bolder`, `quieter`, `typeset`, `polish`...). Hooks and the native-engine launcher are left out on purpose; see its `README-STUDIO.md` |
 | Reviewer agents | `.claude/agents/` | `design-critic` (art direction from screenshots), `perf-auditor` (Lighthouse, bundles, Core Web Vitals), `a11y-auditor` (WCAG 2.2 AA), `conversion-reviewer` (CRO and copy). They are read-only and return prioritised fixes. Run them in parallel at QA time |
 | Plugins and marketplaces | `.claude/settings.json` | Claude Code offers to add the marketplaces and install the plugins listed there |
@@ -24,6 +24,7 @@ To have the skill, the agents and the routing rule in **every** project on a mac
 | ui-ux-pro-max-skill | nextlevelbuilder/ui-ux-pro-max-skill |
 | taste-skill | Leonxlnx/taste-skill |
 | claude-code-workflows | wshobson/agents |
+| motionsites | Motionsites-AI/claude-skill |
 | impeccable | pbakaus/impeccable (registered only; the plugin is deliberately **not** installed because it adds hooks on every edit and downloads a native engine. A skills-only copy lives in `.claude/skills/impeccable`) |
 
 ## Plugins (enabled unless marked)
@@ -41,7 +42,7 @@ From **claude-plugins-official**:
 - typescript-lsp
 - cloudflare
 - playground (one-file HTML explorers with sliders, for tuning type, colour and easing with the owner; added 20 Dec 2026)
-- hyperframes (HeyGen: HTML + GSAP to MP4 for launch reels; needs FFmpeg on PATH; added 20 Dec 2026)
+- hyperframes (HeyGen: HTML + GSAP to MP4 for launch reels; needs FFmpeg on PATH: `winget install Gyan.FFmpeg`; added 20 Dec 2026)
 - liquid-skills: Shopify theme rules. Enable per project for Shopify work only, not needed for Refract
 - vercel and stripe: installed but **disabled** on purpose. Enable them per project only when needed: their hooks run on every prompt.
 
@@ -64,6 +65,10 @@ Install by hand if the prompt doesn't appear, either inside Claude Code or with 
 (Repeat for each marketplace and plugin above. `install-claude-kit` prints the complete list of commands.)
 
 Setting kept on purpose: `env.OPT_OUT_INSTRUMENTATION = "true"` stops the Shopify toolkit from sending prompts to shopify.dev.
+
+From **motionsites** (added 26 Dec 2026): motionsites-web-builder 3.1 (skills `cinematic-scroll-websites`, `walk-in`, `motionsites-web-builder`). No hooks,
+no telemetry. Read `references/cinematic.md` in website-studio before using it. Install it from its own repository: its `examples/` and `media/`
+folders may not be republished, so they are not copied here.
 
 ## Reviewed and skipped (20 Dec 2026)
 superpowers (SessionStart hook in every session, overlaps website-studio), superdesign (cloud account, copies UI to its servers),

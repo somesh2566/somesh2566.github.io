@@ -1,4 +1,4 @@
-# Stack decisions and scaffolding (verified 20 Dec 2026)
+# Stack decisions and scaffolding (verified 26 Dec 2026)
 
 ## Decision table
 
@@ -14,11 +14,11 @@
 Styling: Tailwind CSS v4.3 + CSS custom properties as tokens (default), or CSS modules for heavy art direction.
 Components: shadcn/ui (copy-in, owned) on React; native HTML + small islands on Astro.
 Motion: GSAP + ScrollTrigger + Lenis (see motion.md). React UI micro-interactions: Motion (`motion/react`).
-3D: Three.js r187; React Three Fiber v9 + drei inside React; plain Three.js inside Astro islands (see 3d-webgl.md).
+3D: Three.js r188 for new work (read the upgrade warning in 3d-webgl.md); React Three Fiber v9 + drei inside React; plain Three.js inside Astro islands (see 3d-webgl.md).
 CMS: Sanity (structured, great DX) or Payload (self-hosted, Next-native); Shopify for commerce; markdown/MDX content collections for small sites.
 Forms: Netlify Forms, Formspree, or a server action -> email (Resend) / Supabase table. Always spam protection (honeypot or Cloudflare Turnstile).
 Hosting: Vercel (Next), Netlify or Cloudflare Pages/Workers (Astro, static). Cloudflare owns Astro since Jan 2026.
-Build tooling: Vite 8 (Rolldown replaces esbuild/Rollup); needs Node 22+.
+Build tooling: Vite 8 (Rolldown replaces esbuild/Rollup); Astro 7.5 needs Node 22.23.4+.
 Analytics: Plausible or GA4 + Microsoft Clarity (free heatmaps/recordings); PostHog or GrowthBook for A/B tests.
 
 ## Astro 7 notes (released 22 Jun 2026; 7.5 current)
@@ -26,6 +26,8 @@ Analytics: Plausible or GA4 + Microsoft Clarity (free heatmaps/recordings); Post
   elements collapses JSX-style, so check inline gaps between links/spans after upgrading.
 - Markdown now uses the Rust processor by default; projects with remark/rehype plugins must add `@astrojs/markdown-remark`.
 - Built-in Fonts API (Astro 6+) for self-hosted fonts with fallbacks; stable CSP; experimental incremental static builds (7.2).
+- 7.4: `astro build --timings` shows what is slow, and fonts warn when a provider lacks a weight. 7.5 (10 Dec): `dist/` can be built in CI and
+  moved; optional Rust image service `@astrojs/image-napi` (Sharp stays the default).
 - Upgrading 6 -> 7: `pnpm dlx @astrojs/upgrade`, then build and diff the HTML of every page.
 
 ## Scaffolding commands (pnpm is installed globally; npm also fine)
